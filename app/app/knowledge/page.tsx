@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import KnowledgeSourceForm from "./knowledge-source-form";
-import { toggleKnowledgeArchive } from "./actions";
+import { updateKnowledgeStatus } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -58,7 +58,11 @@ export default async function KnowledgePage({ searchParams }: { searchParams: Pr
             <div className="mt-6 rounded-xl border border-dashed border-white/10 px-5 py-12 text-center"><span className="text-2xl text-zinc-600">▤</span><h3 className="mt-3 text-sm font-medium text-zinc-300">{allItems.length === 0 ? "Aún no hay documentos" : "No encontramos resultados"}</h3><p className="mx-auto mt-2 max-w-sm text-xs leading-5 text-zinc-500">{allItems.length === 0 ? "Añade información real de tu negocio para mantenerla organizada y preparar futuras funciones de asistencia." : "Prueba con otro término o cambia el filtro de estado."}</p></div>
           ) : (
             <ul className="mt-5 divide-y divide-white/[.06]">{items.map(item => <li key={item.id} className="py-4 first:pt-0"><div className="flex flex-wrap items-start justify-between gap-3"><div className="min-w-0 flex-1"><h3 className="break-words text-sm font-medium text-zinc-200">{item.title}</h3><p className="mt-1 text-[10px] text-zinc-500">{categoryLabels[item.category] ?? item.category} · Actualizado {new Date(item.updated_at).toLocaleDateString("es-PE")}</p><p className="mt-2 line-clamp-2 whitespace-pre-wrap text-xs leading-5 text-zinc-500">{item.content}</p></div><span className={`shrink-0 rounded-full border px-2.5 py-1 text-[10px] ${item.status === "active" ? "border-emerald-400/20 bg-emerald-400/[.05] text-emerald-300" : item.status === "archived" ? "border-zinc-500/20 text-zinc-500" : "border-white/10 text-zinc-400"}`}>{statusLabels[item.status] ?? item.status}</span></div>
-              {canManage && (item.status === "draft" || item.status === "archived") && <form action={toggleKnowledgeArchive} className="mt-3"><input type="hidden" name="sourceId" value={item.id} /><input type="hidden" name="nextStatus" value={item.status === "archived" ? "draft" : "archived"} /><button className="text-[11px] font-medium text-violet-300 transition hover:text-violet-200">{item.status === "archived" ? "Restaurar como borrador" : "Archivar documento"}</button></form>}
+              {canManage && <div className="mt-3 flex flex-wrap items-center gap-4">
+                {item.status === "draft" && <form action={updateKnowledgeStatus}><input type="hidden" name="sourceId" value={item.id} /><input type="hidden" name="nextStatus" value="active" /><button className="text-[11px] font-semibold text-emerald-300 transition hover:text-emerald-200">Activar documento</button></form>}
+                {(item.status === "draft" || item.status === "active") && <form action={updateKnowledgeStatus}><input type="hidden" name="sourceId" value={item.id} /><input type="hidden" name="nextStatus" value="archived" /><button className="text-[11px] font-medium text-zinc-400 transition hover:text-zinc-200">Archivar</button></form>}
+                {item.status === "archived" && <form action={updateKnowledgeStatus}><input type="hidden" name="sourceId" value={item.id} /><input type="hidden" name="nextStatus" value="draft" /><button className="text-[11px] font-medium text-violet-300 transition hover:text-violet-200">Restaurar como borrador</button></form>}
+              </div>}
             </li>)}</ul>
           )}
         </section>
