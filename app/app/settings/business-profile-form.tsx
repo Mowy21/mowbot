@@ -75,9 +75,12 @@ export default function BusinessProfileForm({
           business_hours: profile.business_hours.trim(),
           timezone: profile.timezone,
         })
-        .eq("workspace_id", workspaceId);
+        .eq("workspace_id", workspaceId)
+        .select("workspace_id")
+        .maybeSingle();
 
       if (error) throw error;
+      if (!data) throw new Error("No se guardaron cambios. Verifica que tengas permisos de administrador o propietario.");
       setProfile(current => ({ ...current, business_name: businessName }));
       setFeedback({ type: "success", text: "Cambios guardados correctamente." });
     } catch (error) {
