@@ -7,6 +7,7 @@ import {
   Users, Workflow, Zap, Bell, Menu, X
 } from "lucide-react";
 import { useState } from "react";
+import Link from "next/link";
 
 const navGroups = [
   { title: "GENERAL", items: [{ label: "Resumen", icon: LayoutDashboard }, { label: "Conversaciones", icon: MessageCircle, count: "8" }, { label: "Agentes IA", icon: Bot }, { label: "Clientes", icon: Users }] },
@@ -86,8 +87,8 @@ export default function Home() {
 
           <div className="mx-auto max-w-[1450px] px-5 py-8 sm:px-8 lg:px-10">
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div><div className="mb-2 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-violet-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />Tu espacio de trabajo</div><h1 className="text-2xl font-semibold tracking-tight text-white sm:text-[28px]">Buenos días, Mowy <span className="inline-block">✦</span></h1><p className="mt-2 text-xs text-zinc-500">Esto es lo que está pasando en tu negocio hoy.</p></div>
-              <button className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-lg bg-violet-500 px-4 text-xs font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:bg-violet-400 sm:self-auto"><Plus size={15} />Nueva acción</button>
+              <div><div className="mb-2 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-violet-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />Tu espacio de trabajo</div><h1 className="text-2xl font-semibold tracking-tight text-white sm:text-[28px]">Buenos días, Mowy <span className="inline-block">✦</span></h1><p className="mt-2 text-xs text-zinc-500">Vista demostrativa: los indicadores se conectarán a los datos reales de tu negocio.</p></div>
+              <Link href="/setup" className="inline-flex h-10 items-center justify-center gap-2 self-start rounded-lg bg-violet-500 px-4 text-xs font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:bg-violet-400 sm:self-auto"><Plus size={15} />Configurar negocio</Link>
             </div>
 
             <div className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
