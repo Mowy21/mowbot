@@ -80,3 +80,38 @@ export async function updateKnowledgeStatus(formData: FormData): Promise<void> {
   revalidatePath("/app/assistant");
   revalidatePath("/app");
 }
+
+
+export async function updateKnowledgeSource(
+  _previousState: KnowledgeActionState,
+  formData: FormData,
+): Promise<KnowledgeActionState> {
+  const id = String(formData.get("sourceId") ?? "").trim();
+  const title = String(formData.get("title") ?? "").trim();
+  const category = String(formData.get("category") ?? "").trim();
+  const content = String(formData.get("content") ?? "").trim();
+
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return { status: "error", message: "Documento no válido." };
+  if (title.length < 2 || title.length > 180) return { status: "error", message: "El título debe tener entre 2 y 180 caracteres." };
+  if (!content || content.length > 20000) return { status: "error", message: "El contenido es obligatorio y no puede superar 20 000 caracteres." };
+  if (!["policies", "products", "shipping", "payments", "faq", "other", "information"].includes(category)) return { status: "error", message: "Selecciona una categoría válida." };
+
+  const context = await getManagerContext();
+  if (!("supabase" in context) || !context.supabase) {
+    return { status: "error", message: "error" in context && typeof context.error === "string" ? context.error : "No se pudo validar tu acceso." };
+  }
+
+  const { data: current, error: lookupError } = await context.supabase.from("knowledge_sources")
+    .select("id, version").eq("id", id).eq("workspace_id", context.workspaceId).maybeSingle();
+  if (lookupError || !current) return { status: "error", message: "No encontramos ese documento en tu espacio." };
+
+  const { error } = await context.supabase.from("knowledge_sources").update({
+    title, category, content, version: current.version + 1, updated_at: new Date().toISOString(),
+  }).eq("id", id).eq("workspace_id", context.workspaceId);
+  if (error) return { status: "error", message: "No se pudo actualizar el documento. Inténtalo de nuevo." };
+
+  revalidatePath("/app/knowledge");
+  revalidatePath(`/app/knowledge/${id}`);
+  revalidatePath("/app/assistant");
+  return { status: "success", message: "Documento actualizado correctamente." };
+}
