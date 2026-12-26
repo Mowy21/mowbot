@@ -19,7 +19,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwind-merge": "^2.6.0",
-    "@opennextjs/cloudflare": "^1.16.0"
+    "@opennextjs/cloudflare": "latest"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
@@ -29,6 +29,6 @@
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2",
-    "wrangler": "^4.55.0"
+    "wrangler": "latest"
   }
 }
