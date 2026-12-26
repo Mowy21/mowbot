@@ -33,44 +33,33 @@ function Brand() {
   return <img src="/mowbot-logo.svg" alt="MowBot Business OS" className="h-11 w-auto sm:h-[3.25rem]" />;
 }
 
-function RobotArtwork() {
+function OtterArtwork() {
   return (
-    <div className="relative mx-auto h-[440px] w-full max-w-[650px] sm:h-[510px]" aria-label="Ilustración de MowBot, tu asistente digital">
-      <div className="absolute left-1/2 top-[46%] h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/20 blur-[85px]" />
-      <div className="absolute left-[8%] top-[16%] h-24 w-56 -rotate-[8deg] rounded-3xl border border-cyan-300/40 bg-[#07304a]/90 p-4 shadow-[0_0_35px_rgba(0,210,255,.13)] backdrop-blur-xl sm:left-[4%]"><div className="flex items-center gap-3"><ChartNoAxesCombined className="text-teal-300" size={30}/><div><p className="text-xs font-bold text-white">Automatización</p><p className="text-xs text-cyan-100">inteligente</p></div></div></div>
-      <div className="absolute left-[5%] top-[40%] z-20 flex h-[70px] w-52 -rotate-[4deg] items-center gap-3 rounded-3xl border border-cyan-300/40 bg-[#07304a]/95 px-4 shadow-[0_0_30px_rgba(0,210,255,.12)] backdrop-blur-xl"><MessageCircle className="text-cyan-300" size={28}/><span className="text-xs font-bold text-white">Atención 24/7</span></div>
-      <div className="absolute left-[8%] top-[59%] z-20 flex h-[66px] w-48 rotate-[2deg] items-center gap-3 rounded-3xl border border-cyan-300/40 bg-[#07304a]/95 px-4 shadow-[0_0_30px_rgba(0,210,255,.12)] backdrop-blur-xl"><Zap className="text-teal-300" size={28}/><span className="text-xs font-bold text-white">Más oportunidades</span></div>
-      <div className="absolute bottom-[5%] left-[10%] h-28 w-[80%] rounded-[50%] border-[5px] border-cyan-300/80 shadow-[0_0_22px_#00d9ff,0_0_55px_rgba(0,220,255,.5)] [transform:rotate(-12deg)]" />
-      <div className="absolute bottom-[11%] left-[4%] h-24 w-[88%] rounded-[50%] border-[4px] border-teal-300/80 shadow-[0_0_24px_rgba(83,255,89,.65)] [transform:rotate(-12deg)]" />
-      <div className="absolute right-[1%] top-[12%] h-[350px] w-[170px] rotate-[8deg] rounded-[30px] border-[5px] border-slate-500 bg-[#07111e] p-2 shadow-[0_25px_65px_rgba(0,0,0,.7)] sm:right-[3%] sm:w-[190px]">
-        <div className="relative h-full overflow-hidden rounded-[22px] bg-gradient-to-b from-[#0d2940] to-[#061321] px-3 pt-10">
-          <div className="absolute left-1/2 top-2 h-4 w-16 -translate-x-1/2 rounded-full bg-black"/>
-          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#20c96b] text-white shadow-[0_0_24px_rgba(32,201,107,.35)]"><MessageCircle size={34} fill="white" stroke="#20c96b"/></div>
-          <div className="mt-5 rounded-2xl rounded-tl-sm bg-slate-100 p-3 text-[11px] leading-5 text-slate-900 shadow-lg">¡Hola! 👋<br/>¿Cómo podemos ayudarte hoy?</div>
-          <div className="mt-3 flex w-fit gap-1 rounded-xl bg-slate-700/80 px-3 py-3"><i className="h-1.5 w-1.5 rounded-full bg-cyan-300"/><i className="h-1.5 w-1.5 rounded-full bg-cyan-300"/><i className="h-1.5 w-1.5 rounded-full bg-cyan-300"/></div>
-          <div className="absolute bottom-4 left-3 right-3 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 text-center text-[9px] text-cyan-100">MowBot conectado</div>
-        </div>
+    <div className="relative mx-auto flex min-h-[440px] w-full max-w-[690px] items-center justify-center sm:min-h-[550px]" aria-label="La nutria, mascota oficial de MowBot">
+      <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/20 blur-[95px] sm:h-[440px] sm:w-[440px]" />
+      <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-200/15 sm:h-[410px] sm:w-[410px]" />
+      <div aria-hidden="true" className="absolute bottom-[7%] left-[9%] right-[9%] h-16 rounded-[50%] border border-cyan-200/60 bg-gradient-to-r from-[#07547c] via-[#0c8ac0] to-[#1244a3] shadow-[0_0_32px_rgba(0,204,255,.34),inset_0_8px_20px_rgba(255,255,255,.12)]" />
+      <div aria-hidden="true" className="absolute bottom-[3%] left-[18%] right-[18%] h-8 rounded-[50%] bg-blue-500/30 blur-xl" />
+      <div className="absolute left-[2%] top-[15%] z-20 rounded-2xl border border-cyan-200/20 bg-[#06213b]/90 px-4 py-3 shadow-[0_12px_35px_rgba(0,0,0,.25)] backdrop-blur-xl sm:left-[1%]">
+        <div className="flex items-center gap-2"><ChartNoAxesCombined className="text-teal-300" size={19}/><span className="text-[11px] font-bold text-white">Automatización</span></div>
+        <p className="mt-1 text-[10px] text-cyan-100/65">Procesos más simples</p>
       </div>
-      <div className="absolute left-[28%] top-[22%] z-30 h-[270px] w-[250px] sm:left-[30%] sm:top-[19%] sm:h-[315px] sm:w-[290px]">
-        <div className="absolute left-1/2 top-0 h-9 w-2 -translate-x-1/2 rounded-full bg-gradient-to-t from-cyan-300 to-slate-100 shadow-[0_0_15px_#00d9ff]"/>
-        <div className="absolute left-[18%] top-[-5px] h-3 w-3 rounded-full bg-teal-300 shadow-[0_0_15px_#9cff45]"/>
-        <div className="absolute right-[18%] top-[-5px] h-3 w-3 rounded-full bg-teal-300 shadow-[0_0_15px_#9cff45]"/>
-        <div className="absolute left-1/2 top-7 h-[145px] w-[220px] -translate-x-1/2 rounded-[48%_48%_42%_42%] border-[5px] border-slate-300 bg-gradient-to-br from-white via-[#b8e9ff] to-[#3a83b7] shadow-[0_20px_40px_rgba(0,0,0,.5),0_0_35px_rgba(0,200,255,.25)] sm:h-[165px] sm:w-[250px]">
-          <div className="absolute inset-[13px] rounded-[48%] border border-cyan-100/50 bg-gradient-to-br from-[#102b4c] via-[#031326] to-black shadow-[inset_0_0_25px_rgba(0,200,255,.4)]"/>
-          <div className="absolute left-[23%] top-[43%] h-5 w-8 rounded-full bg-cyan-300 shadow-[0_0_18px_5px_#00cfff] sm:h-6 sm:w-9"/>
-          <div className="absolute right-[23%] top-[43%] h-5 w-8 rounded-full bg-cyan-300 shadow-[0_0_18px_5px_#00cfff] sm:h-6 sm:w-9"/>
-          <div className="absolute bottom-[20%] left-1/2 h-4 w-10 -translate-x-1/2 rounded-b-full border-b-[5px] border-cyan-300 shadow-[0_5px_12px_#00cfff]"/>
-        </div>
-        <div className="absolute left-[-1%] top-[54px] h-14 w-7 rounded-full border-[4px] border-cyan-300 bg-teal-300/70 shadow-[0_0_18px_#00d9ff]"/>
-        <div className="absolute right-[-1%] top-[54px] h-14 w-7 rounded-full border-[4px] border-cyan-300 bg-teal-300/70 shadow-[0_0_18px_#00d9ff]"/>
-        <div className="absolute left-1/2 top-[145px] h-[155px] w-[190px] -translate-x-1/2 rounded-[45%_45%_30%_30%] border-[5px] border-slate-300 bg-gradient-to-br from-white via-[#9bdcff] to-[#246b9f] shadow-[0_25px_45px_rgba(0,0,0,.5)] sm:top-[165px] sm:h-[175px] sm:w-[220px]">
-          <div className="absolute left-1/2 top-[27%] grid h-[82px] w-[82px] -translate-x-1/2 place-items-center rounded-[28px] border-4 border-slate-500 bg-[#06182c] shadow-[inset_0_0_18px_rgba(0,210,255,.35)] sm:h-[94px] sm:w-[94px]"><img src="/mowbot-icon.svg" alt="Símbolo oficial de MowBot" className="h-14 w-14 rounded-2xl object-contain drop-shadow-[0_0_16px_rgba(20,210,220,.55)]" /></div>
-        </div>
-        <div className="absolute bottom-[8px] left-[-3%] h-[95px] w-[42px] rotate-[25deg] rounded-full border-4 border-slate-300 bg-gradient-to-b from-white to-[#4b9bce] shadow-xl"/>
-        <div className="absolute bottom-[8px] right-[-3%] h-[95px] w-[42px] -rotate-[25deg] rounded-full border-4 border-slate-300 bg-gradient-to-b from-white to-[#4b9bce] shadow-xl"/>
+      <div className="absolute right-[1%] top-[27%] z-20 rounded-2xl border border-blue-200/20 bg-[#081d3a]/90 px-4 py-3 shadow-[0_12px_35px_rgba(0,0,0,.25)] backdrop-blur-xl">
+        <div className="flex items-center gap-2"><MessageCircle className="text-cyan-300" size={17}/><span className="text-[11px] font-semibold text-white">Atención conectada</span></div>
+        <p className="mt-1 text-[10px] text-blue-100/65">Conversaciones organizadas</p>
       </div>
-      <div className="absolute right-[2%] top-[4%] text-cyan-300 drop-shadow-[0_0_18px_#00d9ff]"><ArrowUpRight size={66}/></div>
-      <div className="absolute bottom-[2%] left-[28%] rounded-full border border-cyan-200/20 bg-[#06243a]/90 px-4 py-2 text-[10px] font-semibold tracking-wider text-cyan-100 shadow-xl backdrop-blur">TU NEGOCIO, SIEMPRE EN MOVIMIENTO</div>
+      <div className="absolute bottom-[19%] left-[3%] z-20 flex items-center gap-2 rounded-2xl border border-teal-200/20 bg-[#06213b]/90 px-3 py-2.5 shadow-xl backdrop-blur-xl sm:left-[5%]">
+        <Zap className="text-teal-300" size={18}/><span className="text-[10px] font-bold text-white">Siempre en movimiento</span>
+      </div>
+      <img
+        src="/mowbot-otter.svg"
+        alt="La nutria de MowBot, con sudadera tecnológica y laptop"
+        className="relative z-10 my-5 h-[390px] w-auto max-w-[88%] object-contain drop-shadow-[0_24px_35px_rgba(0,0,0,.48)] sm:h-[510px]"
+      />
+      <div className="absolute right-[7%] top-[8%] z-20 text-cyan-300 drop-shadow-[0_0_18px_#00d9ff]"><Sparkles size={34}/></div>
+      <div className="absolute bottom-[1%] left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-cyan-200/20 bg-[#06243a]/95 px-4 py-2.5 text-[10px] font-semibold tracking-wider text-cyan-50 shadow-xl backdrop-blur">
+        <Sparkles size={13} className="text-cyan-300"/> TU NEGOCIO, SIEMPRE EN MOVIMIENTO
+      </div>
     </div>
   );
 }
@@ -109,7 +98,7 @@ export default function HomePage() {
           </div>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[11px] text-slate-400"><span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-teal-300"/> Seguro y confiable</span><span className="inline-flex items-center gap-2"><Zap size={15} className="text-cyan-300"/> Fácil de usar</span><span className="inline-flex items-center gap-2"><Cloud size={15} className="text-cyan-300"/> En la nube</span></div>
         </div>
-        <div className="relative z-10 -mx-4 sm:mx-0"><RobotArtwork/></div>
+        <div className="relative z-10 -mx-4 sm:mx-0"><OtterArtwork/></div>
       </section>
 
       <section id="funciones" className="scroll-mt-24 relative z-20 mx-auto max-w-[1500px] px-4 sm:px-8 lg:px-12">
