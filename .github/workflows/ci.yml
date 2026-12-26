@@ -18,5 +18,5 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Type check
         run: npm run typecheck
-      - name: Production build
-        run: npm run build
+      - name: Build Cloudflare Worker
+        run: npx opennextjs-cloudflare build
