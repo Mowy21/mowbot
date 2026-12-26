@@ -30,3 +30,27 @@ button:disabled { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Motion, depth and instant navigation feedback */
+@media (prefers-reduced-motion: no-preference) {
+  .group[class*="rounded-2xl"] {
+    transition: transform 220ms cubic-bezier(.2,.75,.25,1), border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+  }
+  .group[class*="rounded-2xl"]:hover {
+    box-shadow: 0 16px 42px rgba(0,0,0,.2), 0 0 0 1px rgba(167,139,250,.035);
+  }
+  a:active, button:active { transform: scale(.985); }
+  main a:focus-visible { border-radius: 10px; }
+}
+.loading-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,.035) 25%, rgba(255,255,255,.075) 50%, rgba(255,255,255,.035) 75%);
+  background-size: 200% 100%;
+  animation: mowbot-shimmer 1.35s ease-in-out infinite;
+}
+@keyframes mowbot-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-shimmer { animation: none; }
+}
