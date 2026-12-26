@@ -60,7 +60,7 @@ export default async function WorkspaceLayout({ children }: Readonly<{ children:
       <div className="min-w-0">
         <header className="flex h-14 items-center justify-between border-b border-white/[.07] px-5 sm:px-8">
           <p className="text-xs text-zinc-500">Panel de control <span className="mx-2 text-zinc-700">/</span> <span className="text-zinc-300">{workspace.name}</span></p>
-          <span className="flex items-center gap-2 text-[11px] text-zinc-500"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Sesión segura</span>
+          <span className="flex items-center gap-2 text-[11px] text-zinc-500"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> Sesión activa</span>
         </header>
         <div className="px-4 py-6 sm:px-8 sm:py-8">{children}</div>
       </div>
