@@ -13,3 +13,20 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .field-input:focus { border-color: rgba(167,139,250,.65); }
 .field-input::placeholder { color: #52525b; }
 select.field-input { color-scheme: dark; }
+
+/* MowBot interface polish */
+html { scroll-behavior: smooth; scrollbar-color: rgba(139,92,246,.32) #09090f; scrollbar-width: thin; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+:focus-visible { outline: 2px solid rgba(167,139,250,.9); outline-offset: 3px; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+::placeholder { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  a, button, input, select, textarea { transition-property: color, background-color, border-color, box-shadow, opacity, transform; transition-duration: 160ms; transition-timing-function: ease-out; }
+  main > header, main > section, main > div { animation: mowbot-enter .35s ease both; }
+}
+@keyframes mowbot-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
