@@ -21,6 +21,6 @@ In Supabase Authentication URL Configuration, set the deployed MowBot origin as 
 
 ## Current limitations
 
-This is an authentication foundation, not a completed production access-control rollout. The root dashboard is still the clearly labelled local demo and has not yet been replaced with a server-authenticated workspace. Middleware refreshes the session but does not yet gate dashboard routes. Workspace creation, membership loading, role checks, and database-backed dashboard data are the next implementation steps.
+This is an authentication foundation, not a completed production access-control rollout. The root route remains the clearly labelled local demo. The new `/app` route requires a valid Supabase session, loads the signed-in user's workspace membership and workspace profile, and redirects users without a workspace to `/setup`. The setup form calls the `create_workspace` RPC. Middleware protects `/app` and `/setup` when Supabase is configured. The remaining work is to validate these flows against a real Supabase project, add role-specific authorization for every operation, and replace the local demo modules with database-backed features.
 
 The SQL migrations in `supabase/migrations` have not been applied to a live Supabase project. Validate them in a new test project before production use.
