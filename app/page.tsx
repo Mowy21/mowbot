@@ -91,7 +91,6 @@ export default function Home() {
         if (Array.isArray(data.knowledge)) setKnowledge(data.knowledge);
       } catch { localStorage.removeItem("mowbot-demo-state"); }
     }
-    setDemoMode(localStorage.getItem("mowbot-demo-session") === "yes");
   }, []);
 
   useEffect(() => {
@@ -100,11 +99,9 @@ export default function Home() {
   }, [demoMode, businessName, businessCategory, businessDescription, products, knowledge]);
 
   function enterDemo() {
-    localStorage.setItem("mowbot-demo-session", "yes");
     setDemoMode(true);
   }
   function leaveDemo() {
-    localStorage.removeItem("mowbot-demo-session");
     setDemoMode(false);
   }
   function addProduct() {
