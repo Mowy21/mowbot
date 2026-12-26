@@ -25,12 +25,12 @@ export default function AppNavigation() {
             href={item.href}
             prefetch
             aria-current={active ? "page" : undefined}
-            className={`group relative flex shrink-0 items-center gap-3 overflow-hidden rounded-xl border px-3 py-3 text-sm transition-all duration-200 ease-out focus-visible:outline-violet-300 ${active ? "border-violet-300/20 bg-gradient-to-r from-violet-400/[.14] to-indigo-400/[.06] text-violet-100 shadow-[inset_0_0_24px_rgba(139,92,246,.045)]" : "border-transparent text-zinc-400 hover:translate-x-0.5 hover:border-white/[.07] hover:bg-white/[.045] hover:text-zinc-100"}`}
+            className={`group relative flex shrink-0 items-center gap-3 overflow-hidden rounded-xl border px-3 py-3 text-sm transition-all duration-200 ease-out focus-visible:outline-teal-300 ${active ? "border-teal-300/20 bg-gradient-to-r from-teal-400/[.14] to-indigo-400/[.06] text-teal-100 shadow-[inset_0_0_24px_rgba(20,184,166,.045)]" : "border-transparent text-zinc-400 hover:translate-x-0.5 hover:border-white/[.07] hover:bg-white/[.045] hover:text-zinc-100"}`}
           >
-            {active && <span aria-hidden="true" className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-violet-300 shadow-[0_0_12px_rgba(196,181,253,.8)]" />}
-            <span aria-hidden="true" className={`flex h-7 w-7 items-center justify-center rounded-lg text-base transition-all duration-200 ${active ? "bg-violet-300/10 text-violet-200" : "text-zinc-500 group-hover:scale-110 group-hover:text-violet-200"}`}>{item.icon}</span>
+            {active && <span aria-hidden="true" className="absolute inset-y-2 left-0 w-0.5 rounded-full bg-teal-300 shadow-[0_0_12px_rgba(153,246,228,.8)]" />}
+            <span aria-hidden="true" className={`flex h-7 w-7 items-center justify-center rounded-lg text-base transition-all duration-200 ${active ? "bg-teal-300/10 text-teal-200" : "text-zinc-500 group-hover:scale-110 group-hover:text-teal-200"}`}>{item.icon}</span>
             <span className="relative flex-1">{item.label}</span>
-            <span aria-hidden="true" className={`text-xs transition-all duration-200 ${active ? "translate-x-0 text-violet-300 opacity-100" : "-translate-x-1 text-zinc-600 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"}`}>›</span>
+            <span aria-hidden="true" className={`text-xs transition-all duration-200 ${active ? "translate-x-0 text-teal-300 opacity-100" : "-translate-x-1 text-zinc-600 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"}`}>›</span>
           </Link>
         );
       })}
