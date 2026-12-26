@@ -21,11 +21,11 @@ begin
       raise exception 'Membership identity cannot be changed';
     end if;
 
-    if old.role = 'owner' and actor_role <> 'owner' then
+    if old.role = 'owner' and actor_role is distinct from 'owner' then
       raise exception 'Only an owner can modify an owner membership';
     end if;
 
-    if new.role = 'owner' and old.role <> 'owner' and actor_role <> 'owner' then
+    if new.role = 'owner' and old.role <> 'owner' and actor_role is distinct from 'owner' then
       raise exception 'Only an owner can promote another member to owner';
     end if;
 
@@ -42,7 +42,7 @@ begin
   end if;
 
   if tg_op = 'DELETE' then
-    if old.role = 'owner' and actor_role <> 'owner' then
+    if old.role = 'owner' and actor_role is distinct from 'owner' then
       raise exception 'Only an owner can remove an owner membership';
     end if;
 
@@ -150,3 +150,22 @@ $$;
 create index if not exists idx_contacts_workspace on public.contacts(workspace_id, created_at desc);
 create index if not exists idx_messages_workspace_created on public.messages(workspace_id, created_at desc);
 create index if not exists idx_conversations_assigned on public.conversations(workspace_id, assigned_user_id, status);
+
+-- Replace the broad ALL policy from 0001 with explicit membership operations.
+drop policy if exists "owners and admins manage memberships" on public.workspace_members;
+
+create policy "owners and admins add non-owner members" on public.workspace_members
+for insert to authenticated
+with check (
+  role in ('admin', 'agent', 'analyst')
+  and public.has_workspace_role(workspace_id, array['owner','admin'])
+);
+
+create policy "owners and admins update memberships" on public.workspace_members
+for update to authenticated
+using (public.has_workspace_role(workspace_id, array['owner','admin']))
+with check (public.has_workspace_role(workspace_id, array['owner','admin']));
+
+create policy "owners and admins remove memberships" on public.workspace_members
+for delete to authenticated
+using (public.has_workspace_role(workspace_id, array['owner','admin']));
