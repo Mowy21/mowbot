@@ -286,6 +286,6 @@ grant select on public.contacts to authenticated;
 grant select, update on public.conversations to authenticated;
 grant select on public.messages to authenticated;
 
--- Important: workspace creation and owner membership should be performed by a
--- trusted server action/transaction, not by a client-side sequence. Add a
--- server-side provisioning function before enabling public self-service signup.
+-- Workspace creation and initial owner membership are provisioned atomically
+-- by the trusted RPC defined in migration 0002. Do not create them as separate
+-- browser-side inserts.
