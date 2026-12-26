@@ -42,6 +42,11 @@ begin
 end;
 $$;
 
+revoke all on function public.is_workspace_member(uuid) from public;
+revoke all on function public.has_workspace_role(uuid, public.workspace_role[]) from public;
+grant execute on function public.is_workspace_member(uuid) to authenticated;
+grant execute on function public.has_workspace_role(uuid, public.workspace_role[]) to authenticated;
+
 revoke all on function public.create_workspace_for_current_user(text, text) from public;
 revoke all on function public.create_workspace_for_current_user(text, text) from anon;
 grant execute on function public.create_workspace_for_current_user(text, text) to authenticated;
