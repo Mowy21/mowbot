@@ -39,6 +39,11 @@ export default async function WorkspacePage() {
     .eq("workspace_id", workspace.id)
     .maybeSingle();
 
+  const { count: knowledgeCount } = await supabase
+    .from("knowledge_sources")
+    .select("id", { count: "exact", head: true })
+    .eq("workspace_id", workspace.id);
+
   const profileFields = [profile?.business_name, profile?.category, profile?.description, profile?.location, profile?.business_hours];
   const completedFields = profileFields.filter(value => Boolean(value?.trim())).length;
   const completion = Math.round((completedFields / profileFields.length) * 100);
@@ -60,12 +65,18 @@ export default async function WorkspacePage() {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><p className="text-xs text-zinc-500">{completedFields} de {profileFields.length} campos principales completados</p><Link href="/app/settings" className="rounded-lg bg-violet-500 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-400">Completar perfil <span aria-hidden="true">→</span></Link></div>
       </section>
 
-      <div className="mt-7 grid gap-4 md:grid-cols-2">
+      <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <section className="rounded-2xl border border-white/[.08] bg-[#11111b] p-5">
           <div className="flex items-center justify-between"><p className="text-xs font-medium text-zinc-400">Canal de atención</p><span className="rounded-full border border-amber-300/15 bg-amber-300/[.06] px-2.5 py-1 text-[10px] text-amber-200">Pendiente</span></div>
           <div className="mt-5 flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[.04] text-lg">◉</span><div><h3 className="text-sm font-semibold">WhatsApp Business</h3><p className="mt-1 text-xs text-zinc-500">Conexión y coexistencia</p></div></div>
           <p className="mt-4 text-xs leading-5 text-zinc-500">Todavía no hay un número conectado a este espacio. Podrás preparar la integración sin perder el uso de la aplicación de WhatsApp Business cuando el proveedor lo admita.</p>
           <Link href="/app/channels" className="mt-5 inline-flex text-xs font-medium text-violet-300 hover:text-violet-200">Ver configuración de canales →</Link>
+        </section>
+        <section className="rounded-2xl border border-white/[.08] bg-[#11111b] p-5">
+          <div className="flex items-center justify-between"><p className="text-xs font-medium text-zinc-400">Base de conocimiento</p><span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-zinc-400">En preparación</span></div>
+          <div className="mt-5 flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[.04] text-lg">▧</span><div><h3 className="text-sm font-semibold">Información del negocio</h3><p className="mt-1 text-xs text-zinc-500">Documentos y respuestas frecuentes</p></div></div>
+          <p className="mt-4 text-xs leading-5 text-zinc-500"><span className="font-semibold text-zinc-300">{knowledgeCount ?? 0}</span> documentos guardados. Por ahora se almacenan como borradores y no alimentan respuestas automáticas.</p>
+          <Link href="/app/knowledge" className="mt-5 inline-flex text-xs font-medium text-violet-300 hover:text-violet-200">Administrar información →</Link>
         </section>
         <section className="rounded-2xl border border-white/[.08] bg-[#11111b] p-5">
           <div className="flex items-center justify-between"><p className="text-xs font-medium text-zinc-400">Automatización</p><span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] text-zinc-500">No activada</span></div>
