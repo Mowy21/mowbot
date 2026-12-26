@@ -216,3 +216,29 @@ using (
 );
 
 -- The trigger must also run for DELETE/UPDATE after policy checks.
+
+-- A linked channel connection cannot be moved to another workspace after
+-- conversations have started using it.
+create or replace function public.prevent_channel_connection_workspace_move()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.workspace_id <> old.workspace_id and exists (
+    select 1
+    from public.conversations c
+    where c.connection_id = old.id
+  ) then
+    raise exception 'A channel connection used by conversations cannot change workspace';
+  end if;
+
+  return new;
+end;
+$$;
+
+drop trigger if exists trg_prevent_channel_connection_workspace_move on public.channel_connections;
+create trigger trg_prevent_channel_connection_workspace_move
+before update of workspace_id on public.channel_connections
+for each row execute function public.prevent_channel_connection_workspace_move();
