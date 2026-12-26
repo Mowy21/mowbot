@@ -4,125 +4,184 @@ import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
+type Mode = "login" | "register";
+
 export default function LoginPage() {
+  const [mode, setMode] = useState<Mode>("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState<"success" | "error">("success");
   const [busy, setBusy] = useState(false);
 
-  async function signIn(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function notify(text: string, type: "success" | "error" = "success") {
+    setMessage(text);
+    setMessageType(type);
+  }
+
+  async function signIn() {
     setMessage("");
     setBusy(true);
     try {
       const supabase = createClient();
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      });
       if (error) throw error;
       window.location.assign("/app");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "No se pudo iniciar sesión.");
+      const raw = error instanceof Error ? error.message : "";
+      const friendly = /invalid login credentials/i.test(raw)
+        ? "El correo o la contraseña no son correctos. Comprueba tus datos e inténtalo de nuevo."
+        : /email not confirmed/i.test(raw)
+          ? "Primero confirma tu correo desde el enlace que te enviamos."
+          : raw || "No se pudo iniciar sesión. Inténtalo de nuevo.";
+      notify(friendly, "error");
     } finally {
       setBusy(false);
     }
   }
 
   async function signUp() {
-    setMessage("");
-    setBusy(true);
-    try {
-      const supabase = createClient();
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
-      });
-      if (error) throw error;
-      setMessage("Cuenta creada. Revisa tu correo para confirmar la dirección antes de iniciar sesión.");
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "No se pudo crear la cuenta.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function resetPassword() {
-    if (!email) {
-      setMessage("Escribe tu correo electrónico y vuelve a seleccionar «¿Olvidaste tu contraseña?»."); 
+    if (password.length < 8) {
+      notify("La contraseña debe tener al menos 8 caracteres.", "error");
       return;
     }
     setMessage("");
     setBusy(true);
     try {
       const supabase = createClient();
-      const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/auth/callback?next=/login`,
+      const { data, error } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=/app`,
+        },
       });
       if (error) throw error;
-      setMessage("Si existe una cuenta con ese correo, recibirás un enlace para restablecer tu contraseña.");
+      if (data.session) {
+        window.location.assign("/app");
+        return;
+      }
+      notify("¡Registro recibido! Revisa tu correo y confirma la dirección para activar tu cuenta.");
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "No se pudo enviar el enlace.");
+      const raw = error instanceof Error ? error.message : "";
+      const friendly = /password should be at least|weak password/i.test(raw)
+        ? "Elige una contraseña de al menos 8 caracteres."
+        : /already registered|user already registered/i.test(raw)
+          ? "Ese correo ya tiene una cuenta. Prueba iniciar sesión o recuperar tu contraseña."
+          : raw || "No se pudo crear la cuenta. Revisa tus datos e inténtalo otra vez.";
+      notify(friendly, "error");
     } finally {
       setBusy(false);
     }
   }
 
-  const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
+    if (mode === "register") await signUp();
+    else await signIn();
+  }
+
+  async function resetPassword() {
+    if (!email.trim()) {
+      notify("Escribe tu correo electrónico para enviarte el enlace de recuperación.", "error");
+      return;
+    }
+    setMessage("");
+    setBusy(true);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${window.location.origin}/auth/callback?next=/login`,
+      });
+      if (error) throw error;
+      notify("Si existe una cuenta con ese correo, recibirás un enlace para restablecer tu contraseña.");
+    } catch (error) {
+      notify(error instanceof Error ? error.message : "No se pudo enviar el enlace.", "error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const configured = Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
 
   return (
-    <main id="contenido-acceso" className="relative min-h-screen overflow-hidden bg-[#080b12] text-zinc-100">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-48 -top-48 h-[38rem] w-[38rem] rounded-full bg-teal-400/[.10] blur-[110px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-64 right-[28%] h-[34rem] w-[34rem] rounded-full bg-blue-500/[.10] blur-[110px]" />
+    <main id="contenido-acceso" className="relative min-h-screen overflow-hidden bg-[#050b18] text-zinc-100">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-48 -top-48 h-[38rem] w-[38rem] rounded-full bg-cyan-500/[.13] blur-[120px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-64 right-[-8rem] h-[38rem] w-[38rem] rounded-full bg-blue-600/[.16] blur-[120px]" />
 
-      <div className="relative mx-auto grid min-h-screen w-full max-w-[1440px] lg:grid-cols-[1.08fr_.92fr]">
-        <section className="flex flex-col justify-between px-6 pb-10 pt-8 sm:px-10 lg:px-14 lg:py-12 xl:px-20">
-          <Link href="/" aria-label="MowBot, ir al inicio" className="inline-flex w-fit items-center rounded-lg focus-visible:outline-offset-4">
-            <img src="/mowbot-logo.svg" alt="MowBot Business OS" className="h-12 w-auto sm:h-[3.35rem]" />
-          </Link>
+      <header className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 py-6 sm:px-10 lg:px-14">
+        <Link href="/" aria-label="MowBot, ir al inicio" className="inline-flex rounded-lg focus-visible:outline-offset-4">
+          <img src="/mowbot-logo.svg" alt="MowBot Business OS" className="h-10 w-auto sm:h-12" />
+        </Link>
+        <Link href="/" className="text-xs font-medium text-zinc-400 transition hover:text-cyan-200 sm:text-sm">Volver al inicio</Link>
+      </header>
 
-          <div className="mx-auto w-full max-w-xl py-14 lg:py-20">
-            <p className="text-[10px] font-bold tracking-[.24em] text-teal-300 sm:text-xs">BIENVENIDO DE NUEVO</p>
-            <h1 className="mt-5 max-w-xl text-[2.65rem] font-semibold leading-[1.08] tracking-[-.045em] text-white sm:text-5xl xl:text-[3.65rem]">
-              Tu negocio sigue <span className="bg-gradient-to-r from-teal-300 via-cyan-300 to-blue-400 bg-clip-text text-transparent">avanzando.</span>
+      <div className="relative z-10 mx-auto grid w-full max-w-[1320px] items-center gap-10 px-5 pb-14 pt-4 sm:px-10 lg:min-h-[calc(100vh-170px)] lg:grid-cols-[1.08fr_.92fr] lg:gap-14 lg:px-14 lg:pb-16">
+        <section className="relative flex min-h-[470px] flex-col justify-center overflow-hidden rounded-[2rem] border border-cyan-300/15 bg-gradient-to-br from-[#07335a] via-[#082347] to-[#07142b] px-7 py-9 shadow-[0_30px_100px_rgba(0,0,0,.32)] sm:px-10 sm:py-12">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-cyan-400/15 blur-3xl" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl" />
+          <div className="relative z-10 max-w-[440px]">
+            <p className="text-[10px] font-bold tracking-[.24em] text-cyan-200 sm:text-xs">MOWBOT · BUSINESS OS</p>
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-[-.045em] text-white sm:text-5xl xl:text-[3.6rem]">
+              Tu negocio,
+              <br />
+              <span className="bg-gradient-to-r from-teal-200 via-cyan-300 to-blue-400 bg-clip-text text-transparent">en movimiento.</span>
             </h1>
-            <p className="mt-6 max-w-lg text-sm leading-7 text-zinc-400 sm:text-base">
-              Vuelve a tus conversaciones, tu vendedor con IA y las herramientas que ayudan a organizar y hacer crecer tu operación.
+            <p className="mt-5 max-w-md text-sm leading-7 text-blue-100/75 sm:text-base">
+              Conversaciones, automatizaciones y herramientas para que tu operación avance desde un solo lugar.
             </p>
-
-            <div className="mt-12 grid grid-cols-3 gap-3 sm:gap-5">
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {[
-                { step: "01", title: "Recibe", detail: "Una conversación", color: "text-teal-300" },
-                { step: "02", title: "Responde", detail: "Tu vendedor con IA", color: "text-cyan-300" },
-                { step: "03", title: "Avanza", detail: "Una oportunidad", color: "text-blue-300" },
-              ].map((item) => (
-                <div key={item.step} className="border-t border-white/10 pt-4">
-                  <span className={`text-[10px] font-semibold tracking-[.18em] ${item.color}`}>{item.step}</span>
-                  <p className="mt-3 text-sm font-semibold text-white sm:text-base">{item.title}</p>
-                  <p className="mt-1 text-[10px] leading-5 text-zinc-500 sm:text-xs">{item.detail}</p>
+                ["01", "Atiende mejor", "Centraliza tus conversaciones."],
+                ["02", "Automatiza", "Deja que tu asistente te ayude."],
+                ["03", "Organiza", "Ten el contexto a la mano."],
+                ["04", "Crece", "Toma decisiones con claridad."],
+              ].map(([number, title, detail]) => (
+                <div key={number} className="rounded-2xl border border-white/10 bg-white/[.045] p-4 backdrop-blur-sm">
+                  <span className="text-[10px] font-bold tracking-[.18em] text-cyan-300">{number}</span>
+                  <p className="mt-2 text-sm font-semibold text-white">{title}</p>
+                  <p className="mt-1 text-xs leading-5 text-blue-100/60">{detail}</p>
                 </div>
               ))}
             </div>
-
-            <div className="mt-10 flex items-center gap-3 rounded-2xl border border-white/[.07] bg-white/[.025] p-4 sm:p-5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-teal-300/15 bg-teal-300/[.07] text-lg text-teal-200">✳</div>
-              <p className="text-xs leading-6 text-zinc-400 sm:text-sm">Tu equipo, tus clientes y tus automatizaciones <span className="font-medium text-zinc-200">en un solo lugar.</span></p>
-            </div>
           </div>
-
-          <footer className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] text-zinc-600">
-            <span>© {new Date().getFullYear()} MowBot</span>
-            <span className="hidden text-zinc-800 sm:inline">·</span>
-            <span>Business OS</span>
-            <Link href="/" className="ml-auto transition hover:text-teal-200">Conoce MowBot</Link>
-          </footer>
+          <div className="pointer-events-none absolute -bottom-5 -right-8 w-[45%] max-w-[310px] opacity-95 sm:-bottom-8 sm:right-0 sm:w-[43%]">
+            <img src="/mowbot-otter.svg" alt="Nutria mascota de MowBot" className="h-auto w-full drop-shadow-[0_18px_35px_rgba(0,195,255,.2)]" />
+          </div>
+          <div className="relative z-10 mt-10 flex items-center gap-3 sm:mt-12">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-200/20 bg-cyan-300/10 text-lg">✦</span>
+            <p className="text-xs text-blue-100/70">Una plataforma. Más claridad para tu negocio.</p>
+          </div>
         </section>
 
-        <section className="relative flex items-center justify-center border-t border-white/[.07] bg-[#0c101a]/80 px-5 py-12 sm:px-10 lg:border-l lg:border-t-0 lg:px-12 xl:px-20">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(20,184,166,.075),transparent_58%)]" />
-          <div className="relative w-full max-w-[430px]">
-            <div className="mb-8">
-              <p className="text-[10px] font-bold tracking-[.22em] text-teal-300">TU ESPACIO DE TRABAJO</p>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-[1.8rem]">Inicia sesión</h2>
-              <p className="mt-2 text-sm text-zinc-500">Entra a tu espacio de trabajo para continuar.</p>
+        <section className="flex items-center justify-center py-4 lg:py-10">
+          <div className="w-full max-w-[440px] rounded-[2rem] border border-white/10 bg-[#0b1221]/90 p-6 shadow-[0_30px_100px_rgba(0,0,0,.38)] backdrop-blur-xl sm:p-9">
+            <div className="mb-7">
+              <p className="text-[10px] font-bold tracking-[.22em] text-cyan-300">TU ESPACIO DE TRABAJO</p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-[1.9rem]">
+                {mode === "login" ? "Bienvenido de nuevo" : "Crea tu cuenta"}
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-zinc-400">
+                {mode === "login"
+                  ? "Inicia sesión y continúa donde lo dejaste."
+                  : "Empieza a organizar tu negocio con MowBot."}
+              </p>
+            </div>
+
+            <div className="mb-6 grid grid-cols-2 rounded-xl border border-white/10 bg-black/20 p-1">
+              <button type="button" onClick={() => { setMode("login"); setMessage(""); }} aria-pressed={mode === "login"} className={`rounded-lg px-3 py-2.5 text-xs font-semibold transition ${mode === "login" ? "bg-cyan-400 text-[#061321] shadow-lg shadow-cyan-950/30" : "text-zinc-400 hover:text-white"}`}>
+                Iniciar sesión
+              </button>
+              <button type="button" onClick={() => { setMode("register"); setMessage(""); }} aria-pressed={mode === "register"} className={`rounded-lg px-3 py-2.5 text-xs font-semibold transition ${mode === "register" ? "bg-cyan-400 text-[#061321] shadow-lg shadow-cyan-950/30" : "text-zinc-400 hover:text-white"}`}>
+                Crear cuenta
+              </button>
             </div>
 
             {!configured ? (
@@ -130,44 +189,51 @@ export default function LoginPage() {
                 La autenticación todavía no está configurada. Añade la URL del proyecto Supabase y su clave pública en las variables de entorno de Cloudflare.
               </div>
             ) : (
-              <form onSubmit={signIn} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <label className="block text-xs font-medium text-zinc-300">
                   Correo electrónico
-                  <input required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="nombre@empresa.com" className="mt-2.5 w-full rounded-xl border border-white/[.12] bg-[#090d15] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-zinc-600 hover:border-white/20 focus:border-teal-300/70 focus:ring-4 focus:ring-teal-300/[.08]" />
+                  <input required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="nombre@empresa.com" className="mt-2.5 w-full rounded-xl border border-white/[.13] bg-[#070d19] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-zinc-600 hover:border-white/25 focus:border-cyan-300/70 focus:ring-4 focus:ring-cyan-300/[.08]" />
                 </label>
                 <label className="block text-xs font-medium text-zinc-300">
                   Contraseña
-                  <input required type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Tu contraseña" className="mt-2.5 w-full rounded-xl border border-white/[.12] bg-[#090d15] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-zinc-600 hover:border-white/20 focus:border-teal-300/70 focus:ring-4 focus:ring-teal-300/[.08]" />
+                  <input required type="password" minLength={mode === "register" ? 8 : 1} autoComplete={mode === "register" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={mode === "register" ? "Crea una contraseña (mín. 8 caracteres)" : "Tu contraseña"} className="mt-2.5 w-full rounded-xl border border-white/[.13] bg-[#070d19] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-zinc-600 hover:border-white/25 focus:border-cyan-300/70 focus:ring-4 focus:ring-cyan-300/[.08]" />
+                  {mode === "register" && <span className="mt-2 block text-[11px] text-zinc-500">Usa al menos 8 caracteres.</span>}
                 </label>
 
-                <div className="flex justify-end">
-                  <button type="button" onClick={resetPassword} disabled={busy} className="text-xs font-medium text-teal-300 transition hover:text-cyan-200 disabled:opacity-50">¿Olvidaste tu contraseña?</button>
-                </div>
+                {mode === "login" && (
+                  <div className="flex justify-end">
+                    <button type="button" onClick={resetPassword} disabled={busy} className="text-xs font-medium text-cyan-300 transition hover:text-cyan-100 disabled:opacity-50">¿Olvidaste tu contraseña?</button>
+                  </div>
+                )}
 
-                {message && <p role="status" aria-live="polite" className="rounded-xl border border-teal-300/15 bg-teal-300/[.06] p-3 text-xs leading-5 text-teal-100">{message}</p>}
+                {message && (
+                  <p role="status" aria-live="polite" className={`rounded-xl border p-3 text-xs leading-5 ${messageType === "error" ? "border-rose-400/20 bg-rose-400/[.07] text-rose-200" : "border-cyan-300/15 bg-cyan-300/[.06] text-cyan-100"}`}>
+                    {message}
+                  </p>
+                )}
 
-                <button disabled={busy} className="w-full rounded-xl bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-500 px-4 py-3.5 text-sm font-semibold text-[#071018] shadow-lg shadow-cyan-950/30 transition hover:brightness-110 disabled:cursor-wait disabled:opacity-50">
-                  {busy ? "Procesando..." : "Iniciar sesión"}
+                <button type="submit" disabled={busy} className="w-full rounded-xl bg-gradient-to-r from-teal-300 via-cyan-400 to-blue-500 px-4 py-3.5 text-sm font-bold text-[#061321] shadow-lg shadow-cyan-950/30 transition hover:brightness-110 disabled:cursor-wait disabled:opacity-55">
+                  {busy ? "Procesando..." : mode === "login" ? "Iniciar sesión" : "Crear mi cuenta gratis"}
                 </button>
-                <div className="flex items-center gap-3 py-1">
-                  <div className="h-px flex-1 bg-white/[.08]" />
-                  <span className="text-[10px] text-zinc-600">¿Aún no tienes cuenta?</span>
-                  <div className="h-px flex-1 bg-white/[.08]" />
-                </div>
-                <button type="button" disabled={busy || password.length < 8 || !email} onClick={signUp} className="w-full rounded-xl border border-white/[.13] bg-white/[.025] px-4 py-3.5 text-sm font-medium text-zinc-200 transition hover:border-teal-300/30 hover:bg-teal-300/[.04] disabled:cursor-not-allowed disabled:opacity-40">
-                  Crea tu cuenta gratis
-                </button>
-                <p className="text-center text-[10px] leading-5 text-zinc-600">Al registrarte, recibirás un correo para confirmar tu dirección.</p>
+                {mode === "register" ? (
+                  <p className="text-center text-[11px] leading-5 text-zinc-500">Te enviaremos un correo para confirmar tu dirección y activar la cuenta.</p>
+                ) : (
+                  <p className="text-center text-[11px] leading-5 text-zinc-500">¿Todavía no tienes una cuenta? <button type="button" onClick={() => { setMode("register"); setMessage(""); }} className="font-semibold text-cyan-300 transition hover:text-cyan-100">Regístrate gratis</button></p>
+                )}
               </form>
             )}
 
-            <div className="mt-9 border-t border-white/[.07] pt-5">
-              <p className="text-center text-[10px] leading-5 text-zinc-600">Tu espacio sigue listo donde lo dejaste.</p>
-              <p className="mt-3 text-center text-[10px] text-zinc-700">MowBot · Acceso seguro a tu espacio de trabajo</p>
+            <div className="mt-8 border-t border-white/[.07] pt-5">
+              <p className="text-center text-[10px] leading-5 text-zinc-600">MowBot · Acceso seguro a tu espacio de trabajo</p>
             </div>
           </div>
         </section>
       </div>
+
+      <footer className="relative z-10 mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-between gap-3 border-t border-white/[.07] px-5 py-5 text-[10px] text-zinc-600 sm:px-10 lg:px-14">
+        <span>© {new Date().getFullYear()} MowBot Business OS</span>
+        <Link href="/" className="transition hover:text-cyan-200">Conoce la plataforma</Link>
+      </footer>
     </main>
   );
 }
