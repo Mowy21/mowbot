@@ -36,9 +36,11 @@ The workspace creation RPC creates the workspace, assigns the authenticated user
 - `/login` supports email/password registration and sign-in.
 - `/auth/callback` exchanges confirmation codes for a session.
 - `/setup` creates the first workspace through `create_workspace`.
-- `/app` loads the signed-in user's membership, workspace and business profile.
+- `/app` loads the signed-in user's membership, workspace and business profile and shows setup progress derived from saved profile fields.
+- `/app` is wrapped in an authenticated workspace shell with responsive navigation and a Supabase sign-out action.
 - `/app/settings` lets workspace owners and admins update the business profile. Row-level security remains the database authorization boundary.
+- `/app/channels` explains the WhatsApp Business coexistence onboarding path and accurately displays the channel as disconnected while provider approval and connection work remain pending. It does not collect credentials or claim to have connected a number.
 
 The initial account and workspace flow has been exercised successfully: registration, email confirmation, sign-in, workspace creation, and loading the workspace membership/profile. These checks validate the onboarding path only; they are not a substitute for automated authorization tests, tenant-isolation tests, or a broader security review.
 
-This is a working foundation, not a completed production release. WhatsApp provider onboarding, coexistence verification, webhook processing, conversations, message delivery, team invitations, billing, monitoring and end-to-end security tests remain separate work items. Do not present those modules as active until they are implemented and tested.
+This is a working foundation, not a completed production release. WhatsApp provider onboarding, an actual embedded connection flow, coexistence verification, webhook processing, conversations, message delivery, team invitations, billing, monitoring and end-to-end security tests remain separate work items. The current channel page is onboarding guidance only; it is not an active integration. Do not present those modules as active until they are implemented and tested.
