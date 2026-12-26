@@ -163,7 +163,7 @@ export default function LoginPage() {
 
             <div className="mt-9 border-t border-white/[.07] pt-5">
               <p className="text-center text-[10px] leading-5 text-zinc-600">Tu espacio sigue listo donde lo dejaste.</p>
-              <p className="mt-3 flex justify-center gap-5 text-[10px] text-zinc-600"><Link href="/" className="transition hover:text-teal-200">Privacidad</Link><Link href="/" className="transition hover:text-teal-200">Términos</Link><Link href="/" className="transition hover:text-teal-200">Ayuda</Link></p>
+              <p className="mt-3 text-center text-[10px] text-zinc-700">MowBot · Acceso seguro a tu espacio de trabajo</p>
             </div>
           </div>
         </section>
