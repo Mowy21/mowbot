@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
@@ -45,7 +46,10 @@ export default async function WorkspacePage() {
         <p className="text-xs font-semibold tracking-[.2em] text-violet-300">MOWBOT · BUSINESS OS</p>
         <div className="mt-8 flex flex-wrap items-start justify-between gap-4">
           <div><h1 className="text-3xl font-semibold">{profile?.business_name || workspace.name}</h1><p className="mt-2 text-sm text-zinc-400">Tu espacio de trabajo ya está vinculado a tu cuenta.</p></div>
-          <span className="rounded-full border border-emerald-400/20 bg-emerald-400/[.06] px-3 py-1.5 text-xs text-emerald-300">{membership.role}</span>
+          <div className="flex items-center gap-3">
+            <span className="rounded-full border border-emerald-400/20 bg-emerald-400/[.06] px-3 py-1.5 text-xs text-emerald-300">{membership.role}</span>
+            <Link href="/app/settings" className="rounded-lg border border-white/10 px-3 py-2 text-xs text-zinc-200 transition hover:border-violet-400/50 hover:text-white">Configurar negocio</Link>
+          </div>
         </div>
         <section className="mt-8 rounded-2xl border border-white/10 bg-[#11111b] p-6">
           <h2 className="text-sm font-semibold">Espacio de trabajo</h2>
