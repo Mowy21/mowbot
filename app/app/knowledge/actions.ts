@@ -36,9 +36,12 @@ export async function createKnowledgeSource(
   if (!allowedCategories.includes(category)) return { status: "error", message: "Selecciona una categoría válida." };
 
   const context = await getManagerContext();
-  if (!("supabase" in context)) return { status: "error", message: context.error };
+  if (!("supabase" in context) || !context.supabase) {
+    return { status: "error", message: "error" in context && typeof context.error === "string" ? context.error : "No se pudo validar tu acceso." };
+  }
+  const supabase = context.supabase;
 
-  const { error } = await context.supabase.from("knowledge_sources").insert({
+  const { error } = await supabase.from("knowledge_sources").insert({
     workspace_id: context.workspaceId, title, category, content, status: "draft", created_by: context.userId,
   });
   if (error) return { status: "error", message: "No se pudo guardar el contenido. Comprueba tus permisos e inténtalo de nuevo." };
@@ -54,9 +57,10 @@ export async function toggleKnowledgeArchive(formData: FormData): Promise<void> 
   if (!/^[0-9a-f-]{36}$/i.test(id) || !["draft", "archived"].includes(nextStatus)) return;
 
   const context = await getManagerContext();
-  if (!("supabase" in context)) return;
+  if (!("supabase" in context) || !context.supabase) return;
 
-  const { error } = await context.supabase.from("knowledge_sources")
+  const supabase = context.supabase;
+  const { error } = await supabase.from("knowledge_sources")
     .update({ status: nextStatus, updated_at: new Date().toISOString() })
     .eq("id", id).eq("workspace_id", context.workspaceId);
   if (error) return;
