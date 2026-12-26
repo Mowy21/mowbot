@@ -8,6 +8,7 @@ const items = [
   { href: "/app/settings", label: "Perfil del negocio", icon: "▤" },
   { href: "/app/knowledge", label: "Base de conocimiento", icon: "▧" },
   { href: "/app/assistant", label: "Asistente", icon: "✳" },
+  { href: "/app/inbox", label: "Conversaciones", icon: "◌" },
   { href: "/app/channels", label: "Canales y WhatsApp", icon: "◉" },
 ];
 
