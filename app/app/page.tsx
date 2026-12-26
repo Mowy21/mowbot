@@ -37,17 +37,17 @@ export default async function WorkspacePage() {
   return (
     <main className="mx-auto max-w-6xl">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div><p className="text-[10px] font-semibold tracking-[.22em] text-violet-300">VISTA GENERAL</p><h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-[2.1rem]">{businessName}</h1><p className="mt-2 text-sm text-zinc-400">Todo lo importante de tu operación, en un solo lugar.</p></div>
+        <div><p className="text-[10px] font-semibold tracking-[.22em] text-teal-300">VISTA GENERAL</p><h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-[2.1rem]">{businessName}</h1><p className="mt-2 text-sm text-zinc-400">Todo lo importante de tu operación, en un solo lugar.</p></div>
         <span className="rounded-full border border-white/10 bg-white/[.025] px-3 py-1.5 text-[11px] capitalize text-zinc-400">Rol · {membership.role}</span>
       </div>
 
-      <section className="relative mt-8 overflow-hidden rounded-[1.6rem] border border-violet-300/15 bg-[#11111b] p-5 shadow-[0_20px_80px_rgba(0,0,0,.22)] sm:p-7">
-        <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-violet-500/[.13] blur-3xl" />
+      <section className="relative mt-8 overflow-hidden rounded-[1.6rem] border border-teal-300/15 bg-[#11111b] p-5 shadow-[0_20px_80px_rgba(0,0,0,.22)] sm:p-7">
+        <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-teal-500/[.13] blur-3xl" />
         <div className="relative grid gap-7 lg:grid-cols-[minmax(0,1fr)_220px] lg:items-center">
-          <div className="max-w-2xl"><div className="inline-flex items-center gap-2 rounded-full border border-violet-300/15 bg-violet-300/[.07] px-3 py-1.5 text-[10px] font-medium tracking-wide text-violet-200"><span className="h-1.5 w-1.5 rounded-full bg-violet-300" /> CONFIGURACIÓN INICIAL</div><h2 className="mt-4 text-xl font-semibold sm:text-2xl">Construye una base sólida para tu negocio</h2><p className="mt-2 max-w-xl text-sm leading-6 text-zinc-400">Completa tu perfil y organiza la información comercial. Después podrás preparar tus canales y automatizaciones con datos reales.</p><Link href="/app/settings" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-violet-500 px-4 py-3 text-xs font-semibold text-white shadow-lg shadow-violet-950/30 transition hover:bg-violet-400">Completar perfil <span aria-hidden="true">→</span></Link></div>
+          <div className="max-w-2xl"><div className="inline-flex items-center gap-2 rounded-full border border-teal-300/15 bg-teal-300/[.07] px-3 py-1.5 text-[10px] font-medium tracking-wide text-teal-200"><span className="h-1.5 w-1.5 rounded-full bg-teal-300" /> CONFIGURACIÓN INICIAL</div><h2 className="mt-4 text-xl font-semibold sm:text-2xl">Construye una base sólida para tu negocio</h2><p className="mt-2 max-w-xl text-sm leading-6 text-zinc-400">Completa tu perfil y organiza la información comercial. Después podrás preparar tus canales y automatizaciones con datos reales.</p><Link href="/app/settings" className="mt-5 inline-flex items-center gap-2 rounded-xl bg-teal-500 px-4 py-3 text-xs font-semibold text-white shadow-lg shadow-teal-950/30 transition hover:bg-teal-400">Completar perfil <span aria-hidden="true">→</span></Link></div>
           <div className="rounded-2xl border border-white/[.08] bg-black/20 p-5">
             <div className="flex items-end justify-between"><span className="text-xs text-zinc-400">Perfil del negocio</span><span className="text-2xl font-semibold tabular-nums">{completion}<span className="text-sm text-zinc-500">%</span></span></div>
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-indigo-400 transition-all" style={{ width: `${completion}%` }} /></div>
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-teal-500 to-indigo-400 transition-all" style={{ width: `${completion}%` }} /></div>
             <p className="mt-3 text-[11px] text-zinc-500">{completedFields} de {profileFields.length} datos principales completados</p>
           </div>
         </div>
@@ -55,11 +55,11 @@ export default async function WorkspacePage() {
 
       <div className="mt-9 flex items-end justify-between gap-3"><div><p className="text-[10px] font-semibold tracking-[.2em] text-zinc-500">TU OPERACIÓN</p><h2 className="mt-2 text-lg font-semibold">Módulos del espacio</h2></div><span className="text-[10px] text-zinc-600">Estado actual</span></div>
       <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {modules.map((module) => <section key={module.title} className="group flex min-h-[235px] flex-col rounded-2xl border border-white/[.08] bg-[#11111b] p-5 transition hover:-translate-y-0.5 hover:border-violet-300/20 hover:bg-[#141420]">
-          <div className="flex items-center justify-between"><span className="text-[9px] font-semibold tracking-[.18em] text-zinc-500">{module.eyebrow}</span><span className={`rounded-full border px-2.5 py-1 text-[10px] ${module.tone === "amber" ? "border-amber-300/15 bg-amber-300/[.05] text-amber-200" : module.tone === "violet" ? "border-violet-300/15 bg-violet-300/[.05] text-violet-200" : "border-white/10 text-zinc-400"}`}>{module.status}</span></div>
-          <div className="mt-5 flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[.035] text-lg text-violet-200">{module.icon}</span><h3 className="text-sm font-semibold">{module.title}</h3></div>
+        {modules.map((module) => <section key={module.title} className="group flex min-h-[235px] flex-col rounded-2xl border border-white/[.08] bg-[#11111b] p-5 transition hover:-translate-y-0.5 hover:border-teal-300/20 hover:bg-[#141420]">
+          <div className="flex items-center justify-between"><span className="text-[9px] font-semibold tracking-[.18em] text-zinc-500">{module.eyebrow}</span><span className={`rounded-full border px-2.5 py-1 text-[10px] ${module.tone === "amber" ? "border-amber-300/15 bg-amber-300/[.05] text-amber-200" : module.tone === "violet" ? "border-teal-300/15 bg-teal-300/[.05] text-teal-200" : "border-white/10 text-zinc-400"}`}>{module.status}</span></div>
+          <div className="mt-5 flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[.035] text-lg text-teal-200">{module.icon}</span><h3 className="text-sm font-semibold">{module.title}</h3></div>
           <p className="mt-4 flex-1 text-xs leading-6 text-zinc-500">{module.description}</p>
-          <Link href={module.href} className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-violet-300 transition group-hover:text-violet-200">{module.action} <span aria-hidden="true">→</span></Link>
+          <Link href={module.href} className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-teal-300 transition group-hover:text-teal-200">{module.action} <span aria-hidden="true">→</span></Link>
         </section>)}
       </div>
 

@@ -35,9 +35,9 @@ export default async function AssistantPage() {
 
   return (
     <main className="mx-auto max-w-5xl">
-      <Link href="/app" className="text-xs text-teal-300 transition hover:text-teal-200">← Volver al resumen</Link>
+      <Link href="/app" className="text-xs text-violet-300 transition hover:text-violet-200">← Volver al resumen</Link>
       <header className="mt-6 flex flex-wrap items-end justify-between gap-4">
-        <div><p className="text-[10px] font-semibold tracking-[.22em] text-teal-300">AUTOMATIZACIÓN</p><h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-[2.1rem]">Asistente del negocio</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">Define la identidad, el tono y las reglas de atención que usaremos para preparar tu asistente.</p></div>
+        <div><p className="text-[10px] font-semibold tracking-[.22em] text-violet-300">AUTOMATIZACIÓN</p><h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-[2.1rem]">Asistente del negocio</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">Define la identidad, el tono y las reglas de atención que usaremos para preparar tu asistente.</p></div>
         <span className="rounded-full border border-amber-300/15 bg-amber-300/[.05] px-3 py-1.5 text-[10px] text-amber-200">Configuración · Borrador</span>
       </header>
 
@@ -57,10 +57,10 @@ export default async function AssistantPage() {
             <p className="text-[10px] font-semibold tracking-[.16em] text-zinc-500">FUENTES ACTIVAS</p>
             <p className="mt-2 text-3xl font-semibold tabular-nums">{activeKnowledgeCount ?? 0}</p>
             <p className="mt-1 text-xs leading-5 text-zinc-500">Documentos activos disponibles para una futura conexión con el asistente.</p>
-            <Link href="/app/knowledge" className="mt-4 inline-flex text-xs font-medium text-teal-300 hover:text-teal-200">Gestionar conocimiento →</Link>
+            <Link href="/app/knowledge" className="mt-4 inline-flex text-xs font-medium text-violet-300 hover:text-violet-200">Gestionar conocimiento →</Link>
           </section>
-          <section className="rounded-2xl border border-teal-300/10 bg-teal-300/[.035] p-5">
-            <p className="text-xs font-semibold text-teal-100">Siguiente etapa</p>
+          <section className="rounded-2xl border border-violet-300/10 bg-violet-300/[.035] p-5">
+            <p className="text-xs font-semibold text-violet-100">Siguiente etapa</p>
             <p className="mt-2 text-xs leading-5 text-zinc-400">Conectar recuperación de conocimiento, reglas de negocio, pruebas controladas y derivación a atención humana.</p>
           </section>
         </aside>

@@ -24,7 +24,7 @@ export default async function BusinessSettingsPage() {
         <div className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-[#11111b] p-6">
           <h1 className="text-xl font-semibold">No pudimos cargar tu espacio</h1>
           <p className="mt-3 text-sm leading-6 text-zinc-400">Actualiza la página. Si el problema continúa, revisa la conexión con Supabase.</p>
-          <Link href="/app" className="mt-5 inline-block text-sm text-violet-300">Volver al panel</Link>
+          <Link href="/app" className="mt-5 inline-block text-sm text-teal-300">Volver al panel</Link>
         </div>
       </main>
     );
@@ -58,9 +58,9 @@ export default async function BusinessSettingsPage() {
   return (
     <main className="min-h-screen bg-[#09090f] px-5 py-8 text-zinc-100 sm:px-8 sm:py-10">
       <div className="mx-auto max-w-3xl">
-        <Link href="/app" className="text-xs text-violet-300 transition hover:text-violet-200">← Volver al espacio</Link>
+        <Link href="/app" className="text-xs text-teal-300 transition hover:text-teal-200">← Volver al espacio</Link>
         <header className="mt-7">
-          <p className="text-xs font-semibold tracking-[.2em] text-violet-300">MOWBOT · CONFIGURACIÓN</p>
+          <p className="text-xs font-semibold tracking-[.2em] text-teal-300">MOWBOT · CONFIGURACIÓN</p>
           <h1 className="mt-4 text-3xl font-semibold">Perfil del negocio</h1>
           <p className="mt-2 text-sm leading-6 text-zinc-400">Administra la información principal de tu negocio. Estos datos servirán como base para configurar tus canales y asistentes.</p>
         </header>

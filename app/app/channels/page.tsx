@@ -11,7 +11,7 @@ export default function ChannelsPage() {
   return (
     <main className="mx-auto max-w-5xl">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div><p className="text-xs font-semibold tracking-[.18em] text-teal-300">CANALES E INTEGRACIONES</p><h1 className="mt-3 text-3xl font-semibold tracking-tight">Conecta tus canales</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">Centraliza la atención de tus clientes y prepara WhatsApp Business para trabajar junto con tu equipo.</p></div>
+        <div><p className="text-xs font-semibold tracking-[.18em] text-violet-300">CANALES E INTEGRACIONES</p><h1 className="mt-3 text-3xl font-semibold tracking-tight">Conecta tus canales</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">Centraliza la atención de tus clientes y prepara WhatsApp Business para trabajar junto con tu equipo.</p></div>
         <span className="rounded-full border border-amber-300/20 bg-amber-300/[.06] px-3 py-1.5 text-xs text-amber-200">Configuración pendiente</span>
       </div>
 
@@ -32,17 +32,17 @@ export default function ChannelsPage() {
       <section className="mt-8">
         <div><h2 className="text-lg font-semibold">Cómo será la conexión</h2><p className="mt-1 text-xs text-zinc-500">Proceso de preparación. No se ejecuta ningún cambio en tu cuenta de Meta desde esta pantalla.</p></div>
         <ol className="mt-5 grid gap-3 sm:grid-cols-2">
-          {steps.map(step => <li key={step.number} className="rounded-xl border border-white/[.07] bg-[#11111b] p-5"><span className="text-xs font-semibold tracking-wider text-teal-300">{step.number}</span><h3 className="mt-3 text-sm font-semibold">{step.title}</h3><p className="mt-2 text-xs leading-5 text-zinc-500">{step.description}</p></li>)}
+          {steps.map(step => <li key={step.number} className="rounded-xl border border-white/[.07] bg-[#11111b] p-5"><span className="text-xs font-semibold tracking-wider text-violet-300">{step.number}</span><h3 className="mt-3 text-sm font-semibold">{step.title}</h3><p className="mt-2 text-xs leading-5 text-zinc-500">{step.description}</p></li>)}
         </ol>
       </section>
 
-      <section className="mt-8 rounded-2xl border border-teal-400/15 bg-teal-400/[.04] p-5 sm:p-6">
+      <section className="mt-8 rounded-2xl border border-violet-400/15 bg-violet-400/[.04] p-5 sm:p-6">
         <h2 className="text-sm font-semibold">Antes de conectar</h2>
         <ul className="mt-3 grid gap-2 text-xs leading-5 text-zinc-400 sm:grid-cols-2"><li>• Acceso administrativo al portafolio comercial de Meta.</li><li>• Un número que cumpla los requisitos del proveedor.</li><li>• Autorización del titular del negocio.</li><li>• Credenciales y eventos de webhook configurados de forma segura.</li></ul>
         <p className="mt-4 border-t border-white/[.07] pt-4 text-[11px] leading-5 text-zinc-500">La disponibilidad de coexistencia depende de los requisitos vigentes de Meta y del proveedor elegido. Antes de activar el canal se comprobará la elegibilidad del número y se realizará una prueba controlada.</p>
       </section>
 
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-3"><Link href="/app" className="text-xs text-teal-300 hover:text-teal-200">← Volver al resumen</Link><Link href="/app/settings" className="rounded-lg border border-white/10 px-4 py-2.5 text-xs text-zinc-300 transition hover:border-teal-400/30 hover:text-white">Revisar perfil del negocio</Link></div>
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-3"><Link href="/app" className="text-xs text-violet-300 hover:text-violet-200">← Volver al resumen</Link><Link href="/app/settings" className="rounded-lg border border-white/10 px-4 py-2.5 text-xs text-zinc-300 transition hover:border-violet-400/30 hover:text-white">Revisar perfil del negocio</Link></div>
     </main>
   );
 }
