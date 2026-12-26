@@ -6,8 +6,6 @@ export async function middleware(request: NextRequest) {
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-  // Keep the public demo deployable before a Supabase project is configured.
   if (!url || !key) return response;
 
   const supabase = createServerClient(url, key, {
@@ -18,15 +16,21 @@ export async function middleware(request: NextRequest) {
       setAll(cookiesToSet) {
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
-        cookiesToSet.forEach(({ name, value, options }) => {
-          response.cookies.set(name, value, options);
-        });
+        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
       },
     },
   });
 
-  // getClaims validates the access token against Supabase Auth.
-  await supabase.auth.getClaims();
+  const { data, error } = await supabase.auth.getClaims();
+  const isProtectedRoute = request.nextUrl.pathname.startsWith("/app") ||
+    request.nextUrl.pathname.startsWith("/setup");
+
+  if (isProtectedRoute && (error || !data?.claims?.sub)) {
+    const loginUrl = new URL("/login", request.url);
+    loginUrl.searchParams.set("next", request.nextUrl.pathname);
+    return NextResponse.redirect(loginUrl);
+  }
+
   return response;
 }
 
