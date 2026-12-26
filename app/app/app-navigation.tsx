@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const items = [
   { href: "/app", label: "Resumen", icon: "⌂" },
   { href: "/app/settings", label: "Perfil del negocio", icon: "▤" },
+  { href: "/app/knowledge", label: "Base de conocimiento", icon: "▧" },
   { href: "/app/channels", label: "Canales y WhatsApp", icon: "◉" },
 ];
 
