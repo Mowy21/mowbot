@@ -39,7 +39,7 @@ export default async function WorkspacePage() {
     .eq("workspace_id", workspace.id)
     .maybeSingle();
 
-  const profileFields = [profile?.business_name, profile?.category, profile?.description, profile?.location, profile?.business_hours, profile?.timezone];
+  const profileFields = [profile?.business_name, profile?.category, profile?.description, profile?.location, profile?.business_hours];
   const completedFields = profileFields.filter(value => Boolean(value?.trim())).length;
   const completion = Math.round((completedFields / profileFields.length) * 100);
   const businessName = profile?.business_name || workspace.name;
