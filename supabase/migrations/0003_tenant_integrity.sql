@@ -89,6 +89,15 @@ declare
   actor_role text;
   owner_count integer;
 begin
+  -- Trusted server-side operations may manage memberships; ordinary users
+  -- must pass the owner/admin checks below.
+  if auth.role() = 'service_role' then
+    if tg_op = 'DELETE' then
+      return old;
+    end if;
+    return new;
+  end if;
+
   select wm.role into actor_role
   from public.workspace_members wm
   where wm.workspace_id = old.workspace_id
