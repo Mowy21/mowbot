@@ -65,7 +65,7 @@ export default function BusinessProfileForm({
 
     try {
       const supabase = createClient();
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("business_profiles")
         .update({
           business_name: businessName,
