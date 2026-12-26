@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
 export type KnowledgeActionState = {
@@ -55,5 +56,7 @@ export async function createKnowledgeSource(
     return { status: "error", message: "No se pudo guardar el contenido. Comprueba tus permisos e inténtalo de nuevo." };
   }
 
+  revalidatePath("/app/knowledge");
+  revalidatePath("/app");
   return { status: "success", message: "Contenido guardado como borrador." };
 }
