@@ -29,8 +29,7 @@ export default async function WorkspaceLayout({ children }: Readonly<{ children:
       <aside className="relative border-b border-white/[.08] bg-[#0a111b]/95 px-4 py-5 backdrop-blur-2xl lg:sticky lg:top-0 lg:flex lg:h-screen lg:min-h-screen lg:flex-col lg:border-b-0 lg:border-r lg:border-white/[.08] lg:px-5 lg:py-7">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_at_top,rgba(20,184,166,.17),transparent_68%)]" />
         <Link href="/app" className="relative flex items-center gap-3 px-2">
-          <span className="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-300 via-cyan-500 to-blue-600 text-base font-black text-[#041014] shadow-[0_8px_30px_rgba(20,184,166,.28)]">M<span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[#0a111b] bg-lime-300" /></span>
-          <span><span className="block text-sm font-black tracking-[.2em] text-white">MOWBOT</span><span className="mt-1 block text-[9px] font-semibold tracking-[.24em] text-teal-300/70">BUSINESS OS</span></span>
+          <img src="/mowbot-logo.svg" alt="MowBot Business OS" className="h-11 w-auto" />
         </Link>
         <div className="relative mt-8 overflow-hidden rounded-2xl border border-teal-300/15 bg-gradient-to-br from-teal-300/[.10] via-white/[.035] to-blue-400/[.04] p-4 shadow-[0_12px_40px_rgba(0,0,0,.16)]">
           <div className="flex items-center justify-between"><p className="text-[9px] font-bold uppercase tracking-[.2em] text-teal-200/75">Espacio activo</p><span className="h-1.5 w-1.5 rounded-full bg-lime-300 shadow-[0_0_12px_rgba(190,242,100,.8)]" /></div>

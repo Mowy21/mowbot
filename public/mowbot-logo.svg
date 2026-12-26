@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-labelledby="title desc">
+<title id="title">MowBot Business OS</title><desc id="desc">Símbolo M en degradado turquesa y azul junto al nombre MowBot.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14e6bd"/><stop offset=".52" stop-color="#06c8ed"/><stop offset="1" stop-color="#2877ff"/></linearGradient><linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<g transform="translate(4 10)"><path d="M9 82 34 25c5-12 20-14 28-3l29 39 29-39c8-11 23-9 28 3l25 57c4 10-2 20-13 20-7 0-12-4-15-11l-18-42-25 34c-6 8-17 8-23 0L54 49 36 91c-3 7-8 11-15 11C10 102 5 92 9 82Z" fill="url(#g)"/><path d="m35 25 24 36-5-12-12-26c-2-4-5-6-8-6-3 0-6 3-8 8Z" fill="url(#shine)"/></g>
+<text x="205" y="68" font-family="Arial, Helvetica, sans-serif" font-size="55" font-weight="800" letter-spacing="-2" fill="#f8fafc">Mow<tspan fill="#19d7c1">Bot</tspan></text>
+<text x="208" y="96" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600" letter-spacing="5.2" fill="#91a6b8">BUSINESS OS</text>
+</svg>
