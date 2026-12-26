@@ -51,20 +51,32 @@ export async function createKnowledgeSource(
   return { status: "success", message: "Contenido guardado como borrador." };
 }
 
-export async function toggleKnowledgeArchive(formData: FormData): Promise<void> {
+export async function updateKnowledgeStatus(formData: FormData): Promise<void> {
   const id = String(formData.get("sourceId") ?? "").trim();
   const nextStatus = String(formData.get("nextStatus") ?? "").trim();
-  if (!/^[0-9a-f-]{36}$/i.test(id) || !["draft", "archived"].includes(nextStatus)) return;
+  if (!/^[0-9a-f-]{36}$/i.test(id) || !["draft", "active", "archived"].includes(nextStatus)) return;
 
   const context = await getManagerContext();
   if (!("supabase" in context) || !context.supabase) return;
 
   const supabase = context.supabase;
+  const { data: source, error: lookupError } = await supabase.from("knowledge_sources")
+    .select("status").eq("id", id).eq("workspace_id", context.workspaceId).maybeSingle();
+  if (lookupError || !source) return;
+
+  const allowedTransitions: Record<string, string[]> = {
+    draft: ["active", "archived"],
+    active: ["archived"],
+    archived: ["draft"],
+  };
+  if (!allowedTransitions[source.status]?.includes(nextStatus)) return;
+
   const { error } = await supabase.from("knowledge_sources")
     .update({ status: nextStatus, updated_at: new Date().toISOString() })
     .eq("id", id).eq("workspace_id", context.workspaceId);
   if (error) return;
 
   revalidatePath("/app/knowledge");
+  revalidatePath("/app/assistant");
   revalidatePath("/app");
 }
