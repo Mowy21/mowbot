@@ -1,125 +1,171 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  Activity, ArrowDownRight, ArrowUpRight, Bot, BookOpen, Building2,
-  Check, ChevronDown, CircleHelp, Clock3, FileText, LayoutDashboard,
-  LifeBuoy, Menu, MessageCircle, MoreHorizontal, Plus, Search, Send,
-  Settings2, ShieldCheck, ShoppingBag, Sparkles, Users, Workflow, X,
-  Zap, PlugZap, Upload, Trash2, ExternalLink
+  Activity, Bot, Building2, Check, ChevronRight, CircleHelp, CreditCard,
+  LayoutDashboard, LogOut, Menu, MessageCircle, Package, Plus, Search,
+  Settings, ShoppingBag, Sparkles, Users, Workflow, X, Trash2, Save,
+  ShieldCheck, PlugZap, Clock3, ArrowUpRight, Bell
 } from "lucide-react";
 
-type Section = "Resumen" | "Mi negocio" | "Conocimiento" | "Asistente IA" | "WhatsApp" | "Conversaciones" | "Equipo" | "Configuración";
-type KnowledgeItem = { id: number; title: string; category: string; content: string };
+type Section = "Resumen" | "Conversaciones" | "Agentes IA" | "Clientes" | "Pedidos" | "Productos" | "Base de conocimiento" | "Automatizaciones" | "Configuración";
+type Product = { id: string; name: string; price: string; stock: string };
+type Knowledge = { id: string; title: string; body: string };
 
-const initialKnowledge: KnowledgeItem[] = [
-  { id: 1, title: "Política de envíos", category: "Envíos", content: "Realizamos envíos a todo el Perú. Los plazos y tarifas se confirman según el destino." },
-  { id: 2, title: "Medios de pago", category: "Pagos", content: "Aceptamos los medios de pago configurados por el negocio. La confirmación del pago puede requerir revisión humana." },
-  { id: 3, title: "Horario de atención", category: "Información", content: "Nuestro horario de atención es de lunes a sábado, de 9:00 a. m. a 6:00 p. m." },
+const navigation: { group: string; items: { label: Section; icon: typeof LayoutDashboard }[] }[] = [
+  { group: "GENERAL", items: [
+    { label: "Resumen", icon: LayoutDashboard },
+    { label: "Conversaciones", icon: MessageCircle },
+    { label: "Agentes IA", icon: Bot },
+    { label: "Base de conocimiento", icon: Sparkles },
+    { label: "Clientes", icon: Users },
+  ]},
+  { group: "GESTIÓN COMERCIAL", items: [
+    { label: "Pedidos", icon: ShoppingBag },
+    { label: "Productos", icon: Package },
+    { label: "Automatizaciones", icon: Workflow },
+  ]},
+  { group: "ADMINISTRACIÓN", items: [{ label: "Configuración", icon: Settings }] },
 ];
 
-const nav: { group: string; items: { label: Section; icon: typeof LayoutDashboard }[] }[] = [
-  { group: "ESPACIO DE TRABAJO", items: [{ label: "Resumen", icon: LayoutDashboard }, { label: "Conversaciones", icon: MessageCircle }] },
-  { group: "CONFIGURACIÓN DEL NEGOCIO", items: [{ label: "Mi negocio", icon: Building2 }, { label: "Conocimiento", icon: BookOpen }, { label: "Asistente IA", icon: Bot }, { label: "WhatsApp", icon: PlugZap }] },
-  { group: "ADMINISTRACIÓN", items: [{ label: "Equipo", icon: Users }, { label: "Configuración", icon: Settings2 }] },
+const sampleChats = [
+  { id: "c1", name: "María Cárdenas", channel: "WhatsApp", message: "Hola, quisiera saber si tienen stock disponible.", time: "10:42", status: "Pendiente" },
+  { id: "c2", name: "José Pérez", channel: "Instagram", message: "¿Cuánto demora el envío a Miraflores?", time: "10:18", status: "Atendido por IA" },
+  { id: "c3", name: "Andrea López", channel: "WhatsApp", message: "Perfecto, muchas gracias por la información.", time: "Ayer", status: "Cerrada" },
 ];
 
-const demoChats = [
-  { initials: "MC", name: "María Cárdenas", text: "Hola, quisiera conocer los tiempos de envío.", time: "10:42", tag: "Pendiente", color: "purple" },
-  { initials: "JP", name: "José Pérez", text: "¿Tienen disponibilidad del producto?", time: "10:18", tag: "Atendido por IA", color: "blue" },
-  { initials: "AL", name: "Andrea López", text: "Muchas gracias por la información.", time: "Ayer", tag: "Cerrada", color: "pink" },
+const initialProducts: Product[] = [
+  { id: "p1", name: "Producto de ejemplo A", price: "89.90", stock: "12" },
+  { id: "p2", name: "Producto de ejemplo B", price: "149.00", stock: "5" },
 ];
 
-function SectionTitle({ eyebrow, title, description, action }: { eyebrow: string; title: string; description: string; action?: React.ReactNode }) {
-  return <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="mb-2 text-[10px] font-semibold uppercase tracking-[.18em] text-violet-300">{eyebrow}</p><h1 className="text-2xl font-semibold tracking-tight text-white sm:text-[28px]">{title}</h1><p className="mt-2 max-w-2xl text-xs leading-5 text-zinc-500">{description}</p></div>{action}</div>;
+const initialKnowledge: Knowledge[] = [
+  { id: "k1", title: "Política de envíos", body: "Añade aquí los plazos, tarifas y zonas de entrega de tu negocio." },
+  { id: "k2", title: "Medios de pago", body: "Añade aquí los medios de pago que acepta tu negocio." },
+];
+
+const titles: Record<Section, string> = {
+  "Resumen": "Resumen del negocio",
+  "Conversaciones": "Bandeja de conversaciones",
+  "Agentes IA": "Tus agentes IA",
+  "Clientes": "Directorio de clientes",
+  "Pedidos": "Gestión de pedidos",
+  "Productos": "Catálogo de productos",
+  "Base de conocimiento": "Base de conocimiento",
+  "Automatizaciones": "Automatizaciones",
+  "Configuración": "Configuración del espacio",
+};
+
+function Panel({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <section className={`rounded-2xl border border-white/[.08] bg-[#11111b] p-5 ${className}`}>{children}</section>;
 }
 
-function Button({ children, onClick, variant = "primary", disabled = false }: { children: React.ReactNode; onClick?: () => void; variant?: "primary" | "secondary" | "ghost"; disabled?: boolean }) {
-  const styles = variant === "primary" ? "bg-violet-500 text-white hover:bg-violet-400" : variant === "secondary" ? "border border-white/10 bg-white/[.04] text-zinc-200 hover:bg-white/[.08]" : "text-zinc-400 hover:bg-white/[.05] hover:text-white";
-  return <button disabled={disabled} onClick={onClick} className={`inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2.5 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-45 ${styles}`}>{children}</button>;
+function Field({ label, value, onChange, placeholder = "" }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string }) {
+  return <label className="block text-xs text-zinc-400"><span className="mb-2 block">{label}</span><input className="w-full rounded-lg border border-white/10 bg-black/20 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-violet-400/60" value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} /></label>;
 }
 
 export default function Home() {
-  const [active, setActive] = useState<Section>("Resumen");
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [business, setBusiness] = useState({ name: "Mi negocio", category: "Comercio", description: "", city: "Lima, Perú", hours: "Lunes a sábado, 9:00 a. m. – 6:00 p. m." });
-  const [knowledge, setKnowledge] = useState(initialKnowledge);
-  const [newTitle, setNewTitle] = useState("");
-  const [newContent, setNewContent] = useState("");
-  const [newCategory, setNewCategory] = useState("Información");
-  const [assistantName, setAssistantName] = useState("Asistente de ventas");
-  const [tone, setTone] = useState("Amable y profesional");
-  const [instructions, setInstructions] = useState("Responde únicamente con información proporcionada por el negocio. Si no conoces la respuesta, dilo con claridad y ofrece atención humana.");
-  const [notice, setNotice] = useState("Esta es una vista de demostración. Los cambios todavía viven solo en esta sesión.");
-  const [query, setQuery] = useState("");
-  const [selectedChat, setSelectedChat] = useState(0);
+  const [section, setSection] = useState<Section>("Resumen");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [demoMode, setDemoMode] = useState(false);
+  const [businessName, setBusinessName] = useState("Mi negocio");
+  const [businessCategory, setBusinessCategory] = useState("Comercio");
+  const [businessDescription, setBusinessDescription] = useState("");
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [knowledge, setKnowledge] = useState<Knowledge[]>(initialKnowledge);
+  const [newProduct, setNewProduct] = useState("");
+  const [newPrice, setNewPrice] = useState("");
+  const [newKnowledgeTitle, setNewKnowledgeTitle] = useState("");
+  const [newKnowledgeBody, setNewKnowledgeBody] = useState("");
+  const [search, setSearch] = useState("");
+  const [notice, setNotice] = useState("");
+  const [selectedChat, setSelectedChat] = useState("c1");
 
-  const filteredKnowledge = useMemo(() => knowledge.filter(item => (item.title + " " + item.category + " " + item.content).toLowerCase().includes(query.toLowerCase())), [knowledge, query]);
+  useEffect(() => {
+    const saved = localStorage.getItem("mowbot-demo-state");
+    if (saved) {
+      try {
+        const data = JSON.parse(saved);
+        if (typeof data.businessName === "string") setBusinessName(data.businessName);
+        if (typeof data.businessCategory === "string") setBusinessCategory(data.businessCategory);
+        if (typeof data.businessDescription === "string") setBusinessDescription(data.businessDescription);
+        if (Array.isArray(data.products)) setProducts(data.products);
+        if (Array.isArray(data.knowledge)) setKnowledge(data.knowledge);
+      } catch { localStorage.removeItem("mowbot-demo-state"); }
+    }
+  }, []);
 
+  useEffect(() => {
+    if (!demoMode) return;
+    localStorage.setItem("mowbot-demo-state", JSON.stringify({ businessName, businessCategory, businessDescription, products, knowledge }));
+  }, [demoMode, businessName, businessCategory, businessDescription, products, knowledge]);
+
+  function enterDemo() {
+    setDemoMode(true);
+  }
+  function leaveDemo() {
+    setDemoMode(false);
+  }
+  function addProduct() {
+    if (!newProduct.trim() || !newPrice.trim()) { setNotice("Completa el nombre y el precio."); return; }
+    setProducts(items => [...items, { id: crypto.randomUUID(), name: newProduct.trim(), price: newPrice.trim(), stock: "0" }]);
+    setNewProduct(""); setNewPrice(""); setNotice("Producto añadido a esta demostración.");
+  }
   function addKnowledge() {
-    if (!newTitle.trim() || !newContent.trim()) { setNotice("Completa el título y el contenido para añadir una fuente."); return; }
-    setKnowledge(items => [...items, { id: Date.now(), title: newTitle.trim(), category: newCategory, content: newContent.trim() }]);
-    setNewTitle(""); setNewContent(""); setNotice("Fuente añadida a la demostración. Aún no se guarda en una base de datos.");
+    if (!newKnowledgeTitle.trim() || !newKnowledgeBody.trim()) { setNotice("Completa el título y el contenido."); return; }
+    setKnowledge(items => [...items, { id: crypto.randomUUID(), title: newKnowledgeTitle.trim(), body: newKnowledgeBody.trim() }]);
+    setNewKnowledgeTitle(""); setNewKnowledgeBody(""); setNotice("Información añadida a esta demostración.");
   }
 
-  const heading = {
-    "Resumen": ["TU ESPACIO DE TRABAJO", "Todo tu negocio, en un solo lugar", "Administra la información de tu negocio, prepara tu asistente y centraliza la atención."],
-    "Mi negocio": ["PERFIL DEL NEGOCIO", "Cuéntale a MowBot sobre tu negocio", "Esta información será el contexto base que utilizará tu asistente para responder."],
-    "Conocimiento": ["BASE DE CONOCIMIENTO", "La información de tu negocio", "Añade respuestas, políticas, productos y procedimientos. El asistente solo debe responder con información confiable."],
-    "Asistente IA": ["CONFIGURACIÓN DEL ASISTENTE", "Define cómo debe atender", "Personaliza su identidad, tono y reglas de respuesta. Los cambios son demostrativos por ahora."],
-    "WhatsApp": ["CANALES", "Conecta tu WhatsApp Business", "Queremos que puedas conectar tu número desde MowBot y mantener el uso de la aplicación móvil mediante coexistencia cuando Meta lo permita."],
-    "Conversaciones": ["BANDEJA DE ENTRADA", "Conversaciones de tus canales", "Revisa los chats, identifica quién está atendiendo y prepara la transferencia a una persona."],
-    "Equipo": ["ACCESO AL NEGOCIO", "Tu equipo", "Invita a las personas que ayudarán a administrar el negocio y atender conversaciones."],
-    "Configuración": ["PREFERENCIAS", "Configuración de MowBot", "Administra las preferencias generales y revisa el estado de tu espacio de trabajo."],
-  } as const;
+  const filteredProducts = useMemo(() => products.filter(p => p.name.toLowerCase().includes(search.toLowerCase())), [products, search]);
+  const filteredKnowledge = useMemo(() => knowledge.filter(k => (k.title + k.body).toLowerCase().includes(search.toLowerCase())), [knowledge, search]);
 
-  const current = heading[active];
+  if (!demoMode) {
+    return <main className="grid min-h-screen place-items-center bg-[#09090f] px-5 text-zinc-100">
+      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#11111b] p-8 shadow-2xl shadow-black/30">
+        <div className="mb-8 flex items-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600"><Bot size={23}/></div><div><p className="text-lg font-bold tracking-[.18em]">MOWBOT</p><p className="text-[9px] tracking-[.22em] text-violet-300">BUSINESS OS</p></div></div>
+        <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-violet-300">Acceso al espacio de trabajo</p>
+        <h1 className="mt-3 text-2xl font-semibold">Bienvenido a MowBot</h1>
+        <p className="mt-3 text-sm leading-6 text-zinc-400">El inicio de sesión real todavía no está configurado. No existe una cuenta de administrador ni una sesión autenticada en esta versión.</p>
+        <div className="mt-6 rounded-xl border border-amber-400/20 bg-amber-400/[.06] p-4 text-xs leading-5 text-amber-200"><ShieldCheck size={16} className="mb-2"/>Modo de desarrollo: puedes explorar la interfaz con datos de ejemplo. No introduzcas información real de clientes.</div>
+        <button onClick={enterDemo} className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-violet-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-400">Explorar demostración <ChevronRight size={16}/></button>
+        <p className="mt-4 text-center text-[10px] text-zinc-600">Acceso de demostración · No crea una cuenta ni valida identidad.</p>
+      </div>
+    </main>;
+  }
 
-  return <main className="min-h-screen text-zinc-100">
-    {mobileOpen && <button aria-label="Cerrar menú" onClick={() => setMobileOpen(false)} className="fixed inset-0 z-30 bg-black/70 lg:hidden" />}
-    <div className="flex min-h-screen">
-      <aside className={`fixed inset-y-0 left-0 z-40 flex w-[254px] flex-col border-r border-white/[.07] bg-[#0d0d16] transition-transform lg:static lg:translate-x-0 ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}>
-        <div className="flex h-[76px] items-center justify-between border-b border-white/[.07] px-6">
-          <div className="flex items-center gap-3"><div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600"><Bot size={21}/></div><div><div className="text-[16px] font-bold tracking-[.16em]">MOWBOT</div><div className="text-[9px] tracking-[.2em] text-violet-300/70">BUSINESS OS</div></div></div>
-          <button onClick={() => setMobileOpen(false)} className="text-zinc-500 lg:hidden"><X size={18}/></button>
-        </div>
-        <div className="px-4 pt-5"><div className="flex items-center gap-3 rounded-xl border border-white/[.08] bg-white/[.035] p-3"><div className="grid h-8 w-8 place-items-center rounded-lg bg-violet-500/15 text-xs font-semibold text-violet-200">MB</div><div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">{business.name}</p><p className="mt-0.5 text-[10px] text-zinc-500">Espacio de demostración</p></div><ChevronDown size={14} className="text-zinc-600"/></div></div>
-        <nav className="flex-1 space-y-7 overflow-y-auto px-4 py-7">{nav.map(group => <div key={group.group}><p className="mb-3 px-3 text-[9px] font-semibold tracking-[.16em] text-zinc-600">{group.group}</p><div className="space-y-1">{group.items.map(item => { const Icon = item.icon; return <button key={item.label} onClick={() => {setActive(item.label);setMobileOpen(false);setNotice("Vista de demostración: los cambios no se guardan en un servidor.");}} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-xs transition ${active === item.label ? "bg-violet-500/15 text-violet-200 ring-1 ring-violet-400/15" : "text-zinc-500 hover:bg-white/[.04] hover:text-zinc-200"}`}><Icon size={16}/><span className="flex-1">{item.label}</span>{item.label === "WhatsApp" && <span className="h-1.5 w-1.5 rounded-full bg-amber-400"/>}</button>;})}</div></div>)}</nav>
-        <div className="border-t border-white/[.07] p-4"><div className="flex items-center gap-3 rounded-xl bg-white/[.035] p-3"><div className="grid h-8 w-8 place-items-center rounded-full bg-zinc-800 text-[10px] font-semibold">MW</div><div className="min-w-0 flex-1"><p className="text-xs font-medium">Administrador</p><p className="text-[10px] text-zinc-600">Modo de demostración</p></div><MoreHorizontal size={17} className="text-zinc-600"/></div></div>
-      </aside>
+  const pageContent = () => {
+    if (section === "Resumen") return <>
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {[{label:"Productos",value:products.length,note:"En el catálogo",icon:Package},{label:"Fuentes de conocimiento",value:knowledge.length,note:"Guardadas en este navegador",icon:Sparkles},{label:"Canales conectados",value:"0",note:"WhatsApp aún no conectado",icon:PlugZap},{label:"Agentes activos",value:"0",note:"Todavía no publicados",icon:Bot}].map(x=>{const Icon=x.icon;return <Panel key={x.label}><div className="flex items-center justify-between text-xs text-zinc-500">{x.label}<Icon size={16} className="text-violet-300"/></div><p className="mt-4 text-2xl font-semibold">{x.value}</p><p className="mt-1 text-[10px] text-zinc-600">{x.note}</p></Panel>;})}
+      </div>
+      <div className="mt-5 grid gap-5 xl:grid-cols-[1.3fr_.7fr]"><Panel><div className="flex items-center gap-2"><Activity size={17} className="text-violet-300"/><h2 className="text-sm font-semibold">Puesta en marcha</h2></div><p className="mt-2 text-xs leading-5 text-zinc-500">Completa estos pasos para preparar el espacio de tu negocio.</p><div className="mt-5 space-y-2">{[{label:"Completar perfil del negocio",done:!!businessDescription},{label:"Añadir productos",done:products.length>0},{label:"Crear base de conocimiento",done:knowledge.length>0},{label:"Configurar autenticación y base de datos",done:false},{label:"Conectar WhatsApp con coexistencia",done:false}].map((x,i)=><button key={x.label} onClick={()=>setSection((["Configuración","Productos","Configuración","Configuración","Configuración"] as Section[])[i])} className="flex w-full items-center gap-3 rounded-lg border border-white/[.06] p-3 text-left hover:bg-white/[.03]"><span className={`grid h-6 w-6 place-items-center rounded-full ${x.done?"bg-emerald-400/10 text-emerald-300":"bg-white/5 text-zinc-500"}`}>{x.done?<Check size={13}/>:i+1}</span><span className="flex-1 text-xs text-zinc-300">{x.label}</span><ChevronRight size={14} className="text-zinc-600"/></button>)}</div></Panel><Panel><div className="flex items-center gap-2 text-violet-200"><Sparkles size={17}/><h2 className="text-sm font-semibold">MowBot Intelligence</h2></div><h3 className="mt-4 text-lg font-semibold">Primero, una base confiable.</h3><p className="mt-2 text-xs leading-6 text-zinc-500">El asistente no responderá a clientes hasta que configuremos una base de conocimiento, validemos las respuestas y conectemos un canal autorizado.</p><button onClick={()=>setSection("Agentes IA")} className="mt-5 text-xs text-violet-300 hover:text-violet-200">Configurar agentes <ArrowUpRight size={13} className="inline"/></button></Panel></div>
+    </>;
+    if (section === "Productos") return <div className="grid gap-5 xl:grid-cols-[1fr_340px]"><Panel><div className="flex items-center justify-between"><h2 className="text-sm font-semibold">Catálogo</h2><span className="text-[10px] text-zinc-500">{products.length} productos de ejemplo/locales</span></div><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar producto..." className="mt-4 w-full rounded-lg border border-white/10 bg-black/20 px-3 py-2.5 text-xs outline-none focus:border-violet-400/60"/><div className="mt-4 space-y-2">{filteredProducts.map(p=><div key={p.id} className="flex items-center gap-3 rounded-lg border border-white/[.06] p-3"><div className="grid h-9 w-9 place-items-center rounded-lg bg-violet-500/10 text-violet-300"><Package size={16}/></div><div className="min-w-0 flex-1"><p className="text-xs font-medium">{p.name}</p><p className="mt-1 text-[10px] text-zinc-500">Stock: {p.stock}</p></div><span className="text-xs">S/ {p.price}</span><button aria-label="Eliminar producto" onClick={()=>setProducts(items=>items.filter(x=>x.id!==p.id))} className="text-zinc-600 hover:text-red-300"><Trash2 size={14}/></button></div>)}{!filteredProducts.length&&<p className="py-8 text-center text-xs text-zinc-500">No hay coincidencias.</p>}</div></Panel><Panel><h2 className="text-sm font-semibold">Añadir producto</h2><div className="mt-4 space-y-4"><Field label="Nombre" value={newProduct} onChange={setNewProduct} placeholder="Ej. Producto principal"/><Field label="Precio (S/)" value={newPrice} onChange={setNewPrice} placeholder="99.90"/><button onClick={addProduct} className="w-full rounded-lg bg-violet-500 px-4 py-2.5 text-xs font-semibold hover:bg-violet-400"><Plus size={14} className="mr-1 inline"/>Añadir producto</button></div></Panel></div>;
+    if (section === "Base de conocimiento") return <div className="grid gap-5 xl:grid-cols-[1fr_340px]"><Panel><div className="flex items-center justify-between"><h2 className="text-sm font-semibold">Información del negocio</h2><span className="text-[10px] text-zinc-500">{knowledge.length} fuentes locales</span></div><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar información..." className="mt-4 w-full rounded-lg border border-white/10 bg-black/20 px-3 py-2.5 text-xs outline-none focus:border-violet-400/60"/><div className="mt-4 space-y-2">{filteredKnowledge.map(item=><div key={item.id} className="flex gap-3 rounded-lg border border-white/[.06] p-3"><div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-violet-500/10 text-violet-300"><Sparkles size={16}/></div><div className="min-w-0 flex-1"><p className="text-xs font-medium">{item.title}</p><p className="mt-1 whitespace-pre-wrap text-[11px] leading-5 text-zinc-500">{item.body}</p></div><button aria-label="Eliminar información" onClick={()=>setKnowledge(items=>items.filter(x=>x.id!==item.id))} className="text-zinc-600 hover:text-red-300"><Trash2 size={14}/></button></div>)}{!filteredKnowledge.length&&<p className="py-8 text-center text-xs text-zinc-500">No hay información coincidente.</p>}</div></Panel><Panel><h2 className="text-sm font-semibold">Añadir información</h2><p className="mt-2 text-[11px] leading-5 text-zinc-500">Añade respuestas, políticas o detalles que el futuro asistente podrá consultar.</p><div className="mt-4 space-y-4"><Field label="Título" value={newKnowledgeTitle} onChange={setNewKnowledgeTitle} placeholder="Ej. Política de cambios"/><label className="block text-xs text-zinc-400">Contenido<textarea value={newKnowledgeBody} onChange={e=>setNewKnowledgeBody(e.target.value)} className="mt-2 min-h-32 w-full rounded-lg border border-white/10 bg-black/20 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-violet-400/60" placeholder="Escribe la información..."/></label><button onClick={addKnowledge} className="w-full rounded-lg bg-violet-500 px-4 py-2.5 text-xs font-semibold hover:bg-violet-400"><Plus size={14} className="mr-1 inline"/>Guardar fuente</button></div></Panel></div>;
+    if (section === "Conversaciones") return <div className="grid gap-4 lg:grid-cols-[330px_1fr]"><Panel className="p-0"><div className="border-b border-white/[.07] p-4"><h2 className="text-sm font-semibold">Bandeja de entrada</h2><p className="mt-1 text-[10px] text-zinc-500">Ejemplos, no conversaciones reales</p></div>{sampleChats.map(c=><button key={c.id} onClick={()=>setSelectedChat(c.id)} className={`flex w-full gap-3 border-b border-white/[.05] p-4 text-left ${selectedChat===c.id?"bg-violet-500/[.08]":"hover:bg-white/[.025]"}`}><span className="grid h-9 w-9 place-items-center rounded-full bg-violet-500/15 text-xs text-violet-200">{c.name.split(" ").map(s=>s[0]).slice(0,2).join("")}</span><span className="min-w-0 flex-1"><span className="flex justify-between gap-2 text-xs font-medium">{c.name}<small className="text-zinc-600">{c.time}</small></span><span className="mt-1 block truncate text-[10px] text-zinc-500">{c.message}</span><span className="mt-2 inline-block text-[9px] text-violet-300">{c.status} · {c.channel}</span></span></button>)}</Panel><Panel><div className="flex items-center justify-between"><div><h2 className="text-sm font-semibold">{sampleChats.find(c=>c.id===selectedChat)?.name}</h2><p className="mt-1 text-[10px] text-zinc-500">Vista de ejemplo · canal desconectado</p></div><span className="rounded-full bg-amber-400/10 px-2 py-1 text-[10px] text-amber-300">Sin conexión</span></div><div className="grid min-h-64 place-items-center text-center"><div><MessageCircle size={28} className="mx-auto text-zinc-700"/><p className="mt-3 text-xs text-zinc-400">El historial real aparecerá al conectar un canal.</p></div></div><div className="rounded-lg border border-white/[.06] p-3 text-[10px] text-zinc-600">El envío de mensajes está deshabilitado en esta versión.</div></Panel></div>;
+    if (section === "Agentes IA") return <div className="grid gap-4 md:grid-cols-2"><Panel><Bot size={20} className="text-violet-300"/><h2 className="mt-4 text-sm font-semibold">Agente de ventas</h2><p className="mt-2 text-xs leading-5 text-zinc-500">Preparado para responder consultas sobre productos, disponibilidad y pedidos usando información verificada.</p><span className="mt-4 inline-block rounded-full bg-amber-400/10 px-2 py-1 text-[10px] text-amber-300">Borrador · no activo</span></Panel><Panel><ShieldCheck size={20} className="text-violet-300"/><h2 className="mt-4 text-sm font-semibold">Reglas de seguridad</h2><p className="mt-2 text-xs leading-5 text-zinc-500">No inventar precios, stock, políticas ni confirmaciones. Transferir a una persona cuando falte información.</p><span className="mt-4 inline-block rounded-full bg-emerald-400/10 px-2 py-1 text-[10px] text-emerald-300">Reglas propuestas</span></Panel></div>;
+    if (section === "Clientes") return <Panel><h2 className="text-sm font-semibold">Clientes</h2><div className="mt-8 py-8 text-center"><Users size={28} className="mx-auto text-zinc-700"/><p className="mt-3 text-xs text-zinc-400">Todavía no hay clientes reales.</p><p className="mt-1 text-[10px] text-zinc-600">Se mostrarán aquí cuando conectemos los canales.</p></div></Panel>;
+    if (section === "Pedidos") return <Panel><div className="flex items-center gap-2"><ShoppingBag size={18} className="text-violet-300"/><h2 className="text-sm font-semibold">Pedidos</h2></div><div className="mt-8 py-8 text-center"><p className="text-xs text-zinc-400">No hay pedidos registrados.</p><p className="mt-1 text-[10px] text-zinc-600">No mostramos pedidos ficticios como si fueran reales.</p></div></Panel>;
+    if (section === "Automatizaciones") return <div className="grid gap-4 md:grid-cols-2"><Panel><Workflow size={20} className="text-violet-300"/><h2 className="mt-4 text-sm font-semibold">Seguimiento de consultas</h2><p className="mt-2 text-xs leading-5 text-zinc-500">Diseña reglas para dar seguimiento cuando una conversación quede pendiente.</p><span className="mt-4 inline-block rounded-full bg-zinc-500/10 px-2 py-1 text-[10px] text-zinc-400">No configurada</span></Panel><Panel><Clock3 size={20} className="text-violet-300"/><h2 className="mt-4 text-sm font-semibold">Recordatorios de pedidos</h2><p className="mt-2 text-xs leading-5 text-zinc-500">Prepara recordatorios sujetos a consentimiento y reglas del canal.</p><span className="mt-4 inline-block rounded-full bg-zinc-500/10 px-2 py-1 text-[10px] text-zinc-400">No configurada</span></Panel></div>;
+    if (section === "Configuración") return <div className="grid gap-5 xl:grid-cols-[1fr_.8fr]"><Panel><div className="flex items-center gap-2"><Building2 size={17} className="text-violet-300"/><h2 className="text-sm font-semibold">Perfil del negocio</h2></div><div className="mt-5 space-y-4"><Field label="Nombre del negocio" value={businessName} onChange={setBusinessName}/><Field label="Categoría" value={businessCategory} onChange={setBusinessCategory}/><label className="block text-xs text-zinc-400">Descripción<textarea value={businessDescription} onChange={e=>setBusinessDescription(e.target.value)} className="mt-2 min-h-28 w-full rounded-lg border border-white/10 bg-black/20 px-3 py-2.5 text-sm text-zinc-100 outline-none focus:border-violet-400/60" placeholder="Describe qué ofrece tu negocio..."/></label><button onClick={()=>setNotice("Los cambios se guardan localmente en este navegador, no en un servidor.")} className="rounded-lg bg-violet-500 px-4 py-2.5 text-xs font-semibold hover:bg-violet-400"><Save size={14} className="mr-1 inline"/>Guardar perfil</button></div></Panel><Panel><PlugZap size={18} className="text-violet-300"/><h2 className="mt-3 text-sm font-semibold">Canales e integraciones</h2><p className="mt-2 text-xs leading-5 text-zinc-500">WhatsApp Business todavía no está conectado. La integración se habilitará cuando validemos el proveedor y el flujo oficial de coexistencia.</p><span className="mt-4 inline-block rounded-full bg-amber-400/10 px-2 py-1 text-[10px] text-amber-300">Pendiente de integración</span></Panel><Panel><ShieldCheck size={18} className="text-violet-300"/><h2 className="mt-3 text-sm font-semibold">Cuenta y seguridad</h2><p className="mt-2 text-xs leading-5 text-zinc-500">La autenticación y los permisos multiempresa aún no están conectados. El modo de demostración no protege datos.</p><button onClick={leaveDemo} className="mt-4 text-xs text-red-300 hover:text-red-200"><LogOut size={13} className="mr-1 inline"/>Salir de la demostración</button></Panel></div>;
+    return null;
+  };
 
-      <section className="min-w-0 flex-1">
-        <header className="flex h-[76px] items-center justify-between border-b border-white/[.07] px-5 sm:px-8">
-          <div className="flex items-center gap-3"><button onClick={() => setMobileOpen(true)} className="text-zinc-400 lg:hidden"><Menu size={20}/></button><div className="hidden items-center gap-2 text-xs text-zinc-600 sm:flex">Workspace <span>/</span><span className="text-zinc-300">{active}</span></div><span className="text-sm font-semibold sm:hidden">{active}</span></div>
-          <div className="flex items-center gap-3"><span className="hidden items-center gap-1.5 rounded-full border border-amber-400/15 bg-amber-400/[.06] px-2.5 py-1.5 text-[10px] text-amber-300 sm:flex"><span className="h-1.5 w-1.5 rounded-full bg-amber-400"/>Demo · sin conexiones</span><button aria-label="Ayuda" className="text-zinc-500"><CircleHelp size={17}/></button><div className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-[10px] font-bold">MW</div></div>
-        </header>
-
-        <div className="mx-auto max-w-[1450px] px-5 py-8 sm:px-8 lg:px-10">
-          <SectionTitle eyebrow={current[0]} title={current[1]} description={current[2]} action={active === "Conocimiento" ? <Button onClick={() => document.getElementById("new-source")?.scrollIntoView({behavior:"smooth"})}><Plus size={14}/>Añadir información</Button> : active === "WhatsApp" ? <Button disabled><PlugZap size={14}/>Conexión próximamente</Button> : undefined}/>
-          <div className="mb-6 flex items-start gap-2 rounded-lg border border-amber-400/15 bg-amber-400/[.045] px-3 py-2.5 text-[11px] leading-5 text-amber-200/90"><Activity size={14} className="mt-0.5 shrink-0 text-amber-300"/><span>{notice} No conectes números reales ni introduzcas datos sensibles en esta demo.</span></div>
-
-          {active === "Resumen" && <>
-            <div className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{[{label:"Fuentes de conocimiento",value:String(knowledge.length),note:"Añadidas en esta sesión",icon:BookOpen},{label:"Asistente",value:"En preparación",note:"Todavía no está activo",icon:Bot},{label:"WhatsApp",value:"Sin conectar",note:"Pendiente de proveedor",icon:MessageCircle},{label:"Miembros",value:"1",note:"Administrador",icon:Users}].map(s=>{const Icon=s.icon;return <div key={s.label} className="rounded-xl border border-white/[.07] bg-[#11111b] p-4"><div className="mb-4 flex items-center justify-between"><span className="text-[11px] text-zinc-500">{s.label}</span><span className="grid h-8 w-8 place-items-center rounded-lg bg-violet-500/10 text-violet-300"><Icon size={15}/></span></div><p className="text-xl font-semibold">{s.value}</p><p className="mt-1 text-[10px] text-zinc-600">{s.note}</p></div>;})}</div>
-            <div className="grid gap-4 xl:grid-cols-[1.3fr_1fr]"><div className="rounded-xl border border-white/[.07] bg-[#11111b] p-5"><div className="mb-4 flex items-center gap-2"><Sparkles size={17} className="text-violet-300"/><h2 className="text-sm font-semibold">Prepara tu asistente</h2></div><p className="max-w-xl text-xs leading-6 text-zinc-500">Completa la información de tu negocio, añade respuestas a preguntas frecuentes y configura el comportamiento del asistente antes de conectar un canal.</p><div className="mt-5 space-y-3">{[{label:"Completar perfil del negocio",done:!!business.description},{label:"Añadir información de atención",done:knowledge.length>0},{label:"Configurar el asistente",done:!!assistantName},{label:"Conectar WhatsApp Business",done:false}].map((s,i)=><button key={s.label} onClick={()=>setActive((["Mi negocio","Conocimiento","Asistente IA","WhatsApp"] as Section[])[i])} className="flex w-full items-center gap-3 rounded-lg border border-white/[.06] p-3 text-left hover:bg-white/[.025]"><span className={`grid h-6 w-6 place-items-center rounded-full ${s.done?"bg-emerald-400/10 text-emerald-400":"bg-white/[.05] text-zinc-500"}`}>{s.done?<Check size={13}/>:<span className="text-[10px]">{i+1}</span>}</span><span className="flex-1 text-xs text-zinc-300">{s.label}</span><span className="text-[10px] text-zinc-600">{s.done?"Listo":"Configurar"}</span></button>)}</div></div><div className="rounded-xl border border-violet-400/15 bg-gradient-to-br from-[#1b1530] to-[#11111b] p-5"><div className="mb-4 flex items-center gap-2 text-violet-200"><ShieldCheck size={17}/><span className="text-[10px] font-semibold uppercase tracking-widest">Diseñado para coexistencia</span></div><h2 className="text-lg font-semibold">Tu WhatsApp, tu manera de atender.</h2><p className="mt-3 text-xs leading-6 text-zinc-400">La meta es que los negocios elegibles mantengan WhatsApp Business en su teléfono mientras usan automatización desde MowBot. La disponibilidad dependerá de Meta y del proveedor.</p><button onClick={()=>setActive("WhatsApp")} className="mt-5 text-xs font-medium text-violet-300 hover:text-violet-200">Ver conexión de WhatsApp <ExternalLink size={12} className="ml-1 inline"/></button></div></div>
-          </>}
-
-          {active === "Mi negocio" && <div className="grid gap-5 xl:grid-cols-[1.4fr_.8fr]"><div className="rounded-xl border border-white/[.07] bg-[#11111b] p-5 sm:p-6"><h2 className="mb-5 text-sm font-semibold">Información general</h2><div className="grid gap-4 sm:grid-cols-2"><label className="field-label">Nombre del negocio<input className="field-input" value={business.name} onChange={e=>setBusiness({...business,name:e.target.value})}/></label><label className="field-label">Categoría<input className="field-input" value={business.category} onChange={e=>setBusiness({...business,category:e.target.value})}/></label><label className="field-label sm:col-span-2">Descripción<textarea className="field-input min-h-24" placeholder="¿Qué vende o qué servicios ofrece tu negocio?" value={business.description} onChange={e=>setBusiness({...business,description:e.target.value})}/></label><label className="field-label">Ubicación<input className="field-input" value={business.city} onChange={e=>setBusiness({...business,city:e.target.value})}/></label><label className="field-label">Horario de atención<input className="field-input" value={business.hours} onChange={e=>setBusiness({...business,hours:e.target.value})}/></label></div><div className="mt-5 flex justify-end"><Button onClick={()=>setNotice("Perfil actualizado en la vista de demostración; todavía no existe persistencia en servidor.")}><Check size={14}/>Guardar cambios</Button></div></div><div className="rounded-xl border border-white/[.07] bg-[#11111b] p-5"><h2 className="text-sm font-semibold">Consejo</h2><p className="mt-3 text-xs leading-6 text-zinc-500">Describe tu negocio con palabras sencillas. Incluye qué ofreces, a quién atiendes y qué hace diferente a tu negocio. No añadas contraseñas ni datos privados.</p><div className="mt-5 rounded-lg bg-violet-500/[.08] p-3 text-[11px] leading-5 text-violet-200">Esta información será aislada por negocio cuando activemos las cuentas y la base de datos multiempresa.</div></div></div>}
-
-          {active === "Conocimiento" && <div className="grid gap-5 xl:grid-cols-[1fr_1fr]"><div className="rounded-xl border border-white/[.07] bg-[#11111b] p-5"><div className="mb-4 flex items-center justify-between"><h2 className="text-sm font-semibold">Información añadida</h2><span className="text-[10px] text-zinc-500">{knowledge.length} fuentes</span></div><div className="mb-4 flex items-center gap-2 rounded-lg border border-white/[.08] bg-black/20 px-3"><Search size={14} className="text-zinc-500"/><input className="w-full bg-transparent py-2.5 text-xs outline-none placeholder:text-zinc-600" placeholder="Buscar información..." value={query} onChange={e=>setQuery(e.target.value)}/></div><div className="space-y-2">{filteredKnowledge.map(item=><div key={item.id} className="rounded-lg border border-white/[.06] p-3"><div className="flex items-start gap-3"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-violet-500/10 text-violet-300"><FileText size={15}/></span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><p className="text-xs font-medium">{item.title}</p><span className="rounded bg-white/[.05] px-1.5 py-0.5 text-[9px] text-zinc-500">{item.category}</span></div><p className="mt-1 text-[11px] leading-5 text-zinc-500">{item.content}</p></div><button aria-label="Eliminar fuente" onClick={()=>setKnowledge(items=>items.filter(x=>x.id!==item.id))} className="text-zinc-600 hover:text-red-300"><Trash2 size={14}/></button></div></div>)}{filteredKnowledge.length===0&&<p className="py-8 text-center text-xs text-zinc-600">No se encontraron fuentes.</p>}</div></div><div id="new-source" className="rounded-xl border border-white/[.07] bg-[#11111b] p-5"><div className="mb-4 flex items-center gap-2"><Plus size={16} className="text-violet-300"/><h2 className="text-sm font-semibold">Añadir información</h2></div><p className="mb-5 text-[11px] leading-5 text-zinc-500">Crea una fuente que tu asistente podrá consultar. Más adelante añadiremos carga de documentos y catálogo.</p><div className="space-y-4"><label className="field-label">Título<input className="field-input" placeholder="Ej. Cambios y devoluciones" value={newTitle} onChange={e=>setNewTitle(e.target.value)}/></label><label className="field-label">Categoría<select className="field-input" value={newCategory} onChange={e=>setNewCategory(e.target.value)}><option>Información</option><option>Productos</option><option>Envíos</option><option>Pagos</option><option>Políticas</option><option>Preguntas frecuentes</option></select></label><label className="field-label">Contenido<textarea className="field-input min-h-36" placeholder="Escribe la información con el detalle necesario..." value={newContent} onChange={e=>setNewContent(e.target.value)}/></label><Button onClick={addKnowledge}><Plus size={14}/>Añadir fuente</Button></div></div></div>}
-
-          {active === "Asistente IA" && <div className="grid gap-5 xl:grid-cols-[1fr_.8fr]"><div className="rounded-xl border border-white/[.07] bg-[#11111b] p-5"><h2 className="mb-5 text-sm font-semibold">Personalidad y reglas</h2><div className="space-y-4"><label className="field-label">Nombre del asistente<input className="field-input" value={assistantName} onChange={e=>setAssistantName(e.target.value)}/></label><label className="field-label">Tono de comunicación<select className="field-input" value={tone} onChange={e=>setTone(e.target.value)}><option>Amable y profesional</option><option>Cercano y conversacional</option><option>Formal y directo</option></select></label><label className="field-label">Instrucciones<textarea className="field-input min-h-36" value={instructions} onChange={e=>setInstructions(e.target.value)}/></label><Button onClick={()=>setNotice("Configuración del asistente actualizada en esta sesión de demostración.")}><Check size={14}/>Guardar configuración</Button></div></div><div className="rounded-xl border border-white/[.07] bg-[#11111b] p-5"><div className="mb-4 flex items-center gap-2"><Sparkles size={16} className="text-violet-300"/><h2 className="text-sm font-semibold">Principios de respuesta</h2></div><ul className="space-y-3 text-xs leading-5 text-zinc-400">{["Usar primero la información aprobada por el negocio.","No inventar precios, stock, condiciones ni políticas.","Pedir aclaración cuando la consulta sea ambigua.","Derivar a una persona cuando no tenga una respuesta confiable.","Respetar el contexto y el historial de cada conversación."].map(x=><li key={x} className="flex gap-2"><Check size={14} className="mt-0.5 shrink-0 text-emerald-400"/>{x}</li>)}</ul><div className="mt-5 rounded-lg bg-amber-400/[.06] p-3 text-[11px] leading-5 text-amber-200">El motor de IA y la recuperación de conocimiento aún no están conectados. Esta pantalla configura únicamente la experiencia de demostración.</div></div></div>}
-
-          {active === "WhatsApp" && <div className="mx-auto max-w-3xl"><div className="rounded-2xl border border-white/[.08] bg-[#11111b] p-6 sm:p-8"><div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-emerald-500/10 text-emerald-400"><MessageCircle size={28}/></div><div className="text-center"><span className="rounded-full border border-amber-400/20 bg-amber-400/[.06] px-2.5 py-1 text-[10px] text-amber-300">Integración en preparación</span><h2 className="mt-4 text-xl font-semibold">Conecta tu WhatsApp Business</h2><p className="mx-auto mt-2 max-w-xl text-xs leading-6 text-zinc-500">La experiencia final permitirá iniciar la conexión desde este panel mediante el proceso oficial del proveedor, sin compartir códigos ni contraseñas con MowBot.</p></div><div className="my-7 rounded-xl border border-emerald-400/15 bg-emerald-400/[.035] p-4"><div className="flex items-center gap-2 text-sm font-medium text-emerald-200"><ShieldCheck size={17}/>Nuestra prioridad: coexistencia</div><p className="mt-2 text-xs leading-6 text-zinc-400">Cuando Meta y el proveedor confirmen que la cuenta es elegible, el negocio podrá mantener WhatsApp Business en su teléfono y utilizar la automatización de MowBot. La elegibilidad no está garantizada para todos los números.</p></div><div className="grid gap-3 sm:grid-cols-3">{[{n:"01",t:"Autoriza",d:"Inicia sesión en el flujo oficial de Meta/proveedor."},{n:"02",t:"Verifica",d:"Confirmamos el estado y las capacidades de la conexión."},{n:"03",t:"Atiende",d:"Configura el asistente y supervisa conversaciones."}].map(s=><div key={s.n} className="rounded-lg border border-white/[.06] p-3"><p className="text-[10px] text-violet-300">{s.n}</p><p className="mt-2 text-xs font-semibold">{s.t}</p><p className="mt-1 text-[10px] leading-5 text-zinc-500">{s.d}</p></div>)}</div><div className="mt-6 flex justify-center"><Button disabled><PlugZap size={14}/>Conectar WhatsApp (aún no disponible)</Button></div><p className="mt-3 text-center text-[10px] text-zinc-600">No hay conexión real activa. Estamos esperando la aprobación y documentación de YCloud.</p></div></div>}
-
-          {active === "Conversaciones" && <div className="grid min-h-[480px] overflow-hidden rounded-xl border border-white/[.07] bg-[#11111b] md:grid-cols-[300px_1fr]"><div className="border-b border-white/[.07] md:border-b-0 md:border-r"><div className="border-b border-white/[.07] p-4"><div className="flex items-center justify-between"><h2 className="text-sm font-semibold">Bandeja de entrada</h2><span className="text-[10px] text-zinc-600">Demo</span></div><div className="mt-3 flex items-center gap-2 rounded-lg border border-white/[.08] px-3"><Search size={13} className="text-zinc-500"/><input className="w-full bg-transparent py-2 text-xs outline-none" placeholder="Buscar conversación"/></div></div>{demoChats.map((chat,i)=><button key={chat.name} onClick={()=>setSelectedChat(i)} className={`flex w-full gap-3 border-b border-white/[.05] p-4 text-left ${selectedChat===i?"bg-violet-500/[.08]":"hover:bg-white/[.025]"}`}><span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-violet-500/15 text-[10px] text-violet-200">{chat.initials}</span><span className="min-w-0 flex-1"><span className="flex justify-between gap-2"><b className="text-xs font-medium">{chat.name}</b><small className="text-[9px] text-zinc-600">{chat.time}</small></span><span className="mt-1 block truncate text-[10px] text-zinc-500">{chat.text}</span><span className="mt-2 inline-block rounded bg-white/[.05] px-1.5 py-0.5 text-[9px] text-zinc-500">{chat.tag}</span></span></button>)}</div><div className="flex flex-col"><div className="flex items-center justify-between border-b border-white/[.07] p-4"><div><p className="text-xs font-semibold">{demoChats[selectedChat].name}</p><p className="mt-1 text-[10px] text-zinc-600">Conversación de ejemplo · No es un chat real</p></div><Button variant="secondary" disabled><Users size={13}/>Asignar</Button></div><div className="flex flex-1 items-center justify-center p-8"><div className="max-w-sm text-center"><MessageCircle size={28} className="mx-auto text-zinc-700"/><p className="mt-3 text-xs font-medium text-zinc-300">Vista previa de conversación</p><p className="mt-2 text-[11px] leading-5 text-zinc-600">El historial real aparecerá cuando conectemos la base de datos y un canal de mensajería.</p></div></div><div className="border-t border-white/[.07] p-3"><div className="flex items-center gap-2 rounded-lg border border-white/[.08] bg-black/20 px-3 py-2.5 text-[10px] text-zinc-600">La respuesta estará disponible cuando exista una conexión activa.<Send size={13} className="ml-auto"/></div></div></div></div>}
-
-          {active === "Equipo" && <div className="rounded-xl border border-white/[.07] bg-[#11111b] p-5"><div className="flex items-center justify-between"><div><h2 className="text-sm font-semibold">Miembros del espacio</h2><p className="mt-1 text-[11px] text-zinc-500">Los permisos se implementarán con autenticación y membresías verificadas.</p></div><Button disabled><Plus size={14}/>Invitar miembro</Button></div><div className="mt-6 flex items-center gap-3 rounded-lg border border-white/[.06] p-3"><div className="grid h-9 w-9 place-items-center rounded-full bg-violet-500/15 text-xs">MW</div><div className="flex-1"><p className="text-xs font-medium">Administrador de demostración</p><p className="text-[10px] text-zinc-600">Propietario del espacio</p></div><span className="text-[10px] text-emerald-400">Propietario</span></div></div>}
-
-          {active === "Configuración" && <div className="grid gap-4 md:grid-cols-2"><div className="rounded-xl border border-white/[.07] bg-[#11111b] p-5"><Settings2 size={18} className="text-violet-300"/><h2 className="mt-3 text-sm font-semibold">Preferencias del espacio</h2><p className="mt-2 text-xs leading-5 text-zinc-500">Zona horaria, idioma, notificaciones y preferencias de visualización se configurarán en una próxima etapa.</p></div><div className="rounded-xl border border-white/[.07] bg-[#11111b] p-5"><ShieldCheck size={18} className="text-emerald-300"/><h2 className="mt-3 text-sm font-semibold">Seguridad y privacidad</h2><p className="mt-2 text-xs leading-5 text-zinc-500">La versión de producción incluirá autenticación, aislamiento por negocio, control de permisos y gestión de eliminación de datos.</p></div></div>}
-
-          <footer className="mt-9 flex flex-col justify-between gap-2 border-t border-white/[.06] pt-5 text-[9px] text-zinc-700 sm:flex-row"><span>© 2026 MOWBOT · Todo tu negocio, en un solo lugar.</span><span>Prototipo funcional · Datos locales de demostración</span></footer>
-        </div>
-      </section>
-    </div>
-  </main>;
+  return <main className="min-h-screen bg-[#09090f] text-zinc-100"><div className="flex min-h-screen">
+    {menuOpen && <button aria-label="Cerrar menú" onClick={()=>setMenuOpen(false)} className="fixed inset-0 z-30 bg-black/70 lg:hidden"/>}
+    <aside className={`fixed inset-y-0 left-0 z-40 flex w-[250px] flex-col border-r border-white/[.07] bg-[#0d0d16] transition-transform lg:static lg:translate-x-0 ${menuOpen?"translate-x-0":"-translate-x-full"}`}>
+      <div className="flex h-[76px] items-center gap-3 border-b border-white/[.07] px-6"><div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600"><Bot size={21}/></div><div><p className="text-[16px] font-bold tracking-[.16em]">MOWBOT</p><p className="text-[9px] tracking-[.2em] text-violet-300/70">BUSINESS OS</p></div><button onClick={()=>setMenuOpen(false)} className="ml-auto text-zinc-500 lg:hidden"><X size={18}/></button></div>
+      <div className="px-4 pt-5"><div className="flex items-center gap-3 rounded-xl border border-white/[.08] bg-white/[.035] p-3"><div className="grid h-8 w-8 place-items-center rounded-lg bg-violet-500/15 text-xs font-semibold text-violet-200">MB</div><div className="min-w-0"><p className="truncate text-xs font-semibold">{businessName}</p><p className="mt-0.5 text-[10px] text-zinc-500">Espacio de demostración</p></div></div></div>
+      <nav className="flex-1 space-y-7 overflow-y-auto px-4 py-7">{navigation.map(group=><div key={group.group}><p className="mb-3 px-3 text-[9px] font-semibold tracking-[.16em] text-zinc-600">{group.group}</p><div className="space-y-1">{group.items.map(item=>{const Icon=item.icon;return <button key={item.label} onClick={()=>{setSection(item.label);setMenuOpen(false);setSearch("");setNotice("");}} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-xs transition ${section===item.label?"bg-violet-500/15 text-violet-200 ring-1 ring-violet-400/15":"text-zinc-500 hover:bg-white/[.04] hover:text-zinc-200"}`}><Icon size={16}/><span className="flex-1">{item.label}</span></button>})}</div></div>)}</nav>
+      <div className="border-t border-white/[.07] p-4"><div className="flex items-center gap-3 rounded-xl bg-white/[.035] p-3"><div className="grid h-8 w-8 place-items-center rounded-full bg-zinc-800 text-[10px] font-semibold">DE</div><div className="min-w-0 flex-1"><p className="text-xs font-medium">Modo demostración</p><p className="text-[10px] text-zinc-600">Sin cuenta autenticada</p></div><button onClick={leaveDemo} title="Salir" className="text-zinc-500 hover:text-white"><LogOut size={15}/></button></div></div>
+    </aside>
+    <section className="min-w-0 flex-1"><header className="flex h-[76px] items-center justify-between border-b border-white/[.07] px-5 sm:px-8"><div className="flex items-center gap-3"><button onClick={()=>setMenuOpen(true)} className="text-zinc-400 lg:hidden"><Menu size={20}/></button><div className="text-xs text-zinc-600">Workspace <span className="mx-2">/</span><span className="text-zinc-300">{section}</span></div></div><div className="flex items-center gap-3"><span className="rounded-full border border-amber-400/15 bg-amber-400/[.06] px-2.5 py-1.5 text-[10px] text-amber-300">DEMO · DATOS LOCALES</span><button title="Ayuda" className="text-zinc-500"><CircleHelp size={17}/></button><Bell size={16} className="text-zinc-600"/></div></header>
+      <div className="mx-auto max-w-[1450px] px-5 py-8 sm:px-8 lg:px-10"><div className="mb-7"><p className="mb-2 text-[10px] font-semibold uppercase tracking-[.18em] text-violet-300">MOWBOT WORKSPACE</p><h1 className="text-2xl font-semibold tracking-tight sm:text-[28px]">{titles[section]}</h1><p className="mt-2 text-xs text-zinc-500">Exploración local del producto · las integraciones reales aún no están activas.</p></div>
+        {notice&&<div className="mb-5 rounded-lg border border-violet-400/15 bg-violet-400/[.05] px-3 py-2.5 text-xs text-violet-200">{notice}</div>}
+        {pageContent()}
+        <footer className="mt-10 flex flex-col justify-between gap-2 border-t border-white/[.06] pt-5 text-[9px] text-zinc-700 sm:flex-row"><span>© 2026 MOWBOT · Business OS</span><span>Vista de demostración · No es un servicio de producción</span></footer>
+      </div>
+    </section>
+  </div></main>;
 }
