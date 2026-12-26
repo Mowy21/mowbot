@@ -2,55 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; --background: #09090f; --foreground: #f4f4f8; }
+:root { color-scheme: dark; --background: #080b12; --foreground: #f4f7fb; }
 * { box-sizing: border-box; }
-html { min-height: 100%; background: var(--background); }
-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 75% -15%, rgba(112,75,220,.16), transparent 38%), var(--background); color: var(--foreground); font-family: Arial, Helvetica, sans-serif; }
+html { min-height: 100%; background: var(--background); scroll-behavior: smooth; scrollbar-color: rgba(45,212,191,.35) #080b12; scrollbar-width: thin; }
+body {
+  margin: 0; min-height: 100vh; color: var(--foreground);
+  background:
+    radial-gradient(ellipse at 78% -12%, rgba(20,184,166,.16), transparent 34%),
+    radial-gradient(ellipse at 4% 34%, rgba(59,130,246,.10), transparent 30%),
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+    var(--background);
+  background-size: auto, auto, 44px 44px, 44px 44px, auto;
+  color: var(--foreground); font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
 button, a { -webkit-tap-highlight-color: transparent; }
-::selection { background: rgba(139,92,246,.35); }
-.field-label { display: flex; flex-direction: column; gap: 8px; color: #a1a1aa; font-size: 11px; }
-.field-input { width: 100%; border: 1px solid rgba(255,255,255,.09); border-radius: 8px; background: rgba(0,0,0,.22); padding: 11px 12px; color: #e4e4e7; font-size: 12px; outline: none; transition: border-color .15s ease; }
-.field-input:focus { border-color: rgba(167,139,250,.65); }
-.field-input::placeholder { color: #52525b; }
-select.field-input { color-scheme: dark; }
-
-/* MowBot interface polish */
-html { scroll-behavior: smooth; scrollbar-color: rgba(139,92,246,.32) #09090f; scrollbar-width: thin; }
-body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-:focus-visible { outline: 2px solid rgba(167,139,250,.9); outline-offset: 3px; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
-::placeholder { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  a, button, input, select, textarea { transition-property: color, background-color, border-color, box-shadow, opacity, transform; transition-duration: 160ms; transition-timing-function: ease-out; }
-  main > header, main > section, main > div { animation: mowbot-enter .35s ease both; }
+::selection { background: rgba(45,212,191,.32); }
+:focus-visible { outline: 2px solid rgba(45,212,191,.9); outline-offset: 3px; }
+.field-label { display:flex; flex-direction:column; gap:8px; color:#a1a1aa; font-size:11px; }
+.field-input { width:100%; border:1px solid rgba(255,255,255,.1); border-radius:10px; background:rgba(4,10,18,.58); padding:11px 12px; color:#e4e4e7; font-size:12px; outline:none; transition:border-color .2s,box-shadow .2s,background .2s; }
+.field-input:focus { border-color:rgba(45,212,191,.7); box-shadow:0 0 0 3px rgba(45,212,191,.09); background:rgba(4,10,18,.9); }
+.field-input::placeholder, ::placeholder { color:#626d7b; opacity:1; }
+select.field-input { color-scheme:dark; }
+@media (prefers-reduced-motion:no-preference) {
+  a,button,input,select,textarea { transition-property:color,background-color,border-color,box-shadow,opacity,transform; transition-duration:180ms; transition-timing-function:cubic-bezier(.2,.75,.25,1); }
+  main > header, main > section, main > div { animation:mowbot-enter .42s cubic-bezier(.2,.75,.25,1) both; }
+  .group[class*="rounded-2xl"] { transition:transform 240ms cubic-bezier(.2,.75,.25,1),border-color 220ms,background-color 220ms,box-shadow 220ms; }
+  .group[class*="rounded-2xl"]:hover { box-shadow:0 20px 55px rgba(0,0,0,.28),0 0 0 1px rgba(45,212,191,.07); }
+  a:active,button:active { transform:scale(.985); }
 }
-@keyframes mowbot-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}
-
-/* Motion, depth and instant navigation feedback */
-@media (prefers-reduced-motion: no-preference) {
-  .group[class*="rounded-2xl"] {
-    transition: transform 220ms cubic-bezier(.2,.75,.25,1), border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
-  }
-  .group[class*="rounded-2xl"]:hover {
-    box-shadow: 0 16px 42px rgba(0,0,0,.2), 0 0 0 1px rgba(167,139,250,.035);
-  }
-  a:active, button:active { transform: scale(.985); }
-  main a:focus-visible { border-radius: 10px; }
-}
-.loading-shimmer {
-  background: linear-gradient(90deg, rgba(255,255,255,.035) 25%, rgba(255,255,255,.075) 50%, rgba(255,255,255,.035) 75%);
-  background-size: 200% 100%;
-  animation: mowbot-shimmer 1.35s ease-in-out infinite;
-}
-@keyframes mowbot-shimmer {
-  from { background-position: 100% 0; }
-  to { background-position: -100% 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .loading-shimmer { animation: none; }
-}
+@keyframes mowbot-enter { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
+.loading-shimmer { background:linear-gradient(90deg,rgba(255,255,255,.035) 25%,rgba(255,255,255,.085) 50%,rgba(255,255,255,.035) 75%); background-size:200% 100%; animation:mowbot-shimmer 1.35s ease-in-out infinite; }
+@keyframes mowbot-shimmer { from { background-position:100% 0; } to { background-position:-100% 0; } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } .loading-shimmer { animation:none; } }
