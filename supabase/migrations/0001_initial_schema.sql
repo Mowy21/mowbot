@@ -206,4 +206,19 @@ for update to authenticated using (public.has_workspace_role(workspace_id, array
 create policy "members read messages" on public.messages
 for select to authenticated using (public.is_workspace_member(workspace_id));
 
+
+-- Explicit API privileges are required when Supabase's automatic table grants
+-- are disabled. RLS policies above remain the row-level authorization layer.
+grant usage on schema public to authenticated;
+
+grant select, update on public.workspaces to authenticated;
+grant select, insert, update, delete on public.workspace_members to authenticated;
+grant select, insert, update, delete on public.business_profiles to authenticated;
+grant select, insert, update, delete on public.knowledge_sources to authenticated;
+grant select, insert, update, delete on public.assistants to authenticated;
+grant select, insert, update, delete on public.channel_connections to authenticated;
+grant select on public.contacts to authenticated;
+grant select, update on public.conversations to authenticated;
+grant select on public.messages to authenticated;
+
 -- Webhook events are server-managed; do not grant direct client access.
