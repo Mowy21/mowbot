@@ -31,6 +31,7 @@ export default async function WorkspacePage() {
     { eyebrow: "CANALES", title: "WhatsApp Business", description: "Prepara la conexión y revisa los requisitos de coexistencia antes de vincular tu número.", status: "Pendiente", href: "/app/channels", action: "Configurar canal", icon: "◉", tone: "amber" },
     { eyebrow: "CONTENIDO", title: "Base de conocimiento", description: "Centraliza productos, políticas, envíos y respuestas frecuentes de tu negocio.", status: `${knowledgeCount ?? 0} documentos`, href: "/app/knowledge", action: "Gestionar contenido", icon: "▤", tone: "violet" },
     { eyebrow: "AUTOMATIZACIÓN", title: "Asistente del negocio", description: "Configura el tono, las instrucciones y los criterios de derivación a una persona.", status: "Configuración", href: "/app/assistant", action: "Configurar asistente", icon: "✳", tone: "slate" },
+    { eyebrow: "ATENCIÓN", title: "Conversaciones", description: "Organiza las conversaciones registradas, revisa su estado y asigna responsables.", status: "Bandeja", href: "/app/inbox", action: "Abrir bandeja", icon: "◌", tone: "slate" },
   ];
 
   return (
