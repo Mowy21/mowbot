@@ -8,6 +8,20 @@ export type KnowledgeActionState = {
   message: string;
 };
 
+async function getManagerContext() {
+  const supabase = await createClient();
+  const { data: authData, error: authError } = await supabase.auth.getClaims();
+  const userId = authData?.claims?.sub;
+  if (authError || !userId) return { error: "Tu sesión ha caducado. Vuelve a iniciar sesión." } as const;
+
+  const { data: memberships, error } = await supabase.from("workspace_members")
+    .select("workspace_id, role").eq("user_id", userId).limit(1);
+  const membership = memberships?.[0];
+  if (error || !membership) return { error: "No encontramos tu espacio de trabajo." } as const;
+  if (membership.role !== "owner" && membership.role !== "admin") return { error: "No tienes permisos para modificar este contenido." } as const;
+  return { supabase, userId, workspaceId: membership.workspace_id } as const;
+}
+
 export async function createKnowledgeSource(
   _previousState: KnowledgeActionState,
   formData: FormData,
@@ -16,47 +30,37 @@ export async function createKnowledgeSource(
   const category = String(formData.get("category") ?? "information").trim();
   const content = String(formData.get("content") ?? "").trim();
 
-  if (title.length < 2 || title.length > 180) {
-    return { status: "error", message: "El título debe tener entre 2 y 180 caracteres." };
-  }
-  if (!content || content.length > 20000) {
-    return { status: "error", message: "El contenido es obligatorio y no puede superar 20 000 caracteres." };
-  }
+  if (title.length < 2 || title.length > 180) return { status: "error", message: "El título debe tener entre 2 y 180 caracteres." };
+  if (!content || content.length > 20000) return { status: "error", message: "El contenido es obligatorio y no puede superar 20 000 caracteres." };
+  const allowedCategories = ["policies", "products", "shipping", "payments", "faq", "other"];
+  if (!allowedCategories.includes(category)) return { status: "error", message: "Selecciona una categoría válida." };
 
-  const supabase = await createClient();
-  const { data: authData, error: authError } = await supabase.auth.getClaims();
-  const userId = authData?.claims?.sub;
-  if (authError || !userId) return { status: "error", message: "Tu sesión ha caducado. Vuelve a iniciar sesión." };
+  const context = await getManagerContext();
+  if ("error" in context) return { status: "error", message: context.error };
 
-  const { data: memberships, error: membershipError } = await supabase
-    .from("workspace_members")
-    .select("workspace_id, role")
-    .eq("user_id", userId)
-    .limit(1);
-
-  if (membershipError || !memberships?.[0]) {
-    return { status: "error", message: "No encontramos un espacio de trabajo vinculado a tu cuenta." };
-  }
-
-  const membership = memberships[0];
-  if (membership.role !== "owner" && membership.role !== "admin") {
-    return { status: "error", message: "Solo propietarios y administradores pueden añadir contenido." };
-  }
-
-  const { error } = await supabase.from("knowledge_sources").insert({
-    workspace_id: membership.workspace_id,
-    title,
-    category: category || "information",
-    content,
-    status: "draft",
-    created_by: userId,
+  const { error } = await context.supabase.from("knowledge_sources").insert({
+    workspace_id: context.workspaceId, title, category, content, status: "draft", created_by: context.userId,
   });
-
-  if (error) {
-    return { status: "error", message: "No se pudo guardar el contenido. Comprueba tus permisos e inténtalo de nuevo." };
-  }
+  if (error) return { status: "error", message: "No se pudo guardar el contenido. Comprueba tus permisos e inténtalo de nuevo." };
 
   revalidatePath("/app/knowledge");
   revalidatePath("/app");
   return { status: "success", message: "Contenido guardado como borrador." };
+}
+
+export async function toggleKnowledgeArchive(formData: FormData): Promise<void> {
+  const id = String(formData.get("sourceId") ?? "").trim();
+  const nextStatus = String(formData.get("nextStatus") ?? "").trim();
+  if (!/^[0-9a-f-]{36}$/i.test(id) || !["draft", "archived"].includes(nextStatus)) return;
+
+  const context = await getManagerContext();
+  if ("error" in context) return;
+
+  const { error } = await context.supabase.from("knowledge_sources")
+    .update({ status: nextStatus, updated_at: new Date().toISOString() })
+    .eq("id", id).eq("workspace_id", context.workspaceId);
+  if (error) return;
+
+  revalidatePath("/app/knowledge");
+  revalidatePath("/app");
 }
