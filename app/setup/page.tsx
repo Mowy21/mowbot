@@ -25,6 +25,29 @@ const initialDraft: SetupDraft = {
   tone: "Amable y profesional", language: "Español",
 };
 
+type FieldProps = {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  multiline?: boolean;
+};
+
+function Field({ label, value, onChange, placeholder, multiline = false }: FieldProps) {
+  return (
+    <label className="block">
+      <span className="mb-2 block text-sm font-medium text-zinc-200">{label}</span>
+      {multiline ? (
+        <textarea value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} rows={4}
+          className="w-full resize-y rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-violet-400/60" />
+      ) : (
+        <input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder}
+          className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-violet-400/60" />
+      )}
+    </label>
+  );
+}
+
 const steps = [
   { title: "Tu negocio", detail: "Información básica", icon: Building2 },
   { title: "Tu conocimiento", detail: "Qué debe saber la IA", icon: PackagePlus },
@@ -66,21 +89,6 @@ export default function SetupPage() {
     if (step < steps.length - 1) setStep((current) => current + 1);
   }
 
-  const Field = ({ label, value, onChange, placeholder, multiline = false }: {
-    label: string; value: string; onChange: (value: string) => void;
-    placeholder: string; multiline?: boolean;
-  }) => (
-    <label className="block">
-      <span className="mb-2 block text-sm font-medium text-zinc-200">{label}</span>
-      {multiline ? (
-        <textarea value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} rows={4}
-          className="w-full resize-y rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-violet-400/60" />
-      ) : (
-        <input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder}
-          className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-violet-400/60" />
-      )}
-    </label>
-  );
 
   return (
     <main className="min-h-screen bg-[#09090f] px-4 py-8 text-white sm:px-6">
