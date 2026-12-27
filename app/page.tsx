@@ -203,16 +203,22 @@ const faqs = [
   },
 ];
 
-function MiniOtter({ className = "h-6 w-6" }: { className?: string }) {
+function MowyBadge({
+  src,
+  className = "h-11 w-11 sm:h-12 sm:w-12",
+}: {
+  src: string;
+  className?: string;
+}) {
   return (
     <img
-      src="/referencias/mowy-mini.jpg"
+      src={src}
       alt=""
       aria-hidden="true"
       onError={(e) => {
         e.currentTarget.src = "/referencias/mowy-atenta.jpeg";
       }}
-      className={`mow-float shrink-0 rounded-lg border border-cyan-300/35 bg-[#071525] object-cover shadow-[0_0_12px_rgba(34,211,238,.25)] ${className}`}
+      className={`mow-float shrink-0 rounded-2xl border border-cyan-300/40 bg-[#071525] object-cover shadow-[0_0_20px_rgba(34,211,238,.28)] ${className}`}
     />
   );
 }
@@ -618,11 +624,12 @@ export default function HomePage() {
       {/* Features */}
       <section id="funciones" className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Capacidades principales</p>
-            <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
-              Todo tu ecosistema de atención en un solo lugar
-            </h2>
+          <div className="flex items-center gap-3">
+            <MowyBadge src="/referencias/mowy-note.jpg" className="h-12 w-12 sm:h-14 sm:w-14" />
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Capacidades principales</p>
+              <h2 className="mt-1 text-3xl font-bold text-white sm:text-4xl">Todo tu ecosistema de atención en un solo lugar</h2>
+            </div>
           </div>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -637,7 +644,7 @@ export default function HomePage() {
                     <Icon size={20} />
                   </div>
                   <div className="mt-4 flex items-center gap-2">
-                    <MiniOtter className="h-5 w-5" />
+                    <MowyBadge src="/referencias/mowy-note.jpg" className="h-8 w-8 rounded-xl" />
                     <h3 className="text-xs font-bold text-white sm:text-sm">{f.title}</h3>
                   </div>
                   <p className="mt-1.5 text-sm text-slate-300">{f.text}</p>
@@ -704,7 +711,7 @@ export default function HomePage() {
                 {currentMood.cards.map((card) => (
                   <div key={card.title} className="rounded-2xl border border-cyan-300/15 bg-gradient-to-b from-[#0c2238]/90 to-[#040914]/90 p-4 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:shadow-[0_16px_38px_rgba(34,211,238,.2)]">
                     <div className="flex items-center gap-2">
-                      <MiniOtter className="h-6 w-6" />
+                      <MowyBadge src="/referencias/mowy-note.jpg" className="h-6 w-6" />
                       <p className="text-xs font-bold text-cyan-300">{card.title}</p>
                     </div>
                     <p className="mt-1.5 text-xs text-slate-300">{card.text}</p>
@@ -719,9 +726,14 @@ export default function HomePage() {
       {/* Interactive Product Workspace */}
       <section id="producto" className="relative z-10 mx-auto mt-10 max-w-[1500px] rounded-[30px] border border-blue-200/15 bg-gradient-to-br from-[#0b2944] via-[#081d34] to-[#061426] px-5 pb-12 pt-12 shadow-[0_22px_65px_rgba(0,0,0,.28)] sm:px-8 sm:pt-14 lg:px-12">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/[.07] px-3 py-2 text-[10px] font-bold tracking-[.18em] text-cyan-200"><MiniOtter className="h-5 w-5" /> ASÍ SE VE MOWBOT</p>
-            <h2 className="mt-4 text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">Cada conversación, con el <span className="text-cyan-300">contexto de tu negocio.</span></h2>
+          <div className="flex items-center gap-3.5">
+            <MowyBadge src="/referencias/mowy-note.jpg" className="h-12 w-12 sm:h-14 sm:w-14" />
+            <div>
+              <p className="text-[10px] font-bold tracking-[.18em] text-cyan-200">ASÍ SE VE MOWBOT</p>
+              <h2 className="mt-1 text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">
+                Cada conversación, con el <span className="text-cyan-300">contexto de tu negocio.</span>
+              </h2>
+            </div>
           </div>
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Pilares del producto">
             {productPillars.map((pillar, idx) => (
@@ -747,12 +759,10 @@ export default function HomePage() {
       {/* Steps */}
       <section id="como-funciona" className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
-              <MiniOtter className="h-5 w-5" />
-              Puesta en marcha
-            </p>
-            <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">Listo en 3 pasos</h2>
+          <div className="flex flex-col items-center gap-3">
+            <MowyBadge src="/referencias/mowy-cheer.jpg" className="h-14 w-14 sm:h-16 sm:w-16" />
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Puesta en marcha</p>
+            <h2 className="text-3xl font-bold text-white sm:text-4xl">Listo en 3 pasos</h2>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {steps.map((st) => {
@@ -768,7 +778,10 @@ export default function HomePage() {
                     </span>
                     <Icon size={20} className="text-cyan-300" />
                   </div>
-                  <h3 className="mt-4 text-lg font-bold text-white">{st.title}</h3>
+                  <div className="mt-4 flex items-center gap-2.5">
+                    <MowyBadge src="/referencias/mowy-cheer.jpg" className="h-9 w-9 rounded-xl" />
+                    <h3 className="text-lg font-bold text-white">{st.title}</h3>
+                  </div>
                   <p className="mt-2 text-sm text-slate-300">{st.text}</p>
                 </div>
               );
@@ -781,14 +794,12 @@ export default function HomePage() {
       <section id="planes" className="border-y border-white/10 bg-[#081120]/40 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
-                <MiniOtter className="h-5 w-5" />
-                Planes y capacidad
-              </p>
-              <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
-                Personalización y orden de procesos en cada nivel
-              </h2>
+            <div className="flex items-center gap-3.5">
+              <MowyBadge src="/referencias/mowy-crown.jpg" className="h-12 w-12 sm:h-14 sm:w-14" />
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Planes y capacidad</p>
+                <h2 className="mt-1 text-3xl font-bold text-white sm:text-4xl">Personalización y orden de procesos en cada nivel</h2>
+              </div>
             </div>
             <p className="text-xs text-slate-400">Ciclo de 30 días · Prueba gratuita de 7 días exclusiva para Inicial (1 vez por cuenta).</p>
           </div>
@@ -963,7 +974,7 @@ export default function HomePage() {
 
       {/* Mowy flotante: solo escritorio */}
       <div className="pointer-events-none fixed bottom-5 left-5 z-30 hidden items-center gap-2 rounded-full border border-cyan-300/30 bg-[#071525]/90 px-3 py-1.5 backdrop-blur-xl sm:flex">
-        <MiniOtter className="h-7 w-7 rounded-full" />
+        <MowyBadge src="/referencias/mowy-note.jpg" className="h-7 w-7 rounded-full" />
         <span className="text-[11px] font-semibold text-cyan-100">Mowy · 24/7</span>
       </div>
     </main>
