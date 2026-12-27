@@ -128,7 +128,7 @@ export default function LoginPage() {
       <div aria-hidden="true" className="pointer-events-none absolute -left-48 -top-48 h-[38rem] w-[38rem] rounded-full bg-cyan-500/[.13] blur-[120px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-64 right-[-8rem] h-[38rem] w-[38rem] rounded-full bg-blue-600/[.16] blur-[120px]" />
 
-      <header className="relative z-20 mx-auto flex w-full max-w-[1536px] items-center justify-between gap-5 border-b border-cyan-300/10 px-5 py-4 sm:px-8 lg:px-12">
+      <header className="relative z-20 mx-auto flex w-full max-w-[1536px] items-center justify-between gap-2 border-b border-cyan-300/10 px-5 py-4 sm:px-8 lg:px-12">
         <Link href="/" aria-label="MowBot, ir al inicio" className="inline-flex shrink-0 rounded-lg focus-visible:outline-offset-4">
           <img src="/mowbot-logo.svg" alt="MowBot Business OS" className="h-10 w-auto sm:h-12" />
         </Link>
@@ -146,7 +146,7 @@ export default function LoginPage() {
       </header>
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1536px] items-stretch gap-5 px-4 pb-8 pt-5 sm:px-7 lg:min-h-[calc(100vh-145px)] lg:grid-cols-[1.58fr_.96fr] lg:gap-5 lg:px-10 lg:pb-8">
-        <section className="relative flex min-h-[690px] flex-col overflow-hidden rounded-[1.65rem] border border-cyan-200/45 bg-gradient-to-br from-[#0b4773] via-[#092b50] to-[#061a36] px-7 py-8 shadow-[0_25px_90px_rgba(0,105,220,.2)] sm:px-10 sm:py-10 lg:px-11 lg:py-9">
+        <section className="relative flex min-h-[560px] flex-col overflow-hidden sm:min-h-[620px] lg:min-h-[690px] rounded-[1.65rem] border border-cyan-200/45 bg-gradient-to-br from-[#0b4773] via-[#092b50] to-[#061a36] px-7 py-8 shadow-[0_25px_90px_rgba(0,105,220,.2)] sm:px-10 sm:py-10 lg:px-11 lg:py-9">
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-cyan-400/20 blur-[90px]" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 h-[26rem] w-[26rem] rounded-full bg-blue-600/25 blur-[90px]" />
           <div className="relative z-10 grid flex-1 items-center gap-2 lg:grid-cols-[.95fr_1.05fr] lg:gap-0">
@@ -168,11 +168,11 @@ export default function LoginPage() {
                 ))}
               </div>
             </div>
-            <div className="relative mx-auto flex min-h-[440px] w-full max-w-[390px] items-center justify-center lg:min-h-[540px]">
+            <div className="relative mx-auto flex min-h-[360px] w-full max-w-[390px] items-center justify-center sm:min-h-[430px] lg:min-h-[540px]">
               <div aria-hidden="true" className="absolute inset-x-[4%] top-[12%] aspect-square rounded-full bg-cyan-300/20 blur-[75px]"/>
               <div aria-hidden="true" className="absolute inset-x-[8%] top-[10%] aspect-square rounded-full border border-cyan-200/20"/>
               <div aria-hidden="true" className="absolute inset-x-[17%] top-[19%] aspect-square rounded-full border border-dashed border-blue-200/20"/>
-              <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[620px] w-full scale-[1.28] object-contain drop-shadow-[0_28px_42px_rgba(0,0,0,.42)]"/>
+              <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[470px] w-full scale-[1.1] object-contain lg:max-h-[560px] lg:scale-[1.18] drop-shadow-[0_28px_42px_rgba(0,0,0,.42)]"/>
               <div className="absolute right-[-1%] top-[12%] z-20 w-[138px] rounded-[25px] border border-cyan-200/35 bg-gradient-to-b from-[#172d46] to-[#061426] p-2 shadow-[0_18px_45px_rgba(0,0,0,.48)] sm:w-[155px]">
                 <div className="overflow-hidden rounded-[19px] border border-white/10 bg-[#071321] p-2.5">
                   <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-slate-600"/>
@@ -203,7 +203,7 @@ export default function LoginPage() {
         </section>
 
         <section className="flex items-center justify-center py-2 lg:py-0">
-          <div ref={authPanelRef} id="panel-acceso" className="w-full scroll-mt-[112px] max-w-[560px] rounded-[1.65rem] border border-cyan-100/20 bg-gradient-to-b from-[#10243b] to-[#09182b] p-6 shadow-[0_25px_80px_rgba(0,0,0,.42)] sm:p-10 backdrop-blur-xl sm:p-9">
+          <div ref={authPanelRef} id="panel-acceso" className="w-full scroll-mt-[112px] max-w-[560px] rounded-[1.65rem] border border-cyan-100/20 bg-gradient-to-b from-[#10243b] to-[#09182b] p-5 shadow-[0_25px_80px_rgba(0,0,0,.42)] backdrop-blur-xl sm:p-8">
             <div className="mb-7">
               <h2 className="text-center text-3xl font-bold tracking-tight text-white sm:text-[2.2rem]">
                 {mode === "login" ? "Bienvenido de nuevo" : "Crea tu cuenta"}
