@@ -6,7 +6,7 @@ import {
   ArrowRight, ArrowUpRight, BookOpen, Bot, ChartNoAxesCombined, Check,
   ChevronDown, CircleHelp, Cloud, Crown, Headphones, House, Mail, Menu,
   MessageCircle, Rocket, ShieldCheck, Sparkles, Store, Workflow, X, Zap,
-  Settings, Play
+  Settings, Play, Smartphone, Send
 } from "lucide-react";
 
 const features = [
@@ -56,8 +56,8 @@ export default function HomePage() {
         {menuOpen&&<nav className="grid gap-1 border-t border-white/10 bg-[#06172a] p-4 lg:hidden"><a onClick={()=>setMenuOpen(false)} href="#inicio" className="rounded-xl px-4 py-3 text-sm">Inicio</a><a onClick={()=>setMenuOpen(false)} href="#funciones" className="rounded-xl px-4 py-3 text-sm">Características</a><a onClick={()=>setMenuOpen(false)} href="#planes" className="rounded-xl px-4 py-3 text-sm">Planes</a><a onClick={()=>setMenuOpen(false)} href="#soporte" className="rounded-xl px-4 py-3 text-sm">Soporte</a><Link href="/login" className="mt-2 rounded-full bg-cyan-400 px-4 py-3 text-center text-sm font-bold text-slate-950">Iniciar sesión</Link></nav>}
       </header>
 
-      <section id="inicio" className="relative z-10 mx-auto grid min-h-[620px] max-w-[1500px] items-center gap-5 px-5 py-12 sm:px-8 lg:min-h-[690px] lg:grid-cols-[1fr_1.08fr] lg:gap-8 lg:px-12 lg:py-14">
-        <div className="relative z-10 mx-auto w-full max-w-3xl py-6 text-center lg:mx-0 lg:py-10 lg:text-left">
+      <section id="inicio" className="relative z-10 mx-auto grid min-h-[650px] max-w-[1500px] items-center gap-4 px-5 py-10 sm:px-8 lg:min-h-[720px] lg:grid-cols-[.92fr_1.08fr] lg:gap-6 lg:px-12 lg:py-12">
+        <div className="relative z-20 mx-auto w-full max-w-3xl py-6 text-center lg:mx-0 lg:py-10 lg:text-left">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-gradient-to-r from-cyan-400/15 to-blue-500/10 px-4 py-2.5 text-xs font-semibold text-cyan-100 shadow-[0_0_24px_rgba(0,210,255,.1)]"><Zap size={16} className="fill-cyan-300 text-cyan-300"/> Tu negocio, más inteligente que nunca</div>
           <h1 className="mt-7 overflow-visible text-[clamp(3.7rem,7.6vw,7rem)] font-black italic leading-[1.08] tracking-[-.06em]"><span className="inline-block pr-2 text-white">Mow</span><span className="inline-block bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 bg-clip-text pb-2 pr-5 text-transparent">Bot</span></h1>
           <h2 className="mt-5 text-[clamp(1.65rem,3.4vw,3.1rem)] font-extrabold leading-tight tracking-[-.045em]">Automatiza. Conecta. <span className="text-cyan-300">Crece.</span></h2>
@@ -69,35 +69,47 @@ export default function HomePage() {
           <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-[11px] text-slate-400 lg:justify-start"><span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-cyan-300"/> Seguro y confiable</span><span className="inline-flex items-center gap-2"><Zap size={15} className="text-cyan-300"/> Fácil de usar</span><span className="inline-flex items-center gap-2"><Cloud size={15} className="text-cyan-300"/> En la nube</span></div>
         </div>
 
-        <div className="relative mx-auto grid w-full max-w-[700px] grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)_minmax(0,1fr)] items-center gap-1 sm:gap-3 lg:min-h-[570px]">
-          <div className="relative z-20 flex flex-col gap-4 sm:gap-5">
-            <div className="rounded-2xl border border-cyan-200/20 bg-[#0b263d]/90 p-3 shadow-[0_14px_35px_rgba(0,0,0,.24)] backdrop-blur-xl sm:p-4">
-              <div className="mb-2 flex items-center gap-2 text-cyan-200"><MessageCircle size={17}/><span className="text-[10px] font-bold sm:text-xs">Atención 24/7</span></div>
-              <p className="text-[9px] leading-4 text-slate-300 sm:text-[11px] sm:leading-5">Respuestas oportunas para tus clientes.</p>
-            </div>
-            <div className="rounded-2xl border border-blue-200/20 bg-[#0b2039]/90 p-3 shadow-[0_14px_35px_rgba(0,0,0,.24)] backdrop-blur-xl sm:p-4">
-              <div className="mb-2 flex items-center gap-2 text-blue-200"><Workflow size={17}/><span className="text-[10px] font-bold sm:text-xs">Flujos inteligentes</span></div>
-              <p className="text-[9px] leading-4 text-slate-300 sm:text-[11px] sm:leading-5">Procesos conectados a tu operación.</p>
-            </div>
+        <div className="relative mx-auto flex min-h-[480px] w-full max-w-[760px] items-center justify-center sm:min-h-[560px] lg:min-h-[620px]">
+          <div className="absolute left-[12%] top-[13%] h-[72%] w-[72%] rounded-full bg-cyan-400/[.13] blur-[85px]"/>
+          <div className="absolute left-[14%] top-[12%] h-[70%] w-[70%] rounded-full border border-cyan-200/15"/>
+          <div className="absolute left-[20%] top-[18%] h-[58%] w-[58%] rounded-full border border-dashed border-blue-200/20"/>
+          <div className="absolute bottom-[9%] left-[15%] right-[13%] h-12 rounded-[50%] bg-cyan-300/15 blur-2xl"/>
+          
+          <div className="absolute left-0 top-[14%] z-20 hidden w-[190px] rounded-2xl border border-cyan-200/25 bg-[#09253d]/95 p-4 shadow-[0_18px_45px_rgba(0,0,0,.35)] backdrop-blur-xl sm:block lg:left-[-1%]">
+            <div className="flex items-center gap-2 text-cyan-200"><MessageCircle size={17}/><span className="text-[11px] font-bold">Atención 24/7</span></div>
+            <p className="mt-2 text-[11px] leading-5 text-slate-300">Tus clientes reciben respuestas incluso cuando estás ocupado.</p>
+            <div className="mt-3 flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-cyan-300"/><span className="text-[9px] text-cyan-200">Asistente disponible</span></div>
           </div>
-          <div className="relative flex min-w-0 items-center justify-center py-5">
-            <div className="absolute inset-x-[-15%] top-[12%] aspect-square rounded-full bg-cyan-400/[.16] blur-[65px]"/>
-            <div className="absolute inset-x-[-4%] top-[8%] aspect-square rounded-full border border-cyan-200/15"/>
-            <div className="absolute inset-x-[5%] top-[17%] aspect-square rounded-full border border-dashed border-blue-300/20"/>
-            <div className="absolute bottom-[10%] left-[8%] right-[8%] h-8 rounded-[50%] bg-cyan-300/15 blur-2xl"/>
-            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[540px] w-full scale-[1.08] object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,.32)] sm:scale-[1.12]"/>
+          <div className="absolute bottom-[15%] left-[1%] z-20 hidden w-[180px] rounded-2xl border border-blue-200/25 bg-[#0b2039]/95 p-4 shadow-[0_18px_45px_rgba(0,0,0,.35)] backdrop-blur-xl sm:block">
+            <div className="flex items-center gap-2 text-blue-200"><Workflow size={17}/><span className="text-[11px] font-bold">Flujos inteligentes</span></div>
+            <p className="mt-2 text-[11px] leading-5 text-slate-300">Conecta conversaciones y tareas en un solo sistema.</p>
           </div>
-          <div className="relative z-20 flex flex-col gap-4 sm:gap-5">
-            <div className="rounded-2xl border border-cyan-200/20 bg-[#0b263d]/90 p-3 shadow-[0_14px_35px_rgba(0,0,0,.24)] backdrop-blur-xl sm:p-4">
-              <div className="mb-2 flex items-center gap-2 text-cyan-200"><BookOpen size={17}/><span className="text-[10px] font-bold sm:text-xs">Tu conocimiento</span></div>
-              <p className="text-[9px] leading-4 text-slate-300 sm:text-[11px] sm:leading-5">Información organizada en un solo lugar.</p>
-            </div>
-            <div className="rounded-2xl border border-blue-200/20 bg-[#0b2039]/90 p-3 shadow-[0_14px_35px_rgba(0,0,0,.24)] backdrop-blur-xl sm:p-4">
-              <div className="mb-2 flex items-center gap-2 text-blue-200"><ChartNoAxesCombined size={17}/><span className="text-[10px] font-bold sm:text-xs">Más control</span></div>
-              <p className="text-[9px] leading-4 text-slate-300 sm:text-[11px] sm:leading-5">Tu negocio conectado y bajo control.</p>
-            </div>
+
+          <div className="relative z-10 flex h-full w-[70%] max-w-[470px] items-end justify-center pb-3 sm:w-[72%]">
+            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[610px] w-full scale-[1.16] object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,.4)] sm:scale-[1.2]"/>
           </div>
-          <div className="pointer-events-none absolute -bottom-1 left-1/2 z-30 -translate-x-1/2 rounded-full border border-cyan-200/25 bg-[#071a2c]/95 px-4 py-2.5 text-[10px] font-semibold text-cyan-100 shadow-[0_10px_35px_rgba(0,0,0,.3)] sm:text-[11px]">Tu aliado para hacer crecer tu negocio</div>
+
+          <div className="absolute right-0 top-[7%] z-20 w-[145px] rounded-[28px] border border-cyan-200/35 bg-gradient-to-b from-[#172d46] to-[#061426] p-2 shadow-[0_22px_55px_rgba(0,0,0,.5)] sm:right-[1%] sm:w-[178px] sm:rounded-[32px] sm:p-2.5">
+            <div className="relative overflow-hidden rounded-[21px] border border-white/10 bg-[#071321] p-2.5 sm:rounded-[25px] sm:p-3">
+              <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-slate-600"/>
+              <div className="flex items-center gap-2 border-b border-white/10 pb-2">
+                <div className="grid h-7 w-7 place-items-center rounded-full bg-cyan-300/15 text-cyan-200"><Bot size={15}/></div>
+                <div><p className="text-[9px] font-bold text-white sm:text-[10px]">MowBot</p><p className="text-[7px] text-cyan-300 sm:text-[8px]">Asistente en línea</p></div>
+              </div>
+              <div className="mt-3 space-y-2">
+                <div className="max-w-[92%] rounded-xl rounded-tl-sm bg-[#12314a] p-2 text-[8px] leading-4 text-blue-50 sm:text-[9px]">¡Hola! 👋 ¿En qué podemos ayudarte hoy?</div>
+                <div className="ml-auto max-w-[85%] rounded-xl rounded-tr-sm bg-cyan-400/20 p-2 text-[8px] leading-4 text-cyan-50 sm:text-[9px]">Quiero información de sus servicios.</div>
+                <div className="max-w-[95%] rounded-xl rounded-tl-sm bg-[#12314a] p-2 text-[8px] leading-4 text-blue-50 sm:text-[9px]">¡Claro! Te contamos cómo MowBot puede ayudarte a crecer. ✨</div>
+                <div className="flex items-center justify-between rounded-full border border-white/10 bg-white/[.04] px-2 py-1.5"><span className="text-[7px] text-slate-500">Escribe un mensaje</span><span className="grid h-5 w-5 place-items-center rounded-full bg-cyan-400 text-[#06202a]"><Send size={10}/></span></div>
+              </div>
+            </div>
+            <div className="absolute -bottom-4 -left-5 rounded-xl border border-cyan-200/25 bg-[#0b263d] px-3 py-2 shadow-xl"><p className="text-[8px] font-bold text-cyan-100 sm:text-[9px]">Conversaciones conectadas</p><p className="mt-0.5 text-[7px] text-slate-400">Todo en un mismo lugar</p></div>
+          </div>
+          <div className="absolute bottom-[5%] right-[22%] z-30 rounded-full border border-cyan-200/25 bg-[#071a2c]/95 px-4 py-2.5 text-[10px] font-semibold text-cyan-100 shadow-[0_10px_35px_rgba(0,0,0,.3)]">Tu aliado digital</div>
+          <div className="absolute right-[5%] top-[55%] z-20 hidden w-[150px] rounded-2xl border border-blue-200/25 bg-[#0b2039]/95 p-3 shadow-[0_18px_45px_rgba(0,0,0,.35)] backdrop-blur-xl xl:block">
+            <div className="flex items-center gap-2 text-blue-200"><BookOpen size={16}/><span className="text-[10px] font-bold">Conocimiento</span></div>
+            <p className="mt-1.5 text-[9px] leading-4 text-slate-300">Información de tu negocio, siempre a mano.</p>
+          </div>
         </div>
       </section>
 
