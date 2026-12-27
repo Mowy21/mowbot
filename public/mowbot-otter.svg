@@ -1,70 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 620" role="img" aria-labelledby="title desc">
-<title id="title">Nutria de MowBot</title>
-<desc id="desc">Mascota nutria sonriente con sudadera azul marino, detalles luminosos cian, la M de MowBot y una laptop.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 680" role="img" aria-labelledby="title desc">
+<title id="title">MowBot, la nutria</title>
+<desc id="desc">Nutria tridimensional de pelaje castaño, hocico crema, bigotes visibles y sudadera tecnológica azul marino con una M luminosa.</desc>
 <defs>
- <linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#183b61"/><stop offset=".55" stop-color="#071d38"/><stop offset="1" stop-color="#041226"/></linearGradient>
- <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9afaff"/><stop offset=".45" stop-color="#18d9f4"/><stop offset="1" stop-color="#2878ff"/></linearGradient>
- <linearGradient id="fur" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#b98770"/><stop offset=".5" stop-color="#815746"/><stop offset="1" stop-color="#4c3540"/></linearGradient>
- <linearGradient id="muzzle" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff4e8"/><stop offset="1" stop-color="#d9b8a4"/></linearGradient>
- <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b6797"/><stop offset=".5" stop-color="#123d70"/><stop offset="1" stop-color="#071d3c"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="9"/></filter>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="13" stdDeviation="13" flood-color="#00101f" flood-opacity=".55"/></filter>
+ <radialGradient id="fur" cx="34%" cy="22%" r="78%"><stop stop-color="#e5b99a"/><stop offset=".28" stop-color="#bd896b"/><stop offset=".67" stop-color="#855743"/><stop offset="1" stop-color="#422b2a"/></radialGradient>
+ <radialGradient id="furLight" cx="32%" cy="20%" r="80%"><stop stop-color="#f1c9a8"/><stop offset=".52" stop-color="#b77c5e"/><stop offset="1" stop-color="#694333"/></radialGradient>
+ <linearGradient id="cream" x1=".15" y1="0" x2=".8" y2="1"><stop stop-color="#fff8eb"/><stop offset=".45" stop-color="#f0d8c0"/><stop offset="1" stop-color="#c89d83"/></linearGradient>
+ <radialGradient id="ear" cx="40%" cy="30%"><stop stop-color="#e8b49a"/><stop offset="1" stop-color="#875344"/></radialGradient>
+ <linearGradient id="hood" x1=".15" y1="0" x2=".85" y2="1"><stop stop-color="#315b82"/><stop offset=".25" stop-color="#102f52"/><stop offset=".72" stop-color="#071b35"/><stop offset="1" stop-color="#020d20"/></linearGradient>
+ <linearGradient id="hoodEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8cefff"/><stop offset=".4" stop-color="#20c8ef"/><stop offset="1" stop-color="#1762b4"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#477da5"/><stop offset=".45" stop-color="#173e68"/><stop offset="1" stop-color="#07172e"/></linearGradient>
+ <linearGradient id="nose" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#554047"/><stop offset=".45" stop-color="#211b29"/><stop offset="1" stop-color="#090f1c"/></linearGradient>
+ <radialGradient id="eye" cx="35%" cy="25%"><stop stop-color="#52677a"/><stop offset=".25" stop-color="#18283a"/><stop offset="1" stop-color="#050c17"/></radialGradient>
+ <filter id="drop" x="-35%" y="-30%" width="170%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="15"/><feComponentTransfer><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="13"/></filter>
+ <filter id="shine"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="texture" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="8"/><feColorMatrix values=" .35 0 0 0 .25  0 .25 0 0 .16  0 0 .2 0 .12  0 0 0 .12 0"/><feBlend in="SourceGraphic" mode="soft-light"/></filter>
 </defs>
-<ellipse cx="282" cy="570" rx="220" ry="25" fill="#00cfff" opacity=".2" filter="url(#glow)"/>
-<circle cx="280" cy="255" r="210" fill="#00cfff" opacity=".09" filter="url(#glow)"/>
-<!-- ears and tail -->
-<path d="M390 440 Q488 390 490 480 Q489 525 432 532 L365 505Z" fill="url(#fur)" stroke="#3d2d38" stroke-width="7"/>
-<path d="M390 450 Q456 425 466 474" fill="none" stroke="#c38b73" stroke-width="8" stroke-linecap="round"/>
-<ellipse cx="170" cy="135" rx="48" ry="55" fill="url(#fur)" stroke="#4c3540" stroke-width="7"/>
-<ellipse cx="171" cy="139" rx="25" ry="30" fill="#d49c88"/>
-<ellipse cx="388" cy="136" rx="48" ry="55" fill="url(#fur)" stroke="#4c3540" stroke-width="7"/>
-<ellipse cx="388" cy="139" rx="25" ry="30" fill="#d49c88"/>
-<!-- head -->
-<path d="M130 253 Q111 101 280 77 Q445 84 438 255 Q435 355 359 392 Q279 430 196 386 Q127 350 130 253Z" fill="url(#fur)" stroke="#4b3440" stroke-width="8" filter="url(#shadow)"/>
-<path d="M158 245 Q165 128 278 111 Q386 110 412 235 Q416 323 350 357 Q281 395 210 354 Q160 322 158 245Z" fill="#a87560" opacity=".45"/>
-<!-- forehead tufts -->
-<path d="M183 112 Q177 77 208 91 Q212 65 240 91 Q252 60 275 88 Q300 56 315 91 Q345 65 356 101 Q380 86 389 126" fill="#a97763" stroke="#4b3440" stroke-width="7" stroke-linejoin="round"/>
-<!-- muzzle cheeks -->
-<ellipse cx="228" cy="285" rx="78" ry="75" fill="url(#muzzle)"/>
-<ellipse cx="337" cy="285" rx="78" ry="75" fill="url(#muzzle)"/>
-<!-- eyes -->
-<ellipse cx="221" cy="220" rx="31" ry="39" fill="#fff"/>
-<ellipse cx="337" cy="218" rx="29" ry="37" fill="#fff"/>
-<ellipse cx="226" cy="225" rx="19" ry="28" fill="#101c32"/>
-<ellipse cx="342" cy="223" rx="18" ry="27" fill="#101c32"/>
-<circle cx="232" cy="214" r="8" fill="#fff"/><circle cx="348" cy="212" r="7" fill="#fff"/>
-<path d="M307 188 Q337 169 360 187" fill="none" stroke="#563c40" stroke-width="10" stroke-linecap="round"/>
-<!-- nose and smile -->
-<ellipse cx="280" cy="276" rx="27" ry="19" fill="#342631"/>
-<path d="M280 293 Q276 316 254 321 M280 293 Q287 315 309 320" fill="none" stroke="#5a3b3d" stroke-width="7" stroke-linecap="round"/>
-<path d="M251 319 Q280 349 311 319 Q305 365 280 365 Q255 363 251 319Z" fill="#6f2636"/>
-<path d="M261 324 Q280 339 301 324" fill="none" stroke="#ff9a9d" stroke-width="8" stroke-linecap="round"/>
-<!-- whiskers -->
-<g stroke="#f4ddcf" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M174 282 L108 267 M174 300 L101 303 M183 319 L122 340 M386 282 L452 266 M386 300 L461 302 M377 319 L438 340"/></g>
-<!-- hoodie body -->
-<path d="M146 390 Q176 354 222 354 Q280 393 338 354 Q397 358 430 404 L475 526 Q385 553 280 550 Q173 550 85 522Z" fill="url(#hood)" stroke="#06162b" stroke-width="9" filter="url(#shadow)"/>
-<path d="M199 370 Q280 425 360 370 Q351 430 280 449 Q211 428 199 370Z" fill="#06152a" stroke="#1b5b86" stroke-width="8"/>
-<path d="M151 408 Q178 432 186 482 M410 407 Q382 431 374 480" fill="none" stroke="url(#cyan)" stroke-width="10" stroke-linecap="round"/>
-<path d="M153 449 Q180 466 187 501 M408 449 Q384 465 377 501" fill="none" stroke="#16c9f4" stroke-width="5" opacity=".75"/>
-<!-- chest M -->
-<path d="M222 445 L222 505 L242 505 L242 477 L280 510 L318 477 L318 505 L339 505 L339 445 L319 445 L280 479 L242 445Z" fill="#00d9f7" opacity=".35" filter="url(#glow)"/>
-<path d="M222 445 L222 505 L242 505 L242 477 L280 510 L318 477 L318 505 L339 505 L339 445 L319 445 L280 479 L242 445Z" fill="url(#cyan)" stroke="#b8ffff" stroke-width="2"/>
-<!-- right arm -->
-<path d="M352 408 Q402 390 425 431 Q447 470 409 506 Q380 529 344 492 L312 459Z" fill="url(#fur)" stroke="#4b3440" stroke-width="8"/>
-<!-- left arm thumbs up -->
-<path d="M180 438 Q153 423 136 394 L116 337 Q108 314 126 303 Q145 294 157 316 L176 355 L183 324 Q190 302 210 310 Q229 318 220 341 L211 399 Q207 427 180 438Z" fill="url(#fur)" stroke="#4b3440" stroke-width="8"/>
-<path d="M125 324 Q133 315 143 328" fill="none" stroke="#d5a08a" stroke-width="7" stroke-linecap="round"/>
-<!-- laptop -->
-<g filter="url(#shadow)">
- <path d="M84 461 L354 461 L383 548 L111 548Z" fill="#132d50" stroke="#4e9fce" stroke-width="5"/>
- <path d="M94 468 L346 468 L366 535 L114 535Z" fill="#081a34"/>
- <path d="M211 481 L211 519 L226 519 L226 501 L242 519 L258 501 L258 519 L273 519 L273 481 L258 481 L242 496 L226 481Z" fill="url(#cyan)"/>
- <path d="M68 548 L385 548 Q394 548 389 558 Q385 567 373 567 L85 567 Q70 567 68 558Z" fill="#23547c" stroke="#5bb9e7" stroke-width="3"/>
+<!-- soft studio lighting -->
+<ellipse cx="320" cy="625" rx="225" ry="25" fill="#00c9ff" opacity=".19" filter="url(#soft)"/>
+<ellipse cx="322" cy="292" rx="240" ry="235" fill="#08cfff" opacity=".08" filter="url(#soft)"/>
+<!-- tail behind body -->
+<path d="M424 485 Q520 435 548 494 Q568 540 509 565 Q461 584 402 540Z" fill="url(#fur)" stroke="#50352e" stroke-width="5"/>
+<path d="M449 500 Q502 474 531 505" fill="none" stroke="#edbd9b" stroke-width="8" opacity=".42" stroke-linecap="round"/>
+<!-- ears, small and rounded -->
+<g filter="url(#drop)">
+ <ellipse cx="190" cy="177" rx="39" ry="47" fill="url(#fur)" stroke="#56392f" stroke-width="5"/>
+ <ellipse cx="190" cy="181" rx="22" ry="28" fill="url(#ear)"/>
+ <ellipse cx="449" cy="177" rx="39" ry="47" fill="url(#fur)" stroke="#56392f" stroke-width="5"/>
+ <ellipse cx="449" cy="181" rx="22" ry="28" fill="url(#ear)"/>
 </g>
-<!-- tech accents -->
-<g fill="none" stroke="url(#cyan)" stroke-linecap="round"><path d="M451 172 L473 150 M461 194 L491 188" stroke-width="7"/><path d="M88 195 L67 180" stroke-width="5"/></g>
-<circle cx="454" cy="300" r="5" fill="#6ef4ff"/><circle cx="93" cy="386" r="4" fill="#6ef4ff"/>
-<!-- platform -->
-<path d="M52 571 Q280 590 508 571 L488 600 Q280 620 72 600Z" fill="url(#base)" stroke="#1cccf4" stroke-width="3"/>
-<path d="M75 578 Q280 594 485 578" fill="none" stroke="#a6faff" stroke-width="3" opacity=".7"/>
+<!-- head: broad, smooth otter silhouette -->
+<path d="M142 278 Q126 174 190 119 Q244 74 319 78 Q407 75 459 133 Q510 190 493 291 Q485 383 414 426 Q365 456 319 452 Q267 455 217 425 Q148 384 142 278Z" fill="url(#fur)" stroke="#4b302b" stroke-width="7" filter="url(#drop)"/>
+<!-- soft fur highlights -->
+<path d="M165 260 Q161 165 232 123 Q281 97 326 103 Q248 125 219 182 Q194 234 202 319 Q209 383 264 427 Q190 401 165 333Z" fill="#f1c4a2" opacity=".22"/>
+<path d="M425 133 Q481 181 469 278" fill="none" stroke="#f3c5a2" stroke-width="13" opacity=".18" stroke-linecap="round"/>
+<path d="M176 289 Q174 371 236 407" fill="none" stroke="#3c2929" stroke-width="12" opacity=".16" stroke-linecap="round"/>
+<!-- brow and eyes -->
+<path d="M205 224 Q239 200 272 220 M365 220 Q398 199 429 224" fill="none" stroke="#674335" stroke-width="11" stroke-linecap="round"/>
+<ellipse cx="243" cy="251" rx="25" ry="31" fill="#fff6e9"/>
+<ellipse cx="390" cy="251" rx="25" ry="31" fill="#fff6e9"/>
+<ellipse cx="248" cy="254" rx="17" ry="24" fill="url(#eye)"/>
+<ellipse cx="385" cy="254" rx="17" ry="24" fill="url(#eye)"/>
+<ellipse cx="254" cy="245" rx="6" ry="8" fill="#fff"/>
+<ellipse cx="391" cy="245" rx="6" ry="8" fill="#fff"/>
+<circle cx="240" cy="265" r="3" fill="#9ac8d8" opacity=".6"/><circle cx="377" cy="265" r="3" fill="#9ac8d8" opacity=".6"/>
+<!-- broad otter muzzle, two plush cream pads -->
+<ellipse cx="265" cy="340" rx="78" ry="67" fill="url(#cream)" stroke="#c69b80" stroke-width="2"/>
+<ellipse cx="369" cy="340" rx="78" ry="67" fill="url(#cream)" stroke="#c69b80" stroke-width="2"/>
+<path d="M206 328 Q226 292 270 298" fill="none" stroke="#fff8ed" stroke-width="9" opacity=".7" stroke-linecap="round"/>
+<path d="M365 300 Q407 294 428 331" fill="none" stroke="#fff8ed" stroke-width="9" opacity=".65" stroke-linecap="round"/>
+<!-- muzzle freckles and whisker follicles -->
+<g fill="#8c6555" opacity=".68">
+ <circle cx="224" cy="344" r="3.5"/><circle cx="239" cy="357" r="3"/><circle cx="254" cy="345" r="3.5"/>
+ <circle cx="380" cy="345" r="3.5"/><circle cx="396" cy="357" r="3"/><circle cx="411" cy="343" r="3.5"/>
+</g>
+<!-- nose, philtrum and gentle smile -->
+<path d="M286 315 Q319 297 351 315 Q351 337 319 345 Q287 337 286 315Z" fill="url(#nose)" stroke="#6c4b49" stroke-width="3"/>
+<path d="M299 318 Q319 307 338 317" fill="none" stroke="#fff" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+<path d="M319 344 Q318 362 297 369 M319 344 Q320 362 342 369" fill="none" stroke="#765044" stroke-width="6" stroke-linecap="round"/>
+<path d="M287 368 Q319 395 351 368 Q345 407 319 409 Q293 405 287 368Z" fill="#512d32"/>
+<path d="M298 373 Q319 388 340 373" fill="none" stroke="#fff0e7" stroke-width="7" stroke-linecap="round"/>
+<path d="M308 405 Q319 410 330 405" fill="none" stroke="#bd7d72" stroke-width="4" stroke-linecap="round"/>
+<!-- long, fine otter whiskers -->
+<g fill="none" stroke="#f5dfcb" stroke-width="3.2" stroke-linecap="round" opacity=".92">
+ <path d="M210 347 Q153 327 105 318"/><path d="M210 363 Q151 359 95 370"/><path d="M218 379 Q166 393 123 420"/>
+ <path d="M428 347 Q485 327 533 318"/><path d="M428 363 Q487 359 543 370"/><path d="M420 379 Q472 393 515 420"/>
+</g>
+<!-- neck and hoodie -->
+<path d="M230 414 Q266 445 319 448 Q373 445 410 414 Q477 431 501 492 L538 598 Q431 625 319 624 Q202 625 99 598 L137 492 Q160 433 230 414Z" fill="url(#hood)" stroke="#06162b" stroke-width="8" filter="url(#drop)"/>
+<!-- hood folds -->
+<path d="M222 427 Q254 478 319 485 Q383 478 417 427" fill="none" stroke="#4b779b" stroke-width="13" opacity=".55" stroke-linecap="round"/>
+<path d="M237 438 Q270 491 319 497 Q369 490 400 438" fill="none" stroke="#07162b" stroke-width="10" stroke-linecap="round"/>
+<path d="M154 476 Q190 499 198 555 M484 476 Q449 499 440 555" fill="none" stroke="url(#hoodEdge)" stroke-width="9" stroke-linecap="round"/>
+<path d="M166 500 Q187 517 189 545 M471 500 Q451 517 449 545" fill="none" stroke="#a0f4ff" stroke-width="3" opacity=".65"/>
+<!-- hoodie strings -->
+<path d="M279 487 Q272 528 278 548 M359 487 Q366 528 360 548" fill="none" stroke="#91d8ec" stroke-width="5" stroke-linecap="round"/>
+<circle cx="278" cy="552" r="5" fill="#baf8ff"/><circle cx="360" cy="552" r="5" fill="#baf8ff"/>
+<!-- glowing M chest emblem -->
+<path d="M258 514 L258 580 L279 580 L279 550 L319 584 L359 550 L359 580 L381 580 L381 514 L359 514 L319 548 L279 514Z" fill="#00dfff" opacity=".35" filter="url(#shine)"/>
+<path d="M258 514 L258 580 L279 580 L279 550 L319 584 L359 550 L359 580 L381 580 L381 514 L359 514 L319 548 L279 514Z" fill="url(#hoodEdge)" stroke="#b8faff" stroke-width="2"/>
+<!-- paw resting near laptop -->
+<path d="M421 489 Q461 469 485 493 Q507 515 489 543 Q473 565 442 551 L411 530Z" fill="url(#furLight)" stroke="#56392f" stroke-width="6"/>
+<path d="M442 523 Q454 535 469 527 M461 512 Q473 525 485 516" fill="none" stroke="#f0c5a4" stroke-width="5" stroke-linecap="round"/>
+<!-- laptop foreground -->
+<g filter="url(#drop)">
+ <path d="M93 551 L414 551 L446 615 L112 615Z" fill="url(#metal)" stroke="#5b9ec6" stroke-width="5"/>
+ <path d="M106 559 L405 559 L427 604 L120 604Z" fill="#06162d"/>
+ <path d="M286 568 L286 596 L298 596 L298 583 L310 596 L322 583 L322 596 L334 596 L334 568 L322 568 L310 580 L298 568Z" fill="url(#hoodEdge)"/>
+ <path d="M78 615 L449 615 Q460 615 454 627 Q450 636 436 636 L94 636 Q79 636 75 627Z" fill="#2c5d83" stroke="#76d8f5" stroke-width="3"/>
+ <path d="M125 622 Q267 629 412 622" fill="none" stroke="#b8edff" stroke-width="2" opacity=".55"/>
+</g>
+<!-- studio glints -->
+<g fill="none" stroke="#8af3ff" stroke-linecap="round"><path d="M510 176 L530 156 M521 199 L547 191" stroke-width="6"/><path d="M111 205 L91 190" stroke-width="5"/></g>
+<circle cx="510" cy="286" r="5" fill="#8af3ff"/><circle cx="121" cy="453" r="4" fill="#8af3ff"/>
 </svg>
