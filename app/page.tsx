@@ -6,7 +6,7 @@ import {
   ArrowRight, ArrowUpRight, BookOpen, Bot, ChartNoAxesCombined, Check,
   ChevronDown, CircleHelp, Cloud, Crown, Headphones, House, Mail, Menu,
   MessageCircle, Rocket, ShieldCheck, Sparkles, Store, Workflow, X, Zap,
-  Settings, Play, Send
+  Settings, Play, Send, TrendingUp
 } from "lucide-react";
 
 const features = [
@@ -85,8 +85,8 @@ export default function HomePage() {
             <p className="mt-2 text-[11px] leading-5 text-slate-300">Conecta conversaciones y tareas en un solo sistema.</p>
           </div>
 
-          <div className="relative z-10 flex h-full w-[70%] max-w-[470px] items-end justify-center pb-3 sm:w-[72%]">
-            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[610px] w-full scale-[1.16] object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,.4)] sm:scale-[1.2]"/>
+          <div className="relative z-10 flex h-full w-[76%] max-w-[540px] items-end justify-center pb-3 sm:w-[78%]">
+            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[650px] w-full scale-[1.18] object-contain drop-shadow-[0_28px_45px_rgba(0,0,0,.4)] sm:scale-[1.2]"/>
           </div>
 
           <div className="absolute right-0 top-[7%] z-20 w-[145px] rounded-[28px] border border-cyan-200/35 bg-gradient-to-b from-[#172d46] to-[#061426] p-2 shadow-[0_22px_55px_rgba(0,0,0,.5)] sm:right-[1%] sm:w-[178px] sm:rounded-[32px] sm:p-2.5">
@@ -106,9 +106,9 @@ export default function HomePage() {
             <div className="absolute -bottom-4 -left-5 rounded-xl border border-cyan-200/25 bg-[#0b263d] px-3 py-2 shadow-xl"><p className="text-[8px] font-bold text-cyan-100 sm:text-[9px]">Conversaciones conectadas</p><p className="mt-0.5 text-[7px] text-slate-400">Todo en un mismo lugar</p></div>
           </div>
           <div className="absolute bottom-[5%] right-[22%] z-30 rounded-full border border-cyan-200/25 bg-[#071a2c]/95 px-4 py-2.5 text-[10px] font-semibold text-cyan-100 shadow-[0_10px_35px_rgba(0,0,0,.3)]">Tu aliado digital</div>
-          <div className="absolute right-[5%] top-[55%] z-20 hidden w-[150px] rounded-2xl border border-blue-200/25 bg-[#0b2039]/95 p-3 shadow-[0_18px_45px_rgba(0,0,0,.35)] backdrop-blur-xl xl:block">
-            <div className="flex items-center gap-2 text-blue-200"><BookOpen size={16}/><span className="text-[10px] font-bold">Conocimiento</span></div>
-            <p className="mt-1.5 text-[9px] leading-4 text-slate-300">Información de tu negocio, siempre a mano.</p>
+          <div className="absolute left-[2%] top-[43%] z-20 hidden w-[168px] rounded-2xl border border-cyan-200/30 bg-[#09253d]/95 p-3.5 shadow-[0_18px_45px_rgba(0,0,0,.38)] backdrop-blur-xl xl:block">
+            <div className="flex items-center gap-2 text-cyan-200"><TrendingUp size={17}/><span className="text-[10px] font-bold">Más oportunidades</span></div>
+            <p className="mt-1.5 text-[9px] leading-4 text-slate-300">Convierte cada conversación en una oportunidad para crecer.</p>
           </div>
         </div>
       </section>
