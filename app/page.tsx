@@ -139,7 +139,7 @@ export default function HomePage() {
     <img
       src="/referencias/MowBot%20(1)-removebg.png"
       alt="Mascota oficial de MowBot"
-      className="relative z-10 h-[440px] w-auto max-w-none translate-x-4 object-contain drop-shadow-[0_24px_42px_rgba(0,0,0,.6)] sm:h-[510px] sm:translate-x-3 lg:h-[430px] lg:max-w-full lg:translate-x-3 xl:h-[450px]"
+      className="relative z-10 h-[440px] w-auto max-w-none translate-x-10 object-contain drop-shadow-[0_24px_42px_rgba(0,0,0,.6)] sm:h-[510px] sm:translate-x-10 lg:h-[430px] lg:max-w-full lg:translate-x-10 xl:h-[450px] xl:translate-x-10"
     />
 
     {/* DESCRIPCIÓN */}
