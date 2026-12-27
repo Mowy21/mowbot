@@ -153,6 +153,7 @@ export default async function WorkspacePage() {
       action: "Revisar canal",
       Icon: MessageSquare,
       tone: channelTone,
+      otter: "/referencias/mowy-wave.jpg",
     },
     {
       eyebrow: "CONTENIDO",
@@ -164,6 +165,7 @@ export default async function WorkspacePage() {
       action: "Gestionar contenido",
       Icon: BookOpen,
       tone: "cyan",
+      otter: "/referencias/mowy-note.jpg",
     },
     {
       eyebrow: "AUTOMATIZACIÓN",
@@ -175,6 +177,7 @@ export default async function WorkspacePage() {
       action: "Configurar asistente",
       Icon: Bot,
       tone: assistant?.is_enabled ? "emerald" : "slate",
+      otter: "/referencias/mowy-flujos.jpg",
     },
     {
       eyebrow: "ATENCIÓN",
@@ -186,18 +189,19 @@ export default async function WorkspacePage() {
       action: "Abrir bandeja",
       Icon: Inbox,
       tone: "slate",
+      otter: "/referencias/mowy-derivacion.jpg",
     },
   ];
 
   const kpis = [
-    { label: "Documentos", value: String(knowledgeCount ?? 0), accent: "text-cyan-300" },
-    { label: "Conversaciones", value: conversationError ? "—" : String(conversationCount ?? 0), accent: "text-white" },
-    { label: "Asistente", value: assistantStatus, accent: assistant?.is_enabled ? "text-emerald-300" : "text-slate-300" },
+    { label: "Documentos", value: String(knowledgeCount ?? 0), accent: "text-cyan-300", otter: "/referencias/mowy-note.jpg" },
+    { label: "Conversaciones", value: conversationError ? "—" : String(conversationCount ?? 0), accent: "text-white", otter: "/referencias/mowy-cheer.jpg" },
+    { label: "Asistente", value: assistantStatus, accent: assistant?.is_enabled ? "text-emerald-300" : "text-slate-300", otter: "/referencias/mowy-crown.jpg" },
   ];
 
   return (
     <main className="mx-auto max-w-7xl space-y-8 pb-12">
-      {/* Cabecera tipo consola */}
+      {/* Cabecera */}
       <header className="flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-400/10 px-3 py-1 text-[10px] font-bold tracking-[.2em] text-cyan-200">
@@ -224,14 +228,14 @@ export default async function WorkspacePage() {
         </div>
       </header>
 
-      {/* Banda superior: Hero de preparación + KPIs */}
+      {/* Hero con Mowy + KPIs */}
       <section className="grid gap-5 lg:grid-cols-12">
-        <div className="relative overflow-hidden rounded-[1.75rem] border border-cyan-300/20 bg-gradient-to-br from-[#0b1f36] via-[#081324] to-[#050a14] p-6 shadow-[0_24px_80px_rgba(0,0,0,.35)] sm:p-8 lg:col-span-8">
-          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-cyan-400/15 blur-3xl" />
-          <div className="relative flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
+        <div className="relative overflow-hidden rounded-[1.75rem] border border-cyan-300/25 bg-gradient-to-br from-[#0d2744] via-[#081529] to-[#050b17] p-6 shadow-[0_24px_80px_rgba(34,211,238,.14)] sm:p-8 lg:col-span-8">
+          <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-cyan-400/18 blur-3xl" />
+          <div className="relative flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
             <div className="max-w-xl">
               <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.2em] text-cyan-300">
-                <Sparkles size={13} /> Preparación del negocio
+                <Sparkles size={13} /> Mowy · Preparación del negocio
               </span>
               <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-white">
                 Base comercial y estado de canales
@@ -243,7 +247,7 @@ export default async function WorkspacePage() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href="/app/settings"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-cyan-950/40 transition hover:brightness-110"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-300 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg shadow-cyan-950/40 transition hover:-translate-y-0.5 hover:brightness-110"
                 >
                   Completar perfil <ArrowUpRight size={15} />
                 </Link>
@@ -256,7 +260,15 @@ export default async function WorkspacePage() {
               </div>
             </div>
 
-            <div className="w-full shrink-0 rounded-2xl border border-white/10 bg-[#040914]/80 p-5 sm:w-56">
+            <div className="flex w-full shrink-0 flex-col items-center gap-3 rounded-2xl border border-cyan-300/20 bg-[#040914]/85 p-5 sm:w-60">
+              <div className="relative">
+                <div className="absolute -inset-1.5 rounded-2xl bg-cyan-400/25 blur-md" />
+                <img
+                  src="/referencias/mowy-atenta.jpg"
+                  alt="Mowy en tu espacio de trabajo"
+                  className="relative h-20 w-20 rounded-2xl border border-cyan-300/45 object-cover"
+                />
+              </div>
               <div className="flex items-baseline justify-between">
                 <span className="text-[11px] font-medium text-zinc-400">Completitud</span>
                 <span className="text-2xl font-black tabular-nums text-white">
@@ -264,13 +276,13 @@ export default async function WorkspacePage() {
                   <span className="text-sm text-cyan-300">%</span>
                 </span>
               </div>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
+              <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-white/10">
                 <div
                   className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-400 transition-all"
                   style={{ width: `${completion}%` }}
                 />
               </div>
-              <p className="mt-3 flex items-center gap-1.5 text-[11px] text-zinc-400">
+              <p className="mt-2.5 flex items-center justify-center gap-1.5 text-[11px] text-zinc-400">
                 <CheckCircle2 size={13} className="text-cyan-300" />
                 {completedFields}/{profileFields.length} datos listos
               </p>
@@ -282,22 +294,33 @@ export default async function WorkspacePage() {
           {kpis.map((item) => (
             <div
               key={item.label}
-              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#081222]/90 p-4 transition hover:border-cyan-300/30"
+              className="flex items-center justify-between rounded-2xl border border-white/10 bg-gradient-to-r from-[#0a192e] to-[#060f1d] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/45 hover:shadow-[0_12px_32px_rgba(34,211,238,.16)]"
             >
-              <span className="text-[10px] font-bold uppercase tracking-[.18em] text-zinc-500">{item.label}</span>
-              <span className={`mt-2 text-lg font-extrabold tracking-tight ${item.accent}`}>{item.value}</span>
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-[.18em] text-zinc-500">{item.label}</span>
+                <p className={`mt-1.5 text-lg font-extrabold tracking-tight ${item.accent}`}>{item.value}</p>
+              </div>
+              <img
+                src={item.otter}
+                alt=""
+                aria-hidden="true"
+                className="h-12 w-12 rounded-xl border border-cyan-300/35 object-cover shadow-[0_0_16px_rgba(34,211,238,.2)]"
+              />
             </div>
           ))}
         </div>
       </section>
 
-      {/* Módulos operativos en bento asimétrico */}
+      {/* Módulos */}
       <section aria-labelledby="modulos-heading">
         <div className="mb-4 flex items-center justify-between">
           <h2 id="modulos-heading" className="text-xs font-bold uppercase tracking-[.2em] text-zinc-400">
             Módulos del espacio
           </h2>
-          <span className="text-[11px] text-zinc-500">Sincronizado</span>
+          <span className="inline-flex items-center gap-1.5 text-[11px] text-cyan-300/90">
+            <span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(34,211,238,.9)]" />
+            Sincronizado
+          </span>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
@@ -315,7 +338,7 @@ export default async function WorkspacePage() {
             return (
               <article
                 key={mod.title}
-                className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-gradient-to-b from-[#0c1b30]/90 to-[#070f1d]/95 p-6 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/40 hover:shadow-[0_18px_48px_rgba(34,211,238,.12)]"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#0d2038]/95 to-[#070f1d]/95 p-6 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/45 hover:shadow-[0_18px_48px_rgba(34,211,238,.16)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
@@ -328,9 +351,17 @@ export default async function WorkspacePage() {
                         <h3 className="text-base font-bold text-white">{mod.title}</h3>
                       </div>
                     </div>
-                    <span className={`rounded-full border px-3 py-1 text-[10px] font-semibold ${badgeClass}`}>
-                      {mod.status}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <img
+                        src={mod.otter}
+                        alt=""
+                        aria-hidden="true"
+                        className="h-8 w-8 rounded-lg border border-cyan-300/30 object-cover opacity-90"
+                      />
+                      <span className={`rounded-full border px-3 py-1 text-[10px] font-semibold ${badgeClass}`}>
+                        {mod.status}
+                      </span>
+                    </div>
                   </div>
 
                   <p className="mt-4 text-xs leading-6 text-zinc-400 sm:text-sm">{mod.description}</p>
@@ -348,12 +379,20 @@ export default async function WorkspacePage() {
         </div>
       </section>
 
-      {/* Metadatos del workspace */}
-      <section className="rounded-3xl border border-white/10 bg-[#071120]/90 p-6">
+      {/* Ficha técnica */}
+      <section className="rounded-3xl border border-cyan-300/15 bg-gradient-to-r from-[#09182c]/95 to-[#071120]/95 p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-[.2em] text-zinc-500">Ficha técnica</p>
-            <h2 className="mt-1 text-base font-bold text-white">Datos de tu negocio</h2>
+          <div className="flex items-center gap-3">
+            <img
+              src="/referencias/mowy-mini.jpg"
+              alt=""
+              aria-hidden="true"
+              className="h-10 w-10 rounded-xl border border-cyan-300/35 object-cover"
+            />
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[.2em] text-zinc-500">Ficha técnica</p>
+              <h2 className="mt-0.5 text-base font-bold text-white">Datos de tu negocio</h2>
+            </div>
           </div>
           <Link
             href="/app/settings"
