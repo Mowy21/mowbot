@@ -51,6 +51,7 @@ export default function HomePage() {
           <nav className="hidden items-center gap-2 lg:flex">
             <a href="#inicio" className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-cyan-300/10 px-5 py-3 text-xs font-semibold text-cyan-200 shadow-[0_0_22px_rgba(0,210,255,.08)]"><House size={15}/> Inicio</a>
             <a href="#funciones" className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs text-slate-300 transition hover:bg-white/[.06] hover:text-white"><Sparkles size={16}/> Características</a>
+            <a href="#producto" className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs text-slate-300 transition hover:bg-white/[.06] hover:text-white"><MessageCircle size={16}/> Producto</a>
             <a href="#planes" className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs text-slate-300 transition hover:bg-white/[.06] hover:text-white"><Crown size={17} className="text-cyan-300"/> Planes</a>
             <a href="#soporte" className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs text-slate-300 transition hover:bg-white/[.06] hover:text-white"><CircleHelp size={17}/> Soporte</a>
             <a href="#contacto" className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs text-slate-300 transition hover:bg-white/[.06] hover:text-white"><Mail size={16}/> Contacto</a>
@@ -58,7 +59,7 @@ export default function HomePage() {
           <div className="hidden sm:block"><Link href="/login" className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 px-7 py-3.5 text-xs font-extrabold text-[#03202b] shadow-[0_8px_30px_rgba(0,190,255,.2)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_38px_rgba(0,190,255,.35)]">Iniciar sesión <ArrowRight size={16} className="transition group-hover:translate-x-1"/></Link></div>
           <button onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Cerrar menú":"Abrir menú"} className="rounded-xl border border-white/10 p-2.5 text-slate-200 sm:hidden">{menuOpen?<X size={20}/>:<Menu size={20}/>}</button>
         </div>
-        {menuOpen&&<nav className="grid gap-1 border-t border-white/10 bg-[#06172a] p-4 lg:hidden"><a onClick={()=>setMenuOpen(false)} href="#inicio" className="rounded-xl px-4 py-3 text-sm">Inicio</a><a onClick={()=>setMenuOpen(false)} href="#funciones" className="rounded-xl px-4 py-3 text-sm">Características</a><a onClick={()=>setMenuOpen(false)} href="#planes" className="rounded-xl px-4 py-3 text-sm">Planes</a><a onClick={()=>setMenuOpen(false)} href="#soporte" className="rounded-xl px-4 py-3 text-sm">Soporte</a><a onClick={()=>setMenuOpen(false)} href="#contacto" className="rounded-xl px-4 py-3 text-sm">Contacto</a><Link href="/login" className="mt-2 rounded-full bg-cyan-400 px-4 py-3 text-center text-sm font-bold text-slate-950">Iniciar sesión</Link></nav>}
+        {menuOpen&&<nav className="grid gap-1 border-t border-white/10 bg-[#06172a] p-4 lg:hidden"><a onClick={()=>setMenuOpen(false)} href="#inicio" className="rounded-xl px-4 py-3 text-sm">Inicio</a><a onClick={()=>setMenuOpen(false)} href="#funciones" className="rounded-xl px-4 py-3 text-sm">Características</a><a onClick={()=>setMenuOpen(false)} href="#producto" className="rounded-xl px-4 py-3 text-sm">Producto</a><a onClick={()=>setMenuOpen(false)} href="#planes" className="rounded-xl px-4 py-3 text-sm">Planes</a><a onClick={()=>setMenuOpen(false)} href="#soporte" className="rounded-xl px-4 py-3 text-sm">Soporte</a><a onClick={()=>setMenuOpen(false)} href="#contacto" className="rounded-xl px-4 py-3 text-sm">Contacto</a><Link href="/login" className="mt-2 rounded-full bg-cyan-400 px-4 py-3 text-center text-sm font-bold text-slate-950">Iniciar sesión</Link></nav>}
       </header>
 
       <section id="inicio" className="relative z-10 mx-auto grid min-h-[650px] max-w-[1500px] items-center gap-4 px-5 py-10 sm:px-8 lg:min-h-[720px] lg:grid-cols-1 lg:gap-8 lg:px-12 lg:py-12">
@@ -129,6 +130,58 @@ export default function HomePage() {
       <section id="funciones" className="scroll-mt-24 relative z-20 mx-auto max-w-[1500px] px-4 sm:px-8 lg:px-12">
         <div className="grid overflow-hidden rounded-[24px] border border-cyan-300/25 bg-gradient-to-r from-[#06223a]/95 via-[#0b1c35]/95 to-[#061b32]/95 shadow-[0_15px_55px_rgba(0,0,0,.35)] sm:grid-cols-2 lg:grid-cols-5">
           {features.map((f,i)=>{const Icon=f.icon;return <article key={f.title} className="group relative flex items-center gap-4 px-5 py-5 transition hover:bg-cyan-300/[.06] sm:px-6 lg:py-6"><Icon size={34} className={i===4?"shrink-0 text-cyan-300":"shrink-0 text-cyan-300"}/><div><h3 className="text-xs font-bold text-white sm:text-sm">{f.title}</h3><p className="mt-1.5 text-[10px] leading-4 text-slate-400 sm:text-[11px]">{f.text}</p></div>{i!==4&&<span className="absolute bottom-4 right-0 hidden h-14 w-px bg-cyan-100/25 lg:block"/>}</article>})}
+        </div>
+      </section>
+
+      <section id="producto" className="scroll-mt-24 relative z-10 mx-auto max-w-[1500px] px-5 pb-12 pt-16 sm:px-8 lg:px-12">
+        <div className="grid items-center gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-14">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/[.07] px-3 py-2 text-[10px] font-bold tracking-[.18em] text-cyan-200"><Sparkles size={14}/> ASÍ SE VE MOWBOT</p>
+            <h2 className="mt-5 max-w-xl text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-5xl">Cada conversación, con el <span className="text-cyan-300">contexto de tu negocio.</span></h2>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-slate-300">Conecta tu canal, organiza la información de tus productos y prepara un asistente que trabaje con tus indicaciones. Tu equipo conserva el control y puede intervenir cuando sea necesario.</p>
+            <div className="mt-7 space-y-4">
+              {[
+                ["Canales bajo tu control","Prepara la conexión de WhatsApp Business y revisa su estado desde un solo espacio."],
+                ["Respuestas con contexto","Usa la información de tu negocio para configurar un asistente más consistente."],
+                ["Atención organizada","Consulta las conversaciones y mantén visible el historial para tu equipo."]
+              ].map(([title,description],i)=><div key={title} className="flex items-start gap-3"><span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-cyan-300/20 bg-cyan-300/[.08] text-xs font-black text-cyan-200">{i+1}</span><div><h3 className="text-sm font-bold text-white">{title}</h3><p className="mt-1 text-xs leading-5 text-slate-400">{description}</p></div></div>)}
+            </div>
+            <Link href="/login" className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-400 px-6 py-3.5 text-xs font-extrabold text-[#03202b] shadow-[0_10px_30px_rgba(0,190,255,.18)] transition hover:-translate-y-0.5">Explorar MowBot <ArrowRight size={15}/></Link>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-[680px]">
+            <div className="pointer-events-none absolute -inset-8 rounded-[40px] bg-cyan-400/[.08] blur-3xl"/>
+            <div className="relative overflow-hidden rounded-[28px] border border-cyan-200/20 bg-[#071525] shadow-[0_28px_90px_rgba(0,0,0,.48)]">
+              <div className="flex items-center justify-between border-b border-white/[.08] bg-[#0b1e32] px-5 py-4">
+                <div className="flex items-center gap-3"><div className="grid h-9 w-9 place-items-center rounded-xl border border-cyan-200/20 bg-cyan-300/10 text-cyan-200"><Bot size={19}/></div><div><p className="text-xs font-extrabold text-white">MowBot <span className="font-normal text-slate-500">/ Centro de atención</span></p><p className="mt-1 text-[9px] text-slate-500">Vista conceptual del espacio de trabajo</p></div></div>
+                <span className="rounded-full border border-cyan-300/20 bg-cyan-300/[.07] px-3 py-1.5 text-[9px] font-semibold text-cyan-200">INTERFAZ ILUSTRATIVA</span>
+              </div>
+              <div className="grid min-h-[390px] md:grid-cols-[150px_1fr]">
+                <aside className="hidden border-r border-white/[.07] bg-[#091a2b] p-3 md:block">
+                  <p className="px-2 py-2 text-[8px] font-bold tracking-[.18em] text-slate-600">ESPACIO</p>
+                  {[[MessageCircle,"Conversaciones"],[Bot,"Asistente"],[BookOpen,"Conocimiento"],[Settings,"Canales"]].map(([Icon,label],i)=>{const ItemIcon=Icon as typeof MessageCircle;return <div key={label as string} className={`mb-1 flex items-center gap-2 rounded-lg px-2 py-2.5 text-[9px] ${i===0?"border border-cyan-300/15 bg-cyan-300/[.08] text-cyan-100":"text-slate-500"}`}><ItemIcon size={13}/>{label as string}</div>})}
+                  <div className="mt-7 rounded-xl border border-white/[.07] bg-white/[.025] p-3"><p className="text-[8px] font-bold text-slate-500">ESTADO DEL ESPACIO</p><div className="mt-3 flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-amber-300"/><span className="text-[9px] text-slate-400">Canal por configurar</span></div></div>
+                </aside>
+                <div className="min-w-0 p-4 sm:p-5">
+                  <div className="flex items-center justify-between"><div><p className="text-[9px] font-bold tracking-[.16em] text-cyan-300">BANDEJA DE ATENCIÓN</p><h3 className="mt-1 text-base font-extrabold text-white">Conversaciones</h3></div><span className="rounded-lg border border-white/10 px-2.5 py-1.5 text-[9px] text-slate-400">Ejemplo de vista</span></div>
+                  <div className="mt-4 grid gap-3 sm:grid-cols-[.85fr_1.15fr]">
+                    <div className="space-y-2">
+                      <div className="rounded-xl border border-cyan-300/20 bg-cyan-300/[.07] p-3"><div className="flex items-center justify-between"><span className="text-[10px] font-bold text-white">Consulta de producto</span><span className="h-1.5 w-1.5 rounded-full bg-cyan-300"/></div><p className="mt-1 text-[9px] text-slate-400">Cliente de ejemplo · hace 2 min</p><p className="mt-2 text-[9px] leading-4 text-slate-300">Hola, quisiera conocer más detalles...</p></div>
+                      <div className="rounded-xl border border-white/[.07] bg-white/[.025] p-3"><p className="text-[10px] font-semibold text-slate-300">Consulta de envío</p><p className="mt-1 text-[9px] text-slate-500">Cliente de ejemplo · hace 18 min</p><p className="mt-2 text-[9px] text-slate-500">¿Realizan entregas a provincia?</p></div>
+                      <div className="rounded-xl border border-white/[.07] bg-white/[.025] p-3"><p className="text-[10px] font-semibold text-slate-300">Atención pendiente</p><p className="mt-1 text-[9px] text-slate-500">Cliente de ejemplo · hoy</p></div>
+                    </div>
+                    <div className="flex min-h-[245px] flex-col rounded-xl border border-white/[.08] bg-[#0a1b2d] p-3">
+                      <div className="flex items-center gap-2 border-b border-white/[.07] pb-3"><div className="grid h-7 w-7 place-items-center rounded-full bg-blue-400/15 text-[10px] font-bold text-blue-200">CL</div><div><p className="text-[10px] font-bold text-white">Cliente de ejemplo</p><p className="text-[8px] text-slate-500">Conversación ilustrativa</p></div></div>
+                      <div className="mt-3 max-w-[90%] self-start rounded-xl rounded-tl-sm border border-white/[.07] bg-white/[.05] px-3 py-2 text-[9px] leading-4 text-slate-300">¡Hola! ¿Me pueden contar cómo funciona el servicio?</div>
+                      <div className="mt-2 max-w-[90%] self-end rounded-xl rounded-tr-sm border border-cyan-300/15 bg-cyan-300/[.09] px-3 py-2 text-[9px] leading-4 text-cyan-50">¡Claro! Podemos orientarte. ¿Qué necesitas gestionar en tu negocio?</div>
+                      <div className="mt-auto flex items-center justify-between rounded-lg border border-white/[.08] bg-black/20 px-3 py-2"><span className="text-[8px] text-slate-600">Escribe una respuesta...</span><Send size={12} className="text-cyan-300"/></div>
+                    </div>
+                  </div>
+                  <div className="mt-4 grid grid-cols-3 gap-2"><div className="rounded-lg border border-white/[.07] bg-white/[.025] p-2"><p className="text-[8px] text-slate-500">Contexto</p><p className="mt-1 text-[9px] font-bold text-slate-200">Negocio</p></div><div className="rounded-lg border border-white/[.07] bg-white/[.025] p-2"><p className="text-[8px] text-slate-500">Asistente</p><p className="mt-1 text-[9px] font-bold text-slate-200">Configurable</p></div><div className="rounded-lg border border-white/[.07] bg-white/[.025] p-2"><p className="text-[8px] text-slate-500">Equipo</p><p className="mt-1 text-[9px] font-bold text-slate-200">En control</p></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
