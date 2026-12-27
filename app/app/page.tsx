@@ -55,7 +55,7 @@ export default async function WorkspacePage() {
 
       <div className="mt-9 flex items-end justify-between gap-3"><div><p className="text-[10px] font-semibold tracking-[.2em] text-zinc-500">TU OPERACIÓN</p><h2 className="mt-2 text-lg font-semibold">Módulos del espacio</h2></div><span className="text-[10px] text-zinc-600">Estado actual</span></div>
       <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {modules.map((module) => <section key={module.title} className="group flex min-h-[235px] flex-col rounded-2xl border border-white/[.08] bg-[#091a2d] p-5 transition hover:-translate-y-0.5 hover:border-cyan-300/20 hover:bg-[#141420]">
+        {modules.map((module) => <section key={module.title} className="group flex min-h-[235px] flex-col rounded-2xl border border-white/[.08] bg-[#091a2d] p-5 transition hover:-translate-y-0.5 hover:border-cyan-300/20 hover:bg-[#0d2238]">
           <div className="flex items-center justify-between"><span className="text-[9px] font-semibold tracking-[.18em] text-zinc-500">{module.eyebrow}</span><span className={`rounded-full border px-2.5 py-1 text-[10px] ${module.tone === "amber" ? "border-amber-300/15 bg-amber-300/[.05] text-amber-200" : module.tone === "cyan" ? "border-cyan-300/15 bg-cyan-300/[.05] text-cyan-200" : "border-white/10 text-zinc-400"}`}>{module.status}</span></div>
           <div className="mt-5 flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[.035] text-lg text-cyan-200">{module.icon}</span><h3 className="text-sm font-semibold">{module.title}</h3></div>
           <p className="mt-4 flex-1 text-xs leading-6 text-zinc-500">{module.description}</p>
