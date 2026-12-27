@@ -203,6 +203,20 @@ const faqs = [
   },
 ];
 
+function MiniOtter({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <img
+      src="/referencias/mowy-mini.jpg"
+      alt=""
+      aria-hidden="true"
+      onError={(e) => {
+        e.currentTarget.src = "/referencias/mowy-atenta.jpeg";
+      }}
+      className={`mow-float shrink-0 rounded-lg border border-cyan-300/35 bg-[#071525] object-cover shadow-[0_0_12px_rgba(34,211,238,.25)] ${className}`}
+    />
+  );
+}
+
 function Brand() {
   return (
     <img
@@ -622,7 +636,10 @@ export default function HomePage() {
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400/15 text-cyan-300">
                     <Icon size={20} />
                   </div>
-                  <h3 className="mt-4 text-base font-bold text-white">{f.title}</h3>
+                  <div className="mt-4 flex items-center gap-2">
+                    <MiniOtter className="h-5 w-5" />
+                    <h3 className="text-xs font-bold text-white sm:text-sm">{f.title}</h3>
+                  </div>
                   <p className="mt-1.5 text-sm text-slate-300">{f.text}</p>
                 </article>
               );
@@ -687,7 +704,7 @@ export default function HomePage() {
                 {currentMood.cards.map((card) => (
                   <div key={card.title} className="rounded-2xl border border-cyan-300/15 bg-gradient-to-b from-[#0c2238]/90 to-[#040914]/90 p-4 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:shadow-[0_16px_38px_rgba(34,211,238,.2)]">
                     <div className="flex items-center gap-2">
-                      <img src="/referencias/mowy-mini.jpg" alt="" className="h-5 w-5 rounded-md object-cover" />
+                      <MiniOtter className="h-6 w-6" />
                       <p className="text-xs font-bold text-cyan-300">{card.title}</p>
                     </div>
                     <p className="mt-1.5 text-xs text-slate-300">{card.text}</p>
@@ -703,7 +720,7 @@ export default function HomePage() {
       <section id="producto" className="relative z-10 mx-auto mt-10 max-w-[1500px] rounded-[30px] border border-blue-200/15 bg-gradient-to-br from-[#0b2944] via-[#081d34] to-[#061426] px-5 pb-12 pt-12 shadow-[0_22px_65px_rgba(0,0,0,.28)] sm:px-8 sm:pt-14 lg:px-12">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/[.07] px-3 py-2 text-[10px] font-bold tracking-[.18em] text-cyan-200"><Sparkles size={14} /> ASÍ SE VE MOWBOT</p>
+            <p className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/[.07] px-3 py-2 text-[10px] font-bold tracking-[.18em] text-cyan-200"><MiniOtter className="h-5 w-5" /> ASÍ SE VE MOWBOT</p>
             <h2 className="mt-4 text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">Cada conversación, con el <span className="text-cyan-300">contexto de tu negocio.</span></h2>
           </div>
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Pilares del producto">
@@ -732,7 +749,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
-              <img src="/referencias/mowy-mini.jpg" alt="" className="h-5 w-5 rounded-md object-cover" />
+              <MiniOtter className="h-5 w-5" />
               Puesta en marcha
             </p>
             <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">Listo en 3 pasos</h2>
@@ -766,7 +783,7 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
-                <img src="/referencias/mowy-mini.jpg" alt="" className="h-5 w-5 rounded-md object-cover" />
+                <MiniOtter className="h-5 w-5" />
                 Planes y capacidad
               </p>
               <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
@@ -943,6 +960,12 @@ export default function HomePage() {
       <footer className="border-t border-white/10 py-8 text-center text-xs text-slate-400">
         MowBot Business OS · Soporte: MowBotOfficial@gmail.com
       </footer>
+
+      {/* Mowy flotante: solo escritorio */}
+      <div className="pointer-events-none fixed bottom-5 left-5 z-30 hidden items-center gap-2 rounded-full border border-cyan-300/30 bg-[#071525]/90 px-3 py-1.5 backdrop-blur-xl sm:flex">
+        <MiniOtter className="h-7 w-7 rounded-full" />
+        <span className="text-[11px] font-semibold text-cyan-100">Mowy · 24/7</span>
+      </div>
     </main>
   );
 }
