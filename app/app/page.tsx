@@ -228,6 +228,7 @@ export default async function WorkspacePage() {
             <Settings size={14} /> Ajustes
           </Link>
         </div>
+        </div>
       </header>
 
       {/* Hero con Mowy + KPIs */}
@@ -291,6 +292,7 @@ export default async function WorkspacePage() {
               </p>
             </div>
           </div>
+        </div>
         </div>
 
         <div className="grid grid-cols-3 gap-3 lg:col-span-4 lg:grid-cols-1">
