@@ -32,7 +32,7 @@ export default async function WorkspaceLayout({ children }: Readonly<{ children:
           <img src="/mowbot-logo.svg" alt="MowBot Business OS" className="h-11 w-auto" />
         </Link>
         <div className="relative mt-8 overflow-hidden rounded-2xl border border-cyan-300/15 bg-gradient-to-br from-cyan-300/[.10] via-white/[.035] to-blue-400/[.04] p-4 shadow-[0_12px_40px_rgba(0,0,0,.16)]">
-          <div className="flex items-center justify-between"><p className="text-[9px] font-bold uppercase tracking-[.2em] text-cyan-200/75">Espacio activo</p><span className="h-1.5 w-1.5 rounded-full bg-lime-300 shadow-[0_0_12px_rgba(190,242,100,.8)]" /></div>
+          <div className="flex items-center justify-between"><p className="text-[9px] font-bold uppercase tracking-[.2em] text-cyan-200/75">Espacio activo</p><span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(190,242,100,.8)]" /></div>
           <p className="mt-2 truncate text-sm font-bold text-white">{workspace.name}</p>
           <p className="mt-1 truncate font-mono text-[10px] text-slate-400">{workspace.slug}</p>
         </div>
@@ -50,7 +50,7 @@ export default async function WorkspaceLayout({ children }: Readonly<{ children:
       <div className="min-w-0">
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-white/[.07] bg-[#080d15]/80 px-5 backdrop-blur-2xl sm:px-8">
           <div className="flex min-w-0 items-center gap-3"><span className="hidden h-7 w-1 rounded-full bg-gradient-to-b from-cyan-300 to-blue-500 sm:block" /><p className="truncate text-[11px] font-medium tracking-wide text-slate-500">PANEL DE CONTROL <span className="mx-2 text-slate-700">/</span> <span className="text-slate-200">{workspace.name}</span></p></div>
-          <span className="ml-4 flex shrink-0 items-center gap-2 rounded-full border border-lime-300/15 bg-lime-300/[.055] px-3 py-1.5 text-[9px] font-semibold tracking-wide text-lime-200"><span className="h-1.5 w-1.5 rounded-full bg-lime-300 shadow-[0_0_9px_rgba(190,242,100,.75)]" /> SESIÓN ACTIVA</span>
+          <span className="ml-4 flex shrink-0 items-center gap-2 rounded-full border border-cyan-300/15 bg-cyan-300/[.055] px-3 py-1.5 text-[9px] font-semibold tracking-wide text-cyan-200"><span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_9px_rgba(190,242,100,.75)]" /> SESIÓN ACTIVA</span>
         </header>
         <div className="px-4 py-7 sm:px-8 sm:py-10">{children}</div>
       </div>
