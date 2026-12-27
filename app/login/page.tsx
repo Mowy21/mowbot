@@ -168,11 +168,11 @@ export default function LoginPage() {
                 ))}
               </div>
             </div>
-            <div className="relative mx-auto flex min-h-[360px] w-full max-w-[390px] items-center justify-center sm:min-h-[430px] lg:min-h-[540px]">
+            <div className="relative mx-auto flex min-h-[440px] w-full max-w-[430px] items-center justify-center sm:min-h-[520px] lg:min-h-[640px]">
               <div aria-hidden="true" className="absolute inset-x-[4%] top-[12%] aspect-square rounded-full bg-cyan-300/20 blur-[75px]"/>
               <div aria-hidden="true" className="absolute inset-x-[8%] top-[10%] aspect-square rounded-full border border-cyan-200/20"/>
               <div aria-hidden="true" className="absolute inset-x-[17%] top-[19%] aspect-square rounded-full border border-dashed border-blue-200/20"/>
-              <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[470px] w-full scale-[1.1] object-contain lg:max-h-[560px] lg:scale-[1.18] drop-shadow-[0_28px_42px_rgba(0,0,0,.42)]"/>
+              <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[560px] w-full scale-[1.16] object-contain sm:max-h-[620px] lg:max-h-[680px] lg:scale-[1.24] drop-shadow-[0_28px_42px_rgba(0,0,0,.42)]"/>
               <div className="absolute right-[-1%] top-[12%] z-20 w-[138px] rounded-[25px] border border-cyan-200/35 bg-gradient-to-b from-[#172d46] to-[#061426] p-2 shadow-[0_18px_45px_rgba(0,0,0,.48)] sm:w-[155px]">
                 <div className="overflow-hidden rounded-[19px] border border-white/10 bg-[#071321] p-2.5">
                   <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-slate-600"/>
