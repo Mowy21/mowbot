@@ -137,17 +137,17 @@ export default function LoginPage() {
         <section className="relative flex min-h-[690px] flex-col overflow-hidden rounded-[1.65rem] border border-cyan-300/35 bg-gradient-to-br from-[#06345d] via-[#061a38] to-[#03132c] px-7 py-8 shadow-[0_25px_90px_rgba(0,105,220,.2)] sm:px-10 sm:py-10 lg:px-11 lg:py-9">
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-cyan-400/20 blur-[90px]" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 h-[26rem] w-[26rem] rounded-full bg-blue-600/25 blur-[90px]" />
-          <div className="relative z-10 grid flex-1 items-center gap-3 lg:grid-cols-[1fr_.9fr] lg:gap-1">
-            <div className="relative z-20 mt-2 max-w-[420px]">
-              <h1 className="text-4xl font-black italic leading-[1.04] tracking-[-.045em] text-white sm:text-[3.25rem]">Tu negocio<br/>más inteligente<br/><span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">con IA</span></h1>
-              <div className="mt-2 h-1.5 w-36 -rotate-6 rounded-full bg-gradient-to-r from-cyan-300 to-blue-500 shadow-[0_0_18px_rgba(0,210,255,.65)]" />
-              <p className="mt-6 max-w-[340px] text-sm leading-6 text-blue-50/85 sm:text-base">Automatiza, vende y crece con el poder de un asistente virtual en WhatsApp, redes y mucho más.</p>
-              <div className="mt-6 grid max-w-[320px] gap-3">
+          <div className="relative z-10 grid flex-1 items-center gap-2 lg:grid-cols-[.95fr_1.05fr] lg:gap-0">
+            <div className="relative z-20 mx-auto mt-2 w-full max-w-[390px]">
+              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-200/25 bg-cyan-300/10 px-3 py-2 text-[10px] font-bold uppercase tracking-[.12em] text-cyan-100"><Sparkles size={13}/> Tu negocio, en buenas manos</p>
+              <h1 className="text-4xl font-black italic leading-[1.04] tracking-[-.045em] text-white sm:text-[3.25rem]">Más tiempo para<br/>hacer crecer<br/><span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">tu negocio.</span></h1>
+              <div className="mt-3 h-1.5 w-36 -rotate-6 rounded-full bg-gradient-to-r from-cyan-300 to-blue-500 shadow-[0_0_18px_rgba(0,210,255,.65)]"/>
+              <p className="mt-5 max-w-[340px] text-sm leading-6 text-blue-50/85 sm:text-base">Mientras tú te enfocas en lo importante, MowBot te ayuda a organizar conversaciones, responder con contexto y mantener tu operación conectada.</p>
+              <div className="mt-6 grid max-w-[330px] gap-3">
                 {[
-                  ["⚡", "Vendedor con IA", "Convierte más clientes"],
-                  ["▣", "Automatizaciones", "Trabaja por ti 24/7"],
-                  ["▥", "Panel completo", "Controla tu negocio"],
-                  ["◉", "Soporte coordinado", "Personas y tecnología"],
+                  ["⚡", "Atención con IA", "Respuestas basadas en tu negocio"],
+                  ["▣", "Automatizaciones", "Procesos claros y conectados"],
+                  ["◉", "Tú mantienes el control", "Activa cada canal a tu ritmo"],
                 ].map(([symbol, title, detail]) => (
                   <div key={title} className="flex items-center gap-3">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl border border-cyan-300/25 bg-blue-500/20 text-lg text-cyan-300 shadow-[0_0_22px_rgba(0,190,255,.13)]">{symbol}</span>
@@ -156,12 +156,27 @@ export default function LoginPage() {
                 ))}
               </div>
             </div>
-            <div className="relative mx-auto flex w-full max-w-[330px] items-center justify-center py-5 lg:min-h-[470px] lg:py-0">
-              <div aria-hidden="true" className="absolute inset-x-[-8%] top-[10%] aspect-square rounded-full bg-cyan-300/20 blur-[65px]"/>
-              <div aria-hidden="true" className="absolute inset-x-[2%] top-[9%] aspect-square rounded-full border border-cyan-200/20"/>
-              <div aria-hidden="true" className="absolute inset-x-[12%] top-[19%] aspect-square rounded-full border border-dashed border-blue-200/20"/>
-              <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[430px] w-full scale-[1.08] object-contain drop-shadow-[0_22px_35px_rgba(0,0,0,.35)]"/>
-              <div className="absolute bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-cyan-200/25 bg-[#061b32]/90 px-3 py-2 text-[10px] font-semibold text-cyan-100 shadow-xl">Tu aliado digital</div>
+            <div className="relative mx-auto flex min-h-[440px] w-full max-w-[390px] items-center justify-center lg:min-h-[540px]">
+              <div aria-hidden="true" className="absolute inset-x-[4%] top-[12%] aspect-square rounded-full bg-cyan-300/20 blur-[75px]"/>
+              <div aria-hidden="true" className="absolute inset-x-[8%] top-[10%] aspect-square rounded-full border border-cyan-200/20"/>
+              <div aria-hidden="true" className="absolute inset-x-[17%] top-[19%] aspect-square rounded-full border border-dashed border-blue-200/20"/>
+              <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[550px] w-full scale-[1.16] object-contain drop-shadow-[0_28px_42px_rgba(0,0,0,.42)]"/>
+              <div className="absolute right-[-1%] top-[12%] z-20 w-[138px] rounded-[25px] border border-cyan-200/35 bg-gradient-to-b from-[#172d46] to-[#061426] p-2 shadow-[0_18px_45px_rgba(0,0,0,.48)] sm:w-[155px]">
+                <div className="overflow-hidden rounded-[19px] border border-white/10 bg-[#071321] p-2.5">
+                  <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-slate-600"/>
+                  <div className="flex items-center gap-1.5 border-b border-white/10 pb-2"><span className="grid h-6 w-6 place-items-center rounded-full bg-cyan-300/15 text-cyan-200"><Bot size={13}/></span><div><p className="text-[8px] font-bold text-white">MowBot</p><p className="text-[7px] text-cyan-300">En línea</p></div></div>
+                  <div className="mt-2 space-y-2">
+                    <p className="max-w-[95%] rounded-lg rounded-tl-sm bg-[#12314a] p-2 text-[7px] leading-3.5 text-blue-50">¡Hola! 👋 ¿Listo para organizar mejor tu negocio?</p>
+                    <p className="ml-auto max-w-[90%] rounded-lg rounded-tr-sm bg-cyan-400/20 p-2 text-[7px] leading-3.5 text-cyan-50">¡Vamos a crecer! 🚀</p>
+                    <p className="max-w-[95%] rounded-lg rounded-tl-sm bg-[#12314a] p-2 text-[7px] leading-3.5 text-blue-50">Cuenta con nosotros. ✨</p>
+                  </div>
+                </div>
+              </div>
+              <div className="absolute bottom-[9%] left-[-1%] z-20 max-w-[190px] rounded-2xl border border-cyan-200/25 bg-[#09253d]/95 p-3 shadow-[0_15px_35px_rgba(0,0,0,.32)] backdrop-blur-xl">
+                <div className="flex items-center gap-2 text-cyan-200"><MessageCircle size={15}/><span className="text-[9px] font-bold">Siempre conectado</span></div>
+                <p className="mt-1.5 text-[9px] leading-4 text-slate-300">Conversaciones y tareas, en un mismo espacio.</p>
+              </div>
+              <div className="absolute bottom-[1%] right-[12%] z-20 rounded-full border border-cyan-200/25 bg-[#061b32]/95 px-3 py-2 text-[9px] font-semibold text-cyan-100 shadow-xl">Tu aliado digital</div>
             </div>
           </div>
         </section>
