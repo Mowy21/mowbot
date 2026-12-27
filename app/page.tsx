@@ -6,7 +6,7 @@ import {
   ArrowRight, ArrowUpRight, BookOpen, Bot, ChartNoAxesCombined, Check,
   ChevronDown, CircleHelp, Cloud, Crown, Headphones, House, Mail, Menu,
   MessageCircle, Rocket, ShieldCheck, Sparkles, Store, Workflow, X, Zap,
-  Settings, Play, Smartphone, Send
+  Settings, Play, Send
 } from "lucide-react";
 
 const features = [
