@@ -188,7 +188,10 @@ export default function LoginPage() {
                 <div className="flex items-center gap-2 text-cyan-200"><MessageCircle size={15}/><span className="text-[9px] font-bold">Siempre conectado</span></div>
                 <p className="mt-1.5 text-[9px] leading-4 text-slate-300">Conversaciones y tareas, en un mismo espacio.</p>
               </div>
-              <div className="absolute bottom-[1%] right-[12%] z-20 rounded-full border border-cyan-200/25 bg-[#061b32]/95 px-3 py-2 text-[9px] font-semibold text-cyan-100 shadow-xl">Tu aliado digital</div>
+              <div className="absolute bottom-[1%] right-[8%] z-20 rounded-2xl border border-cyan-200/30 bg-gradient-to-br from-[#0d3450]/95 via-[#09243d]/95 to-[#07182d]/95 px-4 py-3 text-center shadow-[0_12px_35px_rgba(0,0,0,.4),0_0_24px_rgba(34,211,238,.1)] backdrop-blur-xl sm:right-[12%]">
+                <p className="bg-gradient-to-r from-cyan-200 via-white to-blue-200 bg-clip-text text-sm font-black tracking-wide text-transparent sm:text-base">¡Hola, soy Mowy!</p>
+                <p className="mt-1 text-[9px] font-medium tracking-[.12em] text-cyan-100/75 sm:text-[10px]">TU ALIADO DIGITAL</p>
+              </div>
             </div>
           </div>
         </section>
