@@ -348,7 +348,7 @@ export default async function WorkspacePage() {
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <span className="grid h-11 w-11 place-items-center rounded-2xl border border-cyan-300/25 bg-cyan-400/10 text-cyan-200 transition group-hover:scale-105">
+                      <span className="grid h-11 w-11 place-items-center rounded-2xl border border-cyan-300/30 bg-cyan-400/10 text-cyan-200 transition group-hover:scale-105">
                         <Icon size={20} />
                       </span>
                       <div>
@@ -356,14 +356,14 @@ export default async function WorkspacePage() {
                         <h3 className="text-base font-bold text-white">{mod.title}</h3>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2.5">
                       <img
                         src={mod.otter}
                         alt=""
                         aria-hidden="true"
-                        className="h-11 w-11 rounded-2xl border border-cyan-300/35 object-cover shadow-[0_0_16px_rgba(34,211,238,.2)]"
+                        className="h-12 w-12 rounded-2xl border border-cyan-300/35 object-cover shadow-[0_0_18px_rgba(34,211,238,.22)] transition group-hover:scale-105"
                       />
-                      <span className={`rounded-full border px-3 py-1 text-[10px] font-semibold ${badgeClass}`}>
+                      <span className={\`rounded-full border px-3 py-1 text-[10px] font-semibold \${badgeClass}\`}>
                         {mod.status}
                       </span>
                     </div>
@@ -408,17 +408,26 @@ export default async function WorkspacePage() {
         </div>
 
         <dl className="mt-5 grid gap-4 border-t border-white/10 pt-5 sm:grid-cols-3">
-          <div className="rounded-2xl border border-white/5 bg-black/30 p-4">
-            <dt className="text-[10px] uppercase tracking-wider text-zinc-400">Nombre del espacio</dt>
-            <dd className="mt-1.5 text-sm font-semibold text-white">{workspace.name}</dd>
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/30 p-4 transition hover:border-cyan-300/35">
+            <div>
+              <dt className="text-[10px] uppercase tracking-wider text-zinc-400">Nombre del espacio</dt>
+              <dd className="mt-1.5 text-sm font-semibold text-white">{workspace.name}</dd>
+            </div>
+            <img src="/referencias/panel-mowy-space.jpg" alt="" aria-hidden="true" className="h-11 w-11 rounded-xl border border-cyan-300/30 object-cover" />
           </div>
-          <div className="rounded-2xl border border-white/5 bg-black/30 p-4">
-            <dt className="text-[10px] uppercase tracking-wider text-zinc-400">Identificador</dt>
-            <dd className="mt-1.5 font-mono text-xs text-cyan-200">{workspace.slug}</dd>
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/30 p-4 transition hover:border-cyan-300/35">
+            <div>
+              <dt className="text-[10px] uppercase tracking-wider text-zinc-400">Identificador</dt>
+              <dd className="mt-1.5 font-mono text-xs text-cyan-200">{workspace.slug}</dd>
+            </div>
+            <img src="/referencias/panel-mowy-slug.jpg" alt="" aria-hidden="true" className="h-11 w-11 rounded-xl border border-cyan-300/30 object-cover" />
           </div>
-          <div className="rounded-2xl border border-white/5 bg-black/30 p-4">
-            <dt className="text-[10px] uppercase tracking-wider text-zinc-400">Categoría comercial</dt>
-            <dd className="mt-1.5 text-sm font-semibold text-white">{profile?.category || "Por configurar"}</dd>
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/30 p-4 transition hover:border-cyan-300/35">
+            <div>
+              <dt className="text-[10px] uppercase tracking-wider text-zinc-400">Categoría comercial</dt>
+              <dd className="mt-1.5 text-sm font-semibold text-white">{profile?.category || "Por configurar"}</dd>
+            </div>
+            <img src="/referencias/panel-mowy-category.jpg" alt="" aria-hidden="true" className="h-11 w-11 rounded-xl border border-cyan-300/30 object-cover" />
           </div>
         </dl>
       </section>
