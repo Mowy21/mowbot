@@ -846,9 +846,6 @@ export default function HomePage() {
                   <li className="flex items-center gap-2.5">
                     <Check size={16} className="text-cyan-300" /> Incluye 3 números de WhatsApp
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <Check size={16} className="text-cyan-300" /> Incluye 3 números de WhatsApp · Sin prueba
-                  </li>
                 </ul>
               </div>
               <Link
