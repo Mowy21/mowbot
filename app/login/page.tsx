@@ -146,7 +146,7 @@ export default function LoginPage() {
       </header>
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1536px] items-stretch gap-5 px-4 pb-8 pt-5 sm:px-7 lg:min-h-[calc(100vh-145px)] lg:grid-cols-[1.58fr_.96fr] lg:gap-5 lg:px-10 lg:pb-8">
-        <section className="relative flex min-h-[690px] flex-col overflow-hidden rounded-[1.65rem] border border-cyan-300/35 bg-gradient-to-br from-[#06345d] via-[#061a38] to-[#03132c] px-7 py-8 shadow-[0_25px_90px_rgba(0,105,220,.2)] sm:px-10 sm:py-10 lg:px-11 lg:py-9">
+        <section className="relative flex min-h-[690px] flex-col overflow-hidden rounded-[1.65rem] border border-cyan-200/45 bg-gradient-to-br from-[#0b4773] via-[#092b50] to-[#061a36] px-7 py-8 shadow-[0_25px_90px_rgba(0,105,220,.2)] sm:px-10 sm:py-10 lg:px-11 lg:py-9">
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-cyan-400/20 blur-[90px]" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 h-[26rem] w-[26rem] rounded-full bg-blue-600/25 blur-[90px]" />
           <div className="relative z-10 grid flex-1 items-center gap-2 lg:grid-cols-[.95fr_1.05fr] lg:gap-0">
