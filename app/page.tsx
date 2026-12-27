@@ -89,7 +89,7 @@ export default function HomePage() {
             <div className="absolute left-1/2 top-1/2 h-[68%] w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-cyan-300/15 via-blue-500/10 to-transparent blur-2xl"/>
             <div className="absolute left-[8%] top-[15%] grid h-9 w-9 place-items-center rounded-xl border border-cyan-200/30 bg-[#0b2944]/90 text-cyan-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><Sparkles size={17}/></div>
             <div className="absolute bottom-[17%] right-[7%] grid h-10 w-10 place-items-center rounded-xl border border-blue-200/30 bg-[#10294a]/90 text-blue-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><ShieldCheck size={18}/></div>
-            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[390px] w-auto max-w-full object-contain drop-shadow-[0_30px_42px_rgba(0,0,0,.58)] sm:h-[520px] lg:h-[680px]"/>
+            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[440px] w-auto max-w-full object-contain drop-shadow-[0_30px_42px_rgba(0,0,0,.58)] sm:h-[580px] lg:h-[760px]"/>
             <div className="absolute bottom-[3%] left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-cyan-200/35 bg-[#06182b]/95 px-4 py-2.5 text-[10px] font-extrabold text-cyan-50 shadow-[0_12px_32px_rgba(0,0,0,.45)] backdrop-blur-xl"><Sparkles size={13} className="text-cyan-300"/> Tu aliado digital</div>
           </div>
 
