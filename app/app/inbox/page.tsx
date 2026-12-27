@@ -22,7 +22,7 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
     .select("workspace_id, role")
     .eq("user_id", userId)
     .limit(1);
-  if (membershipError) return <section className="rounded-2xl border border-rose-400/20 bg-[#11111b] p-6"><h1 className="font-semibold">No pudimos cargar la bandeja</h1><p className="mt-2 text-sm text-zinc-400">Vuelve a intentarlo en unos momentos.</p></section>;
+  if (membershipError) return <section className="rounded-2xl border border-rose-400/20 bg-[#091a2d] p-6"><h1 className="font-semibold">No pudimos cargar la bandeja</h1><p className="mt-2 text-sm text-zinc-400">Vuelve a intentarlo en unos momentos.</p></section>;
   const membership = memberships?.[0];
   if (!membership) redirect("/setup");
 
@@ -35,7 +35,7 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
   if (status !== "all") conversationQuery = conversationQuery.eq("status", status);
 
   const { data: conversations, error: conversationsError } = await conversationQuery;
-  if (conversationsError) return <section className="rounded-2xl border border-rose-400/20 bg-[#11111b] p-6"><h1 className="font-semibold">No pudimos consultar las conversaciones</h1><p className="mt-2 text-sm text-zinc-400">Comprueba los permisos de Supabase y vuelve a intentarlo.</p></section>;
+  if (conversationsError) return <section className="rounded-2xl border border-rose-400/20 bg-[#091a2d] p-6"><h1 className="font-semibold">No pudimos consultar las conversaciones</h1><p className="mt-2 text-sm text-zinc-400">Comprueba los permisos de Supabase y vuelve a intentarlo.</p></section>;
 
   const rows = conversations ?? [];
   const contactIds = [...new Set(rows.map(row => row.contact_id))];
@@ -63,22 +63,22 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
   return (
     <main className="mx-auto max-w-6xl">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div><p className="text-[10px] font-semibold tracking-[.22em] text-violet-300">ATENCIÓN AL CLIENTE</p><h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-[2.1rem]">Bandeja de conversaciones</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">Consulta y organiza las conversaciones que lleguen a los canales conectados de tu negocio.</p></div>
+        <div><p className="text-[10px] font-semibold tracking-[.22em] text-cyan-300">ATENCIÓN AL CLIENTE</p><h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-[2.1rem]">Bandeja de conversaciones</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-400">Consulta y organiza las conversaciones que lleguen a los canales conectados de tu negocio.</p></div>
         <span className="rounded-full border border-white/10 bg-white/[.025] px-3 py-1.5 text-[10px] text-zinc-400">Datos en tiempo real · Supabase</span>
       </div>
 
       <div className="mt-7 grid grid-cols-3 gap-3">
-        <div className="rounded-xl border border-white/[.08] bg-[#11111b] p-4"><p className="text-[10px] uppercase tracking-wide text-zinc-500">Abiertas</p><p className="mt-2 text-2xl font-semibold tabular-nums">{openCount ?? 0}</p></div>
-        <div className="rounded-xl border border-white/[.08] bg-[#11111b] p-4"><p className="text-[10px] uppercase tracking-wide text-zinc-500">Pendientes</p><p className="mt-2 text-2xl font-semibold tabular-nums">{pendingCount ?? 0}</p></div>
-        <div className="rounded-xl border border-white/[.08] bg-[#11111b] p-4"><p className="text-[10px] uppercase tracking-wide text-zinc-500">Cerradas</p><p className="mt-2 text-2xl font-semibold tabular-nums">{closedCount ?? 0}</p></div>
+        <div className="rounded-xl border border-white/[.08] bg-[#091a2d] p-4"><p className="text-[10px] uppercase tracking-wide text-zinc-500">Abiertas</p><p className="mt-2 text-2xl font-semibold tabular-nums">{openCount ?? 0}</p></div>
+        <div className="rounded-xl border border-white/[.08] bg-[#091a2d] p-4"><p className="text-[10px] uppercase tracking-wide text-zinc-500">Pendientes</p><p className="mt-2 text-2xl font-semibold tabular-nums">{pendingCount ?? 0}</p></div>
+        <div className="rounded-xl border border-white/[.08] bg-[#091a2d] p-4"><p className="text-[10px] uppercase tracking-wide text-zinc-500">Cerradas</p><p className="mt-2 text-2xl font-semibold tabular-nums">{closedCount ?? 0}</p></div>
       </div>
 
-      <section className="mt-6 rounded-2xl border border-white/[.08] bg-[#11111b] p-5 sm:p-6">
+      <section className="mt-6 rounded-2xl border border-white/[.08] bg-[#091a2d] p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-sm font-semibold">Actividad de clientes</h2><p className="mt-1 text-xs text-zinc-500">Mostramos únicamente conversaciones guardadas para este espacio.</p></div><span className="text-[10px] text-zinc-600">{filtered.length} resultados · máximo 100 cargados</span></div>
         <form method="GET" className="mt-5 flex flex-col gap-2 sm:flex-row">
-          <input name="q" defaultValue={params.q ?? ""} placeholder="Buscar contacto o mensaje..." aria-label="Buscar conversaciones" className="min-w-0 flex-1 rounded-lg border border-white/10 bg-black/20 px-3 py-2.5 text-xs text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-violet-400/50" />
-          <select name="status" defaultValue={status} aria-label="Filtrar conversaciones" className="rounded-lg border border-white/10 bg-[#171722] px-3 py-2.5 text-xs text-zinc-300 outline-none focus:border-violet-400/50"><option value="all">Todos los estados</option><option value="open">Abiertas</option><option value="pending">Pendientes</option><option value="closed">Cerradas</option></select>
-          <button className="rounded-lg border border-violet-300/20 bg-violet-300/[.08] px-4 py-2.5 text-xs font-medium text-violet-200 transition hover:bg-violet-300/[.13]">Buscar</button>
+          <input name="q" defaultValue={params.q ?? ""} placeholder="Buscar contacto o mensaje..." aria-label="Buscar conversaciones" className="min-w-0 flex-1 rounded-lg border border-white/10 bg-black/20 px-3 py-2.5 text-xs text-zinc-100 outline-none placeholder:text-zinc-600 focus:border-cyan-400/50" />
+          <select name="status" defaultValue={status} aria-label="Filtrar conversaciones" className="rounded-lg border border-white/10 bg-[#0c2036] px-3 py-2.5 text-xs text-zinc-300 outline-none focus:border-cyan-400/50"><option value="all">Todos los estados</option><option value="open">Abiertas</option><option value="pending">Pendientes</option><option value="closed">Cerradas</option></select>
+          <button className="rounded-lg border border-cyan-300/20 bg-cyan-300/[.08] px-4 py-2.5 text-xs font-medium text-cyan-200 transition hover:bg-cyan-300/[.13]">Buscar</button>
         </form>
 
         {filtered.length === 0 ? (
@@ -97,11 +97,11 @@ export default async function InboxPage({ searchParams }: { searchParams: Promis
               return <li key={row.id} className="py-4 first:pt-0">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex min-w-0 flex-1 items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-violet-400/[.09] text-sm font-semibold text-violet-200">{contactName.slice(0, 1).toLocaleUpperCase("es")}</span>
-                    <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><Link href={`/app/inbox/${row.id}`} className="text-sm font-medium text-zinc-200 transition hover:text-violet-200">{contactName}</Link><span className="rounded-full border border-white/10 px-2 py-0.5 text-[9px] uppercase tracking-wide text-zinc-500">{contact?.channel ?? "Canal"}</span><span className={`rounded-full border px-2 py-0.5 text-[9px] ${row.status === "open" ? "border-emerald-400/20 text-emerald-300" : row.status === "pending" ? "border-amber-300/20 text-amber-200" : "border-zinc-500/20 text-zinc-500"}`}>{statusLabels[row.status] ?? row.status}</span></div><p className="mt-1 break-all text-[10px] text-zinc-600">{contact?.external_contact_id ?? "Identificador no disponible"}</p><p className="mt-2 line-clamp-2 text-xs leading-5 text-zinc-400">{message?.content || "Todavía no hay mensajes de texto en esta conversación."}</p><p className="mt-2 text-[10px] text-zinc-600">{message ? new Date(message.created_at).toLocaleString("es-PE", { dateStyle: "medium", timeStyle: "short" }) : "Sin mensajes"} · {row.assigned_user_id === userId ? "Asignada a ti" : row.assigned_user_id ? "Asignada a otro miembro" : "Sin asignar"}</p></div>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cyan-400/[.09] text-sm font-semibold text-cyan-200">{contactName.slice(0, 1).toLocaleUpperCase("es")}</span>
+                    <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><Link href={`/app/inbox/${row.id}`} className="text-sm font-medium text-zinc-200 transition hover:text-cyan-200">{contactName}</Link><span className="rounded-full border border-white/10 px-2 py-0.5 text-[9px] uppercase tracking-wide text-zinc-500">{contact?.channel ?? "Canal"}</span><span className={`rounded-full border px-2 py-0.5 text-[9px] ${row.status === "open" ? "border-emerald-400/20 text-emerald-300" : row.status === "pending" ? "border-amber-300/20 text-amber-200" : "border-zinc-500/20 text-zinc-500"}`}>{statusLabels[row.status] ?? row.status}</span></div><p className="mt-1 break-all text-[10px] text-zinc-600">{contact?.external_contact_id ?? "Identificador no disponible"}</p><p className="mt-2 line-clamp-2 text-xs leading-5 text-zinc-400">{message?.content || "Todavía no hay mensajes de texto en esta conversación."}</p><p className="mt-2 text-[10px] text-zinc-600">{message ? new Date(message.created_at).toLocaleString("es-PE", { dateStyle: "medium", timeStyle: "short" }) : "Sin mensajes"} · {row.assigned_user_id === userId ? "Asignada a ti" : row.assigned_user_id ? "Asignada a otro miembro" : "Sin asignar"}</p></div>
                   </div>
                   {canManage && <div className="flex shrink-0 flex-wrap gap-2">
-                    {!row.assigned_user_id && <form action={assignConversationToMe}><input type="hidden" name="conversationId" value={row.id} /><button className="rounded-lg border border-violet-300/20 px-3 py-2 text-[10px] font-medium text-violet-200 transition hover:bg-violet-300/[.08]">Asignarme</button></form>}
+                    {!row.assigned_user_id && <form action={assignConversationToMe}><input type="hidden" name="conversationId" value={row.id} /><button className="rounded-lg border border-cyan-300/20 px-3 py-2 text-[10px] font-medium text-cyan-200 transition hover:bg-cyan-300/[.08]">Asignarme</button></form>}
                     {row.status !== "closed" && <form action={updateConversationStatus}><input type="hidden" name="conversationId" value={row.id} /><input type="hidden" name="status" value="closed" /><button className="rounded-lg border border-white/10 px-3 py-2 text-[10px] text-zinc-400 transition hover:bg-white/[.04]">Cerrar</button></form>}
                     {row.status === "closed" && <form action={updateConversationStatus}><input type="hidden" name="conversationId" value={row.id} /><input type="hidden" name="status" value="open" /><button className="rounded-lg border border-white/10 px-3 py-2 text-[10px] text-zinc-300 transition hover:bg-white/[.04]">Reabrir</button></form>}
                     {row.status === "open" && <form action={updateConversationStatus}><input type="hidden" name="conversationId" value={row.id} /><input type="hidden" name="status" value="pending" /><button className="rounded-lg border border-white/10 px-3 py-2 text-[10px] text-zinc-400 transition hover:bg-white/[.04]">Posponer</button></form>}
