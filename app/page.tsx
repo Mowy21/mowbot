@@ -81,12 +81,12 @@ export default function HomePage() {
             <article className="group relative flex min-h-[112px] flex-1 items-center gap-4 overflow-hidden rounded-[22px] border border-cyan-200/25 bg-gradient-to-br from-[#123858]/95 via-[#0b2742]/95 to-[#071a30]/95 p-4 shadow-[0_18px_45px_rgba(0,0,0,.38)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-200/55 hover:shadow-[0_20px_55px_rgba(0,190,255,.13)] lg:rotate-[-2deg]">
               <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-cyan-300/10 blur-2xl"/>
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-cyan-200/25 bg-gradient-to-br from-cyan-300/25 to-blue-500/20 text-cyan-200 shadow-[inset_0_1px_0_rgba(255,255,255,.15)]"><MessageCircle size={23}/></div>
-              <div className="relative min-w-0"><p className="text-[13px] font-extrabold text-white sm:text-sm">Atención 24/7</p><p className="mt-1 text-[11px] leading-5 text-slate-300">Respuestas oportunas para cada cliente.</p><span className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-bold text-cyan-300"><span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_9px_#67e8f9]"/> Asistente disponible</span></div>
+              <div className="relative min-w-0"><p className="text-[13px] font-extrabold text-white sm:text-sm">Atención organizada</p><p className="mt-1 text-[11px] leading-5 text-slate-300">Respuestas oportunas para cada cliente.</p><span className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-bold text-cyan-300"><span className="h-1.5 w-1.5 rounded-full bg-cyan-300"/> Configurable para tu negocio</span></div>
             </article>
             <article className="group relative flex min-h-[112px] flex-1 items-center gap-4 overflow-hidden rounded-[22px] border border-blue-300/25 bg-gradient-to-br from-[#142f58]/95 via-[#0b2442]/95 to-[#07182e]/95 p-4 shadow-[0_18px_45px_rgba(0,0,0,.38)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-blue-200/55 hover:shadow-[0_20px_55px_rgba(40,120,255,.15)] lg:rotate-[2deg]">
               <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-blue-400/10 blur-2xl"/>
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-blue-200/25 bg-gradient-to-br from-blue-300/25 to-cyan-500/20 text-blue-200 shadow-[inset_0_1px_0_rgba(255,255,255,.15)]"><ChartNoAxesCombined size={23}/></div>
-              <div className="relative min-w-0"><p className="text-[13px] font-extrabold text-white sm:text-sm">Flujos inteligentes</p><p className="mt-1 text-[11px] leading-5 text-slate-300">Procesos conectados y menos tareas repetitivas.</p><span className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-bold text-blue-200"><Zap size={11}/> Automatización activa</span></div>
+              <div className="relative min-w-0"><p className="text-[13px] font-extrabold text-white sm:text-sm">Flujos inteligentes</p><p className="mt-1 text-[11px] leading-5 text-slate-300">Procesos conectados y menos tareas repetitivas.</p><span className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-bold text-blue-200"><Zap size={11}/> Activa tus flujos cuando estés listo</span></div>
             </article>
           </div>
 
@@ -110,7 +110,7 @@ export default function HomePage() {
                 <div className="absolute left-1/2 top-0 z-20 h-[17px] w-[94px] -translate-x-1/2 rounded-b-2xl bg-[#020812]"/>
                 <div className="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-[#123552] to-[#102846] px-4 pb-3 pt-7">
                   <div className="flex items-center gap-2.5"><div className="grid h-9 w-9 place-items-center rounded-full border border-cyan-200/30 bg-cyan-300/15 text-cyan-200"><Bot size={19}/></div><div><p className="text-[12px] font-extrabold text-white">MowBot</p><p className="mt-0.5 flex items-center gap-1 text-[9px] text-cyan-200"><span className="h-1.5 w-1.5 rounded-full bg-cyan-300"/> Asistente en línea</p></div></div>
-                  <span className="rounded-full border border-cyan-200/20 bg-cyan-300/10 px-2 py-1 text-[8px] font-bold text-cyan-100">ACTIVO</span>
+                  <span className="rounded-full border border-cyan-200/20 bg-cyan-300/10 px-2 py-1 text-[8px] font-bold text-cyan-100">DEMO</span>
                 </div>
                 <div className="space-y-3 bg-[radial-gradient(ellipse_at_top,rgba(21,92,130,.24),transparent_65%)] px-3 py-4">
                   <p className="text-center text-[9px] font-medium text-slate-500">HOY · CONVERSACIÓN NUEVA</p>
