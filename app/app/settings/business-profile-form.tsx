@@ -93,7 +93,7 @@ export default function BusinessProfileForm({
     }
   }
 
-  const inputClass = "mt-2 w-full rounded-lg border border-white/10 bg-black/20 px-3 py-3 text-sm text-zinc-100 outline-none transition focus:border-teal-400/60 disabled:cursor-not-allowed disabled:opacity-60";
+  const inputClass = "mt-2 w-full rounded-lg border border-white/10 bg-black/20 px-3 py-3 text-sm text-zinc-100 outline-none transition focus:border-cyan-400/60 disabled:cursor-not-allowed disabled:opacity-60";
   const labelClass = "block text-xs font-medium text-zinc-400";
 
   return (
@@ -133,7 +133,7 @@ export default function BusinessProfileForm({
 
       {canEdit && (
         <div className="flex flex-wrap items-center gap-3 pt-2">
-          <button type="submit" disabled={busy} className="rounded-lg bg-teal-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-400 disabled:cursor-not-allowed disabled:opacity-50">
+          <button type="submit" disabled={busy} className="rounded-lg bg-cyan-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-cyan-400 disabled:cursor-not-allowed disabled:opacity-50">
             {busy ? "Guardando..." : "Guardar cambios"}
           </button>
           <span className="text-[11px] text-zinc-600">Los cambios se guardan en este espacio de trabajo.</span>
