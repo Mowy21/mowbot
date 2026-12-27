@@ -69,13 +69,49 @@ export default function HomePage() {
           <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-[11px] text-slate-400 lg:justify-start"><span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-cyan-300"/> Seguro y confiable</span><span className="inline-flex items-center gap-2"><Zap size={15} className="text-cyan-300"/> Fácil de usar</span><span className="inline-flex items-center gap-2"><Cloud size={15} className="text-cyan-300"/> En la nube</span></div>
         </div>
 
-        <div className="relative mx-auto flex min-h-[500px] w-full max-w-[900px] items-center justify-center sm:min-h-[620px] lg:min-h-[720px]">
-          <div className="pointer-events-none absolute inset-x-[12%] bottom-[7%] h-[24%] rounded-full bg-cyan-400/25 blur-[85px]"/>
-          <img src="/referencias/hero-product-scene.svg" alt="Escena de producto MowBot: paneles inteligentes a la izquierda y conversación móvil a la derecha" className="absolute inset-0 z-0 h-full w-full object-contain drop-shadow-[0_35px_65px_rgba(0,0,0,.48)]"/>
-          <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-[72%] w-[52%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300/15 blur-[85px]"/>
-          <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="pointer-events-none absolute left-1/2 top-1/2 z-20 h-[650px] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_32px_48px_rgba(0,0,0,.62)] sm:h-[790px] lg:h-[900px]"/>
-          <div className="absolute bottom-[3%] right-[8%] z-30 inline-flex items-center gap-2 rounded-full border border-cyan-200/40 bg-[#06182b]/95 px-4 py-2.5 text-[10px] font-extrabold tracking-wide text-cyan-50 shadow-[0_14px_38px_rgba(0,0,0,.5)] backdrop-blur-xl sm:right-[10%] sm:px-5 sm:py-3 sm:text-xs">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-cyan-300 to-blue-500 text-[#052238]"><Sparkles size={13}/></span> Tu aliado digital
+        <div className="relative mx-auto grid min-h-[560px] w-full max-w-[940px] grid-cols-1 items-center gap-5 py-8 sm:min-h-[650px] sm:gap-4 lg:min-h-[700px] lg:grid-cols-[1fr_1.08fr_1fr] lg:gap-3 lg:py-0">
+          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/[.10] blur-[90px]"/>
+          <div className="relative z-20 order-2 flex flex-col gap-3 sm:flex-row lg:order-1 lg:flex-col lg:justify-center">
+            <article className="group relative flex min-h-[112px] flex-1 items-center gap-4 overflow-hidden rounded-[22px] border border-cyan-200/25 bg-gradient-to-br from-[#123858]/95 via-[#0b2742]/95 to-[#071a30]/95 p-4 shadow-[0_18px_45px_rgba(0,0,0,.38)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-200/55 hover:shadow-[0_20px_55px_rgba(0,190,255,.13)] lg:rotate-[-2deg]">
+              <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-cyan-300/10 blur-2xl"/>
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-cyan-200/25 bg-gradient-to-br from-cyan-300/25 to-blue-500/20 text-cyan-200 shadow-[inset_0_1px_0_rgba(255,255,255,.15)]"><MessageCircle size={23}/></div>
+              <div className="relative min-w-0"><p className="text-[13px] font-extrabold text-white sm:text-sm">Atención 24/7</p><p className="mt-1 text-[11px] leading-5 text-slate-300">Respuestas oportunas para cada cliente.</p><span className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-bold text-cyan-300"><span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_9px_#67e8f9]"/> Asistente disponible</span></div>
+            </article>
+            <article className="group relative flex min-h-[112px] flex-1 items-center gap-4 overflow-hidden rounded-[22px] border border-blue-300/25 bg-gradient-to-br from-[#142f58]/95 via-[#0b2442]/95 to-[#07182e]/95 p-4 shadow-[0_18px_45px_rgba(0,0,0,.38)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-blue-200/55 hover:shadow-[0_20px_55px_rgba(40,120,255,.15)] lg:rotate-[2deg]">
+              <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-blue-400/10 blur-2xl"/>
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-blue-200/25 bg-gradient-to-br from-blue-300/25 to-cyan-500/20 text-blue-200 shadow-[inset_0_1px_0_rgba(255,255,255,.15)]"><ChartNoAxesCombined size={23}/></div>
+              <div className="relative min-w-0"><p className="text-[13px] font-extrabold text-white sm:text-sm">Flujos inteligentes</p><p className="mt-1 text-[11px] leading-5 text-slate-300">Procesos conectados y menos tareas repetitivas.</p><span className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-bold text-blue-200"><Zap size={11}/> Automatización activa</span></div>
+            </article>
+          </div>
+
+          <div className="relative z-10 order-1 flex min-h-[360px] items-center justify-center sm:min-h-[470px] lg:order-2 lg:min-h-[620px]">
+            <div className="absolute left-1/2 top-1/2 h-[82%] w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-300/15 shadow-[0_0_75px_rgba(34,211,238,.12),inset_0_0_55px_rgba(34,211,238,.05)]"/>
+            <div className="absolute left-1/2 top-1/2 h-[68%] w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-cyan-300/15 via-blue-500/10 to-transparent blur-2xl"/>
+            <div className="absolute left-[8%] top-[15%] grid h-9 w-9 place-items-center rounded-xl border border-cyan-200/30 bg-[#0b2944]/90 text-cyan-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><Sparkles size={17}/></div>
+            <div className="absolute bottom-[17%] right-[7%] grid h-10 w-10 place-items-center rounded-xl border border-blue-200/30 bg-[#10294a]/90 text-blue-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><ShieldCheck size={18}/></div>
+            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[350px] w-auto max-w-full object-contain drop-shadow-[0_28px_38px_rgba(0,0,0,.55)] sm:h-[470px] lg:h-[590px]"/>
+            <div className="absolute bottom-[3%] left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-cyan-200/35 bg-[#06182b]/95 px-4 py-2.5 text-[10px] font-extrabold text-cyan-50 shadow-[0_12px_32px_rgba(0,0,0,.45)] backdrop-blur-xl"><Sparkles size={13} className="text-cyan-300"/> Tu aliado digital</div>
+          </div>
+
+          <div className="relative z-20 order-3 flex items-center justify-center lg:justify-end">
+            <div className="relative w-[min(100%,290px)] rounded-[38px] border-[5px] border-[#31536c] bg-gradient-to-br from-[#172e43] via-[#081726] to-[#030b16] p-[7px] shadow-[0_28px_70px_rgba(0,0,0,.58),0_0_38px_rgba(34,211,238,.13)] transition duration-300 hover:-translate-y-1 lg:rotate-[2deg]">
+              <div className="relative overflow-hidden rounded-[29px] border border-white/10 bg-[#071827]">
+                <div className="absolute left-1/2 top-0 z-20 h-[17px] w-[94px] -translate-x-1/2 rounded-b-2xl bg-[#020812]"/>
+                <div className="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-[#123552] to-[#102846] px-4 pb-3 pt-7">
+                  <div className="flex items-center gap-2.5"><div className="grid h-9 w-9 place-items-center rounded-full border border-cyan-200/30 bg-cyan-300/15 text-cyan-200"><Bot size={19}/></div><div><p className="text-[12px] font-extrabold text-white">MowBot</p><p className="mt-0.5 flex items-center gap-1 text-[9px] text-cyan-200"><span className="h-1.5 w-1.5 rounded-full bg-cyan-300"/> Asistente en línea</p></div></div>
+                  <span className="rounded-full border border-cyan-200/20 bg-cyan-300/10 px-2 py-1 text-[8px] font-bold text-cyan-100">ACTIVO</span>
+                </div>
+                <div className="space-y-3 bg-[radial-gradient(ellipse_at_top,rgba(21,92,130,.24),transparent_65%)] px-3 py-4">
+                  <p className="text-center text-[9px] font-medium text-slate-500">HOY · CONVERSACIÓN NUEVA</p>
+                  <div className="max-w-[95%] rounded-2xl rounded-tl-md border border-cyan-200/15 bg-[#123451] px-3 py-2.5 shadow-lg"><p className="text-[10px] leading-[1.65] text-slate-100">¡Hola! Bienvenido(a) 😊 ¿En qué podemos ayudarte hoy?</p><p className="mt-1 text-right text-[8px] text-slate-400">10:42</p></div>
+                  <div className="ml-auto max-w-[88%] rounded-2xl rounded-tr-md border border-blue-300/20 bg-gradient-to-br from-[#174d70] to-[#153b61] px-3 py-2.5 shadow-lg"><p className="text-[10px] leading-[1.65] text-white">Quiero conocer sus servicios.</p><p className="mt-1 text-right text-[8px] text-blue-100/60">10:43</p></div>
+                  <div className="max-w-[96%] rounded-2xl rounded-tl-md border border-cyan-200/15 bg-[#123451] px-3 py-2.5 shadow-lg"><p className="text-[10px] leading-[1.65] text-slate-100">¡Claro! Centraliza tus chats, automatiza tareas y mantén el control de tu negocio.</p><p className="mt-1 text-right text-[8px] text-slate-400">10:43</p></div>
+                  <div className="flex items-center justify-between rounded-full border border-white/10 bg-[#0b2032] px-3 py-2.5"><span className="text-[9px] text-slate-500">Escribe un mensaje...</span><span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-cyan-300 to-blue-400 text-[#062238]"><Send size={13}/></span></div>
+                </div>
+                <div className="flex items-center justify-center gap-4 border-t border-white/10 bg-[#0b1d2d] px-4 py-2.5 text-slate-500"><MessageCircle size={13}/><span className="h-1 w-1 rounded-full bg-slate-600"/><span className="text-[8px] font-semibold tracking-[.15em]">MOWBOT BUSINESS OS</span><span className="h-1 w-1 rounded-full bg-slate-600"/><ShieldCheck size={13}/></div>
+              </div>
+              <div className="pointer-events-none absolute -bottom-5 left-[18%] right-[18%] h-8 rounded-full bg-cyan-400/25 blur-xl"/>
+            </div>
           </div>
         </div>
       </section>
