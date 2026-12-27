@@ -56,17 +56,28 @@ export default function HomePage() {
         {menuOpen&&<nav className="grid gap-1 border-t border-white/10 bg-[#06172a] p-4 lg:hidden"><a onClick={()=>setMenuOpen(false)} href="#inicio" className="rounded-xl px-4 py-3 text-sm">Inicio</a><a onClick={()=>setMenuOpen(false)} href="#funciones" className="rounded-xl px-4 py-3 text-sm">Características</a><a onClick={()=>setMenuOpen(false)} href="#planes" className="rounded-xl px-4 py-3 text-sm">Planes</a><a onClick={()=>setMenuOpen(false)} href="#soporte" className="rounded-xl px-4 py-3 text-sm">Soporte</a><Link href="/login" className="mt-2 rounded-full bg-cyan-400 px-4 py-3 text-center text-sm font-bold text-slate-950">Iniciar sesión</Link></nav>}
       </header>
 
-      <section id="inicio" className="relative z-10 mx-auto flex min-h-[500px] max-w-[1500px] items-center px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-        <div className="relative z-30 mx-auto w-full max-w-5xl py-8 text-center lg:py-12">
+      <section id="inicio" className="relative z-10 mx-auto grid min-h-[590px] max-w-[1500px] items-center gap-8 px-5 py-12 sm:px-8 lg:min-h-[650px] lg:grid-cols-[1.08fr_.92fr] lg:gap-5 lg:px-12 lg:py-16">
+        <div className="relative z-10 mx-auto w-full max-w-3xl py-6 text-center lg:mx-0 lg:py-10 lg:text-left">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-gradient-to-r from-cyan-400/15 to-blue-500/10 px-4 py-2.5 text-xs font-semibold text-cyan-100 shadow-[0_0_24px_rgba(0,210,255,.1)]"><Zap size={16} className="fill-cyan-300 text-cyan-300"/> Tu negocio, más inteligente que nunca</div>
           <h1 className="mt-7 overflow-visible text-[clamp(3.7rem,7.6vw,7rem)] font-black italic leading-[1.08] tracking-[-.06em]"><span className="inline-block pr-2 text-white">Mow</span><span className="inline-block bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 bg-clip-text pb-2 pr-5 text-transparent">Bot</span></h1>
           <h2 className="mt-5 text-[clamp(1.65rem,3.4vw,3.1rem)] font-extrabold leading-tight tracking-[-.045em]">Automatiza. Conecta. <span className="text-cyan-300">Crece.</span></h2>
-          <p className="mt-6 mx-auto max-w-3xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">La plataforma todo en uno para llevar tu negocio al siguiente nivel. Gestiona tus conversaciones, organiza tu operación y ofrece una atención excepcional con ayuda de IA.</p>
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+          <p className="mt-6 mx-auto max-w-2xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8 lg:mx-0">La plataforma todo en uno para llevar tu negocio al siguiente nivel. Gestiona tus conversaciones, organiza tu operación y ofrece una atención excepcional con ayuda de IA.</p>
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
             <Link href="/login" className="group inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 px-7 py-4 text-sm font-extrabold text-[#03202b] shadow-[0_12px_35px_rgba(0,190,255,.22)] transition hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(0,190,255,.35)]"><Rocket size={18} className="fill-current"/> Comenzar ahora <ArrowRight size={17} className="transition group-hover:translate-x-1"/></Link>
             <a href="#como-funciona" className="inline-flex items-center justify-center gap-3 rounded-full border border-cyan-300/50 bg-cyan-300/[.04] px-7 py-4 text-sm font-bold text-cyan-50 transition hover:bg-cyan-300/10"><Play size={17} className="fill-cyan-300 text-cyan-300"/> Ver cómo funciona</a>
           </div>
-          <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-[11px] text-slate-400"><span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-cyan-300"/> Seguro y confiable</span><span className="inline-flex items-center gap-2"><Zap size={15} className="text-cyan-300"/> Fácil de usar</span><span className="inline-flex items-center gap-2"><Cloud size={15} className="text-cyan-300"/> En la nube</span></div>
+          <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-[11px] text-slate-400 lg:justify-start"><span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-cyan-300"/> Seguro y confiable</span><span className="inline-flex items-center gap-2"><Zap size={15} className="text-cyan-300"/> Fácil de usar</span><span className="inline-flex items-center gap-2"><Cloud size={15} className="text-cyan-300"/> En la nube</span></div>
+        </div>
+
+        <div className="relative mx-auto flex w-full max-w-[590px] items-center justify-center lg:min-h-[530px]">
+          <div className="absolute inset-x-[8%] top-[8%] aspect-square rounded-full bg-cyan-400/[.11] blur-[75px]"/>
+          <div className="absolute inset-x-[8%] top-[7%] aspect-square rounded-full border border-cyan-200/10"/>
+          <div className="absolute inset-x-[15%] top-[14%] aspect-square rounded-full border border-dashed border-blue-300/15"/>
+          <div className="absolute bottom-[8%] left-[12%] right-[12%] h-10 rounded-[50%] bg-cyan-300/10 blur-2xl"/>
+          <div className="relative z-10 flex w-full items-center justify-center rounded-[2.5rem] border border-cyan-200/15 bg-gradient-to-br from-[#0c2940]/70 via-[#0a1b31]/45 to-[#07172b]/75 px-5 pb-7 pt-5 shadow-[0_28px_85px_rgba(0,0,0,.3),inset_0_1px_0_rgba(255,255,255,.07)] sm:px-9 sm:pb-9 sm:pt-7">
+            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[470px] w-full max-w-[470px] object-contain drop-shadow-[0_24px_35px_rgba(0,0,0,.3)]" />
+          </div>
+          <div className="absolute -bottom-1 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-cyan-200/25 bg-[#071a2c]/95 px-4 py-2.5 text-[11px] font-semibold text-cyan-100 shadow-[0_10px_35px_rgba(0,0,0,.3)]"><span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,.8)]"/> Tu aliado para hacer crecer tu negocio</div>
         </div>
       </section>
 
