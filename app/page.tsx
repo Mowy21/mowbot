@@ -56,7 +56,7 @@ export default function HomePage() {
         {menuOpen&&<nav className="grid gap-1 border-t border-white/10 bg-[#06172a] p-4 lg:hidden"><a onClick={()=>setMenuOpen(false)} href="#inicio" className="rounded-xl px-4 py-3 text-sm">Inicio</a><a onClick={()=>setMenuOpen(false)} href="#funciones" className="rounded-xl px-4 py-3 text-sm">Características</a><a onClick={()=>setMenuOpen(false)} href="#planes" className="rounded-xl px-4 py-3 text-sm">Planes</a><a onClick={()=>setMenuOpen(false)} href="#soporte" className="rounded-xl px-4 py-3 text-sm">Soporte</a><Link href="/login" className="mt-2 rounded-full bg-cyan-400 px-4 py-3 text-center text-sm font-bold text-slate-950">Iniciar sesión</Link></nav>}
       </header>
 
-      <section id="inicio" className="relative z-10 mx-auto grid min-h-[590px] max-w-[1500px] items-center gap-8 px-5 py-12 sm:px-8 lg:min-h-[650px] lg:grid-cols-[1.08fr_.92fr] lg:gap-5 lg:px-12 lg:py-16">
+      <section id="inicio" className="relative z-10 mx-auto grid min-h-[620px] max-w-[1500px] items-center gap-5 px-5 py-12 sm:px-8 lg:min-h-[690px] lg:grid-cols-[1fr_1.08fr] lg:gap-8 lg:px-12 lg:py-14">
         <div className="relative z-10 mx-auto w-full max-w-3xl py-6 text-center lg:mx-0 lg:py-10 lg:text-left">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-gradient-to-r from-cyan-400/15 to-blue-500/10 px-4 py-2.5 text-xs font-semibold text-cyan-100 shadow-[0_0_24px_rgba(0,210,255,.1)]"><Zap size={16} className="fill-cyan-300 text-cyan-300"/> Tu negocio, más inteligente que nunca</div>
           <h1 className="mt-7 overflow-visible text-[clamp(3.7rem,7.6vw,7rem)] font-black italic leading-[1.08] tracking-[-.06em]"><span className="inline-block pr-2 text-white">Mow</span><span className="inline-block bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 bg-clip-text pb-2 pr-5 text-transparent">Bot</span></h1>
@@ -69,15 +69,35 @@ export default function HomePage() {
           <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-[11px] text-slate-400 lg:justify-start"><span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-cyan-300"/> Seguro y confiable</span><span className="inline-flex items-center gap-2"><Zap size={15} className="text-cyan-300"/> Fácil de usar</span><span className="inline-flex items-center gap-2"><Cloud size={15} className="text-cyan-300"/> En la nube</span></div>
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-[590px] items-center justify-center lg:min-h-[530px]">
-          <div className="absolute inset-x-[8%] top-[8%] aspect-square rounded-full bg-cyan-400/[.11] blur-[75px]"/>
-          <div className="absolute inset-x-[8%] top-[7%] aspect-square rounded-full border border-cyan-200/10"/>
-          <div className="absolute inset-x-[15%] top-[14%] aspect-square rounded-full border border-dashed border-blue-300/15"/>
-          <div className="absolute bottom-[8%] left-[12%] right-[12%] h-10 rounded-[50%] bg-cyan-300/10 blur-2xl"/>
-          <div className="relative z-10 flex w-full items-center justify-center rounded-[2.5rem] border border-cyan-200/15 bg-gradient-to-br from-[#0c2940]/70 via-[#0a1b31]/45 to-[#07172b]/75 px-5 pb-7 pt-5 shadow-[0_28px_85px_rgba(0,0,0,.3),inset_0_1px_0_rgba(255,255,255,.07)] sm:px-9 sm:pb-9 sm:pt-7">
-            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[470px] w-full max-w-[470px] object-contain drop-shadow-[0_24px_35px_rgba(0,0,0,.3)]" />
+        <div className="relative mx-auto grid w-full max-w-[700px] grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)_minmax(0,1fr)] items-center gap-1 sm:gap-3 lg:min-h-[570px]">
+          <div className="relative z-20 flex flex-col gap-4 sm:gap-5">
+            <div className="rounded-2xl border border-cyan-200/20 bg-[#0b263d]/90 p-3 shadow-[0_14px_35px_rgba(0,0,0,.24)] backdrop-blur-xl sm:p-4">
+              <div className="mb-2 flex items-center gap-2 text-cyan-200"><MessageCircle size={17}/><span className="text-[10px] font-bold sm:text-xs">Atención 24/7</span></div>
+              <p className="text-[9px] leading-4 text-slate-300 sm:text-[11px] sm:leading-5">Respuestas oportunas para tus clientes.</p>
+            </div>
+            <div className="rounded-2xl border border-blue-200/20 bg-[#0b2039]/90 p-3 shadow-[0_14px_35px_rgba(0,0,0,.24)] backdrop-blur-xl sm:p-4">
+              <div className="mb-2 flex items-center gap-2 text-blue-200"><Workflow size={17}/><span className="text-[10px] font-bold sm:text-xs">Flujos inteligentes</span></div>
+              <p className="text-[9px] leading-4 text-slate-300 sm:text-[11px] sm:leading-5">Procesos conectados a tu operación.</p>
+            </div>
           </div>
-          <div className="absolute -bottom-1 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-cyan-200/25 bg-[#071a2c]/95 px-4 py-2.5 text-[11px] font-semibold text-cyan-100 shadow-[0_10px_35px_rgba(0,0,0,.3)]"><span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,.8)]"/> Tu aliado para hacer crecer tu negocio</div>
+          <div className="relative flex min-w-0 items-center justify-center py-5">
+            <div className="absolute inset-x-[-15%] top-[12%] aspect-square rounded-full bg-cyan-400/[.16] blur-[65px]"/>
+            <div className="absolute inset-x-[-4%] top-[8%] aspect-square rounded-full border border-cyan-200/15"/>
+            <div className="absolute inset-x-[5%] top-[17%] aspect-square rounded-full border border-dashed border-blue-300/20"/>
+            <div className="absolute bottom-[10%] left-[8%] right-[8%] h-8 rounded-[50%] bg-cyan-300/15 blur-2xl"/>
+            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[540px] w-full scale-[1.08] object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,.32)] sm:scale-[1.12]"/>
+          </div>
+          <div className="relative z-20 flex flex-col gap-4 sm:gap-5">
+            <div className="rounded-2xl border border-cyan-200/20 bg-[#0b263d]/90 p-3 shadow-[0_14px_35px_rgba(0,0,0,.24)] backdrop-blur-xl sm:p-4">
+              <div className="mb-2 flex items-center gap-2 text-cyan-200"><BookOpen size={17}/><span className="text-[10px] font-bold sm:text-xs">Tu conocimiento</span></div>
+              <p className="text-[9px] leading-4 text-slate-300 sm:text-[11px] sm:leading-5">Información organizada en un solo lugar.</p>
+            </div>
+            <div className="rounded-2xl border border-blue-200/20 bg-[#0b2039]/90 p-3 shadow-[0_14px_35px_rgba(0,0,0,.24)] backdrop-blur-xl sm:p-4">
+              <div className="mb-2 flex items-center gap-2 text-blue-200"><ChartNoAxesCombined size={17}/><span className="text-[10px] font-bold sm:text-xs">Más control</span></div>
+              <p className="text-[9px] leading-4 text-slate-300 sm:text-[11px] sm:leading-5">Tu negocio conectado y bajo control.</p>
+            </div>
+          </div>
+          <div className="pointer-events-none absolute -bottom-1 left-1/2 z-30 -translate-x-1/2 rounded-full border border-cyan-200/25 bg-[#071a2c]/95 px-4 py-2.5 text-[10px] font-semibold text-cyan-100 shadow-[0_10px_35px_rgba(0,0,0,.3)] sm:text-[11px]">Tu aliado para hacer crecer tu negocio</div>
         </div>
       </section>
 
