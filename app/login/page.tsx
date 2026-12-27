@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { Bot, MessageCircle, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -14,6 +14,17 @@ export default function LoginPage() {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error">("success");
   const [busy, setBusy] = useState(false);
+  const authPanelRef = useRef<HTMLDivElement>(null);
+
+  function selectMode(nextMode: Mode) {
+    setMode(nextMode);
+    setMessage("");
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      requestAnimationFrame(() => {
+        authPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
 
   function notify(text: string, type: "success" | "error" = "success") {
     setMessage(text);
@@ -129,8 +140,8 @@ export default function LoginPage() {
           <Link href="/#contacto" className="text-sm text-blue-100/75 transition hover:text-white">Contacto</Link>
         </nav>
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          <button type="button" onClick={() => { setMode("login"); setMessage(""); }} className="rounded-full border border-cyan-300/55 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-cyan-300/10 sm:px-6">Iniciar sesión</button>
-          <button type="button" onClick={() => { setMode("register"); setMessage(""); }} className="rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-2.5 text-xs font-bold text-[#03172c] shadow-[0_8px_25px_rgba(0,190,255,.2)] transition hover:brightness-110 sm:px-6">Crear cuenta</button>
+          <button type="button" onClick={() => selectMode("login")} className="rounded-full border border-cyan-300/55 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-cyan-300/10 sm:px-6">Iniciar sesión</button>
+          <button type="button" onClick={() => selectMode("register")} className="rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-4 py-2.5 text-xs font-bold text-[#03172c] shadow-[0_8px_25px_rgba(0,190,255,.2)] transition hover:brightness-110 sm:px-6">Crear cuenta</button>
         </div>
       </header>
 
@@ -183,7 +194,7 @@ export default function LoginPage() {
         </section>
 
         <section className="flex items-center justify-center py-2 lg:py-0">
-          <div className="w-full max-w-[560px] rounded-[1.65rem] border border-white/15 bg-gradient-to-b from-[#0b1428]/95 to-[#071020]/95 p-6 shadow-[0_25px_80px_rgba(0,0,0,.42)] sm:p-10 backdrop-blur-xl sm:p-9">
+          <div ref={authPanelRef} id="panel-acceso" className="w-full scroll-mt-5 max-w-[560px] rounded-[1.65rem] border border-white/15 bg-gradient-to-b from-[#0b1428]/95 to-[#071020]/95 p-6 shadow-[0_25px_80px_rgba(0,0,0,.42)] sm:p-10 backdrop-blur-xl sm:p-9">
             <div className="mb-7">
               <h2 className="text-center text-3xl font-bold tracking-tight text-white sm:text-[2.2rem]">
                 {mode === "login" ? "Bienvenido de nuevo" : "Crea tu cuenta"}
