@@ -90,14 +90,14 @@ export default function HomePage() {
             </article>
           </div>
 
-          <div className="relative z-10 order-1 flex min-h-[560px] flex-col items-center justify-center sm:min-h-[700px] lg:order-2 lg:min-h-[650px]">
+          <div className="relative z-10 order-1 flex min-h-[620px] flex-col items-center justify-center sm:min-h-[760px] lg:order-2 lg:min-h-[740px]">
             <div className="absolute left-1/2 top-1/2 h-[82%] w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-300/15 shadow-[0_0_75px_rgba(34,211,238,.12),inset_0_0_55px_rgba(34,211,238,.05)]"/>
             <div className="absolute left-1/2 top-1/2 h-[68%] w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-cyan-300/15 via-blue-500/10 to-transparent blur-2xl"/>
             <div className="absolute left-[8%] top-[15%] grid h-9 w-9 place-items-center rounded-xl border border-cyan-200/30 bg-[#0b2944]/90 text-cyan-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><Sparkles size={17}/></div>
             <div className="absolute bottom-[17%] right-[7%] grid h-10 w-10 place-items-center rounded-xl border border-blue-200/30 bg-[#10294a]/90 text-blue-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><ShieldCheck size={18}/></div>
-            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[500px] w-auto max-w-full object-contain drop-shadow-[0_30px_42px_rgba(0,0,0,.58)] sm:h-[650px] lg:h-[580px]"/>
-            <div className="pointer-events-none relative z-20 mt-[-1.1rem] flex items-center justify-center gap-2 text-center">
-                <span className="absolute -left-4 -top-3 h-8 w-8 rounded-full border border-cyan-200/25 shadow-[0_0_24px_rgba(34,211,238,.22)]"/>
+            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[570px] w-auto max-w-full scale-[1.04] object-contain drop-shadow-[0_30px_42px_rgba(0,0,0,.58)] sm:h-[730px] lg:h-[680px]"/>
+            <div className="pointer-events-none relative z-20 -mt-12 flex items-center justify-center gap-2 text-center sm:-mt-16 lg:-mt-[4.5rem]">
+                <span className="absolute -left-5 -top-2 h-8 w-8 rounded-full border border-cyan-200/25 shadow-[0_0_24px_rgba(34,211,238,.22)]"/>
                 <span className="flex items-center gap-1.5 text-[clamp(1.8rem,3vw,2.7rem)] font-black italic leading-none tracking-[-.07em] text-transparent bg-gradient-to-r from-white via-cyan-100 to-cyan-300 bg-clip-text drop-shadow-[0_4px_18px_rgba(34,211,238,.35)]">Mowy<Sparkles size={15} className="mt-[-1.2rem] text-cyan-200"/></span>
                 <span className="mt-2 text-[8px] font-bold uppercase tracking-[.22em] text-cyan-100/80 sm:text-[9px]">Tu aliado digital</span>
                 <span className="mt-2 h-px w-16 bg-gradient-to-r from-transparent via-cyan-300/90 to-transparent"/>
