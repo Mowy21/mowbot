@@ -188,7 +188,7 @@ export default function LoginPage() {
                 <div className="flex items-center gap-2 text-cyan-200"><MessageCircle size={15}/><span className="text-[9px] font-bold">Siempre conectado</span></div>
                 <p className="mt-1.5 text-[9px] leading-4 text-slate-300">Conversaciones y tareas, en un mismo espacio.</p>
               </div>
-              <div aria-label="Identificación de Mowy" className="pointer-events-none absolute left-1/2 top-[1%] z-30 flex -translate-x-1/2 flex-col items-center">
+              <div aria-label="Identificación de Mowy" className="pointer-events-none absolute left-1/2 top-[3%] lg:top-[10%] z-30 flex -translate-x-1/2 flex-col items-center">
                 <span className="h-5 w-1 rounded-full bg-gradient-to-b from-cyan-100/80 to-cyan-400/70 shadow-[0_0_12px_rgba(34,211,238,.35)]"/>
                 <div className="relative flex min-w-[154px] items-center justify-center gap-2 rounded-xl border border-cyan-100/55 bg-gradient-to-b from-[#1b4665] via-[#0d2b48] to-[#071a30] px-4 py-2 shadow-[0_10px_28px_rgba(0,0,0,.45),0_0_24px_rgba(34,211,238,.22)] ring-1 ring-white/10">
                   <span className="absolute left-2 top-1.5 h-1.5 w-1.5 rounded-full border border-cyan-100/60"/>
@@ -203,7 +203,7 @@ export default function LoginPage() {
         </section>
 
         <section className="flex items-center justify-center py-2 lg:py-0">
-          <div ref={authPanelRef} id="panel-acceso" className="w-full scroll-mt-5 max-w-[560px] rounded-[1.65rem] border border-white/15 bg-gradient-to-b from-[#0b1428]/95 to-[#071020]/95 p-6 shadow-[0_25px_80px_rgba(0,0,0,.42)] sm:p-10 backdrop-blur-xl sm:p-9">
+          <div ref={authPanelRef} id="panel-acceso" className="w-full scroll-mt-[112px] max-w-[560px] rounded-[1.65rem] border border-cyan-100/20 bg-gradient-to-b from-[#10243b] to-[#09182b] p-6 shadow-[0_25px_80px_rgba(0,0,0,.42)] sm:p-10 backdrop-blur-xl sm:p-9">
             <div className="mb-7">
               <h2 className="text-center text-3xl font-bold tracking-tight text-white sm:text-[2.2rem]">
                 {mode === "login" ? "Bienvenido de nuevo" : "Crea tu cuenta"}
@@ -232,7 +232,7 @@ export default function LoginPage() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <label className="block text-xs font-medium text-zinc-300">
                   Correo electrónico
-                  <input required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="nombre@empresa.com" className="mt-2.5 w-full rounded-xl border border-white/[.13] bg-[#070d19] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-zinc-600 hover:border-white/25 focus:border-cyan-300/70 focus:ring-4 focus:ring-cyan-300/[.08]" />
+                  <input required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="nombre@empresa.com" className="mt-2.5 w-full rounded-xl border border-white/[.13] bg-[#030d1b] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-zinc-600 hover:border-white/25 focus:border-cyan-300/70 focus:ring-4 focus:ring-cyan-300/[.08]" />
                 </label>
                 <label className="block text-xs font-medium text-zinc-300">
                   Contraseña
