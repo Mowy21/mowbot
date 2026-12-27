@@ -25,18 +25,13 @@ import {
   Zap,
 } from "lucide-react";
 
-const CARD_OTTERS = {
-  conv: "/referencias/mowy-perch.jpg",
-  biz: "/referencias/mowy-note.jpg",
-  kb: "/referencias/mowy-stars.jpg",
-  auto: "/referencias/mowy-wave.jpg",
-  sec: "/referencias/mowy-shield.jpg",
-  step1: "/referencias/mowy-wave.jpg",
-  step2: "/referencias/mowy-note.jpg",
-  step3: "/referencias/mowy-cheer.jpg",
-  plan1: "/referencias/mowy-perch.jpg",
-  plan2: "/referencias/mowy-crown.jpg",
-  plan3: "/referencias/mowy-shield.jpg",
+const ASSETS = {
+  rail: "/referencias/mowy-rail-strip.jpg",
+  twins: "/referencias/mowy-twins.jpg",
+  corner: "/referencias/mowy-corner.jpg",
+  feature: ["/referencias/mowy-note.jpg", "/referencias/mowy-stars.jpg", "/referencias/mowy-wave.jpg", "/referencias/mowy-shield.jpg", "/referencias/mowy-perch.jpg"],
+  steps: ["/referencias/mowy-wave.jpg", "/referencias/mowy-note.jpg", "/referencias/mowy-cheer.jpg"],
+  plans: ["/referencias/mowy-perch.jpg", "/referencias/mowy-crown.jpg", "/referencias/mowy-shield.jpg"],
 } as const;
 
 type MowyMoodId = "atenta" | "rapida" | "cuidada";
@@ -237,37 +232,22 @@ function MowyBadge({
   );
 }
 
-function BorderTopper({
-  src,
-  side = "right",
-  label,
-}: {
-  src: string;
-  side?: "left" | "right";
-  label?: string;
-}) {
+function SectionBorderRail({ src }: { src: string }) {
   return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none absolute -top-7 z-20 flex items-center gap-1.5 ${
-        side === "left" ? "left-4 -rotate-3" : "right-4 rotate-3"
-      }`}
-    >
-      <span className="h-2.5 w-2.5 rounded-full border border-cyan-300/60 bg-cyan-300/25 shadow-[0_0_12px_rgba(34,211,238,.7)]" />
-      <img
-        src={src}
-        alt=""
-        onError={(e) => {
-          e.currentTarget.src = "/referencias/mowy-atenta.jpeg";
-        }}
-        className="h-12 w-12 rounded-2xl border-2 border-cyan-300/50 bg-[#071525] object-cover shadow-[0_10px_26px_rgba(34,211,238,.32)] sm:h-14 sm:w-14"
-      />
-      {label && (
-        <span className="rounded-full border border-cyan-300/30 bg-[#071525]/95 px-2 py-0.5 text-[9px] font-bold text-cyan-200">
-          {label}
-        </span>
-      )}
+    <div aria-hidden="true" className="mx-auto -mb-3 w-full max-w-5xl overflow-hidden rounded-t-3xl border-x border-t border-cyan-300/25 bg-[#061426]/90 px-3 pt-2">
+      <img src={src} alt="" className="h-14 w-full rounded-t-2xl object-cover object-bottom opacity-95 sm:h-16" />
     </div>
+  );
+}
+
+function CardCornerTrim({ src }: { src: string }) {
+  return (
+    <img
+      src={src}
+      alt=""
+      aria-hidden="true"
+      className="pointer-events-none absolute -right-2 -top-2 h-12 w-12 rounded-tl-2xl rounded-br-3xl border border-cyan-300/40 object-cover opacity-90 shadow-[0_0_18px_rgba(34,211,238,.25)]"
+    />
   );
 }
 
@@ -681,14 +661,14 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {features.map((f) => {
+            {features.map((f, i) => {
               const Icon = f.icon;
               return (
                 <article
                   key={f.title}
                   className="relative overflow-visible rounded-2xl border border-cyan-300/15 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-5 pt-8 transition duration-200 hover:-translate-y-1 hover:border-cyan-300/45 hover:shadow-[0_18px_44px_-14px_rgba(34,211,238,0.28)]"
                 >
-                  <BorderTopper src={CARD_OTTERS[(["conv", "biz", "kb", "auto", "sec"] as const)[features.indexOf(f)]]} side={features.indexOf(f) % 2 === 0 ? "right" : "left"} />
+                  <CardCornerTrim src={ASSETS.feature[i]} />
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400/15 text-cyan-300">
                     <Icon size={20} />
                   </div>
@@ -807,6 +787,7 @@ export default function HomePage() {
 
       {/* Steps */}
       <section id="como-funciona" className="py-16 sm:py-20">
+        <SectionBorderRail src={ASSETS.twins} />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center gap-3">
             <MowyBadge src="/referencias/mowy-cheer.jpg" className="h-14 w-14 sm:h-16 sm:w-16" />
@@ -814,14 +795,14 @@ export default function HomePage() {
             <h2 className="text-3xl font-bold text-white sm:text-4xl">Listo en 3 pasos</h2>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {steps.map((st) => {
+            {steps.map((st, i) => {
               const Icon = st.icon;
               return (
                 <div
                   key={st.num}
                   className="relative overflow-visible rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-6 pt-9 backdrop-blur-xl"
                 >
-                  <BorderTopper src={CARD_OTTERS[st.num === "01" ? "step1" : st.num === "02" ? "step2" : "step3"]} side={st.num === "02" ? "left" : "right"} />
+                  <CardCornerTrim src={ASSETS.steps[i]} />
                   <div className="flex items-center justify-between">
                     <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-400/15 text-sm font-bold text-cyan-300">
                       {st.num}
@@ -841,15 +822,8 @@ export default function HomePage() {
       </section>
 
       {/* Plans */}
-      <div className="mx-auto -mb-3 w-full max-w-4xl overflow-hidden rounded-t-3xl border-x border-t border-cyan-300/25 bg-[#061426]/90">
-  <img
-    src="/referencias/mowy-rail-strip.jpg"
-    alt=""
-    aria-hidden="true"
-    className="h-16 w-full object-cover object-bottom opacity-95 sm:h-20"
-  />
-</div>
-<section id="planes" className="border-y border-white/10 bg-[#081120]/40 py-16 sm:py-24">
+      <section id="planes" className="border-y border-white/10 bg-[#081120]/40 py-16 sm:py-24">
+        <SectionBorderRail src={ASSETS.rail} />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="flex items-center gap-3.5">
@@ -864,7 +838,7 @@ export default function HomePage() {
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-7 pt-10 backdrop-blur-xl">
-              <BorderTopper src={CARD_OTTERS.plan1} side="right" />
+              <CardCornerTrim src={ASSETS.plans[0]} />
 
               <div>
                 <div className="flex items-center justify-between">
@@ -898,13 +872,8 @@ export default function HomePage() {
             </div>
 
             <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/50 bg-gradient-to-b from-cyan-400/15 to-[#081120] p-7 pt-10 shadow-2xl shadow-cyan-500/10">
-              <BorderTopper src={CARD_OTTERS.plan2} side="left" />
-              <img
-                src="/referencias/mowy-corner.jpg"
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-2 -top-2 h-14 w-14 rounded-tl-xl rounded-br-3xl border border-cyan-300/35 object-cover shadow-[0_0_20px_rgba(34,211,238,.25)]"
-              />
+              <CardCornerTrim src={ASSETS.plans[1]} />
+
 
               <div>
                 <div className="flex items-center justify-between">
@@ -939,7 +908,7 @@ export default function HomePage() {
             </div>
 
             <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-7 pt-9 backdrop-blur-xl">
-              <BorderTopper src={CARD_OTTERS.plan3} side="right" />
+              <CardCornerTrim src={ASSETS.plans[2]} />
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-xl font-bold text-white">Profesional</h3>
