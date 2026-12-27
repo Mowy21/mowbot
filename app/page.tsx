@@ -113,8 +113,8 @@ export default function HomePage() {
   {/* CENTRO: FONDO, MOWY Y NAMETAG */}
   <div className="relative z-10 order-1 flex min-h-[480px] flex-col items-center justify-center sm:min-h-[540px] lg:order-2 lg:min-h-[560px]">
     {/* Círculo centrado en el eje de Mowy */}
-    <div className="pointer-events-none absolute left-1/2 top-1/2 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-300/20 shadow-[0_0_48px_rgba(34,211,238,.14),inset_0_0_28px_rgba(34,211,238,.06)] sm:h-[370px] sm:w-[370px] lg:h-[470px] lg:w-[470px]" />
-    <div className="pointer-events-none absolute left-1/2 top-1/2 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/12 blur-2xl lg:h-[330px] lg:w-[330px]" />
+    <div className="pointer-events-none absolute left-1/2 top-1/2 h-[330px] w-[330px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-300/20 shadow-[0_0_48px_rgba(34,211,238,.14),inset_0_0_28px_rgba(34,211,238,.06)] sm:h-[370px] sm:w-[370px] lg:h-[390px] lg:w-[390px]" />
+    <div className="pointer-events-none absolute left-1/2 top-1/2 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/12 blur-2xl " />
 
     <div className="pointer-events-none absolute left-[12%] top-[18%] grid h-8 w-8 place-items-center rounded-lg border border-cyan-200/25 bg-[#0a2135]/85 text-cyan-200 shadow-md">
       <Sparkles size={15} />
@@ -126,7 +126,7 @@ export default function HomePage() {
     {/* NAMETAG (posicionado sobre la cabeza en PC sin empujar el centro) */}
     <div
       aria-label="Nombre de Mowy, tu aliado digital"
-      className="pointer-events-none relative z-30 mb-[-14px] flex flex-col items-center lg:absolute lg:left-1/2 lg:top-[11%] lg:mb-0 lg:-translate-x-1/2"
+      className="pointer-events-none relative z-30 mb-[-14px] flex flex-col items-center lg:absolute lg:left-1/2 lg:top-[8%] lg:mb-0 lg:-translate-x-1/2"
     >
       <div className="rounded-[4px] border border-white/25 bg-[#070c14]/85 px-5 py-1.5 shadow-[0_6px_20px_rgba(0,0,0,.55)] ring-1 ring-black/50 backdrop-blur-sm lg:px-6 lg:py-2">
         <span className="font-['Space_Grotesk','Inter',sans-serif] text-2xl font-bold leading-none tracking-[.06em] text-white [text-shadow:0_2px_0_rgba(0,0,0,.75),0_0_12px_rgba(103,232,249,.28)] lg:text-[32px]">
@@ -139,11 +139,11 @@ export default function HomePage() {
     <img
       src="/referencias/MowBot%20(1)-removebg.png"
       alt="Mascota oficial de MowBot"
-      className="relative z-10 h-[440px] w-auto max-w-none translate-x-4 object-contain drop-shadow-[0_24px_42px_rgba(0,0,0,.6)] sm:h-[510px] sm:translate-x-3 lg:h-[510px] lg:max-w-full lg:translate-x-0 xl:h-[545px]"
+      className="relative z-10 h-[440px] w-auto max-w-none translate-x-4 object-contain drop-shadow-[0_24px_42px_rgba(0,0,0,.6)] sm:h-[510px] sm:translate-x-3 lg:h-[460px] lg:max-w-none lg:translate-x-0 lg:scale-[1.28] xl:h-[480px] xl:scale-[1.35]"
     />
 
     {/* DESCRIPCIÓN (fijada abajo en PC para no desplazar la nutria) */}
-    <p className="pointer-events-none relative z-20 mt-2 text-center text-sm font-medium tracking-wide text-cyan-100/95 drop-shadow-[0_2px_10px_rgba(34,211,238,.3)] sm:text-base lg:absolute lg:bottom-[3%] lg:left-1/2 lg:mt-0 lg:-translate-x-1/2 lg:text-[17px]">
+    <p className="pointer-events-none relative z-20 mt-2 text-center text-sm font-medium tracking-wide text-cyan-100/95 drop-shadow-[0_2px_10px_rgba(34,211,238,.3)] sm:text-base lg:absolute lg:bottom-[2%] lg:left-1/2 lg:mt-0 lg:-translate-x-1/2 lg:text-[17px]">
       Tu aliado Digital ✨
     </p>
   </div>
