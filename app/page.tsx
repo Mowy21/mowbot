@@ -33,36 +33,6 @@ function Brand() {
   return <img src="/mowbot-logo.svg" alt="MowBot Business OS" className="h-11 w-auto sm:h-[3.25rem]" />;
 }
 
-function OtterArtwork() {
-  return (
-    <div className="relative mx-auto flex min-h-[440px] w-full max-w-[690px] items-center justify-center sm:min-h-[550px]" aria-label="La nutria, mascota oficial de MowBot">
-      <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/20 blur-[95px] sm:h-[440px] sm:w-[440px]" />
-      <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-200/15 sm:h-[410px] sm:w-[410px]" />
-      <div aria-hidden="true" className="absolute bottom-[7%] left-[9%] right-[9%] h-16 rounded-[50%] border border-cyan-200/60 bg-gradient-to-r from-[#07547c] via-[#0c8ac0] to-[#1244a3] shadow-[0_0_32px_rgba(0,204,255,.34),inset_0_8px_20px_rgba(255,255,255,.12)]" />
-      <div aria-hidden="true" className="absolute bottom-[3%] left-[18%] right-[18%] h-8 rounded-[50%] bg-blue-500/30 blur-xl" />
-      <div className="absolute left-[2%] top-[15%] z-20 rounded-2xl border border-cyan-200/20 bg-[#06213b]/90 px-4 py-3 shadow-[0_12px_35px_rgba(0,0,0,.25)] backdrop-blur-xl sm:left-[1%]">
-        <div className="flex items-center gap-2"><ChartNoAxesCombined className="text-cyan-300" size={19}/><span className="text-[11px] font-bold text-white">Automatización</span></div>
-        <p className="mt-1 text-[10px] text-cyan-100/65">Procesos más simples</p>
-      </div>
-      <div className="absolute right-[1%] top-[27%] z-20 rounded-2xl border border-blue-200/20 bg-[#081d3a]/90 px-4 py-3 shadow-[0_12px_35px_rgba(0,0,0,.25)] backdrop-blur-xl">
-        <div className="flex items-center gap-2"><MessageCircle className="text-cyan-300" size={17}/><span className="text-[11px] font-semibold text-white">Atención conectada</span></div>
-        <p className="mt-1 text-[10px] text-blue-100/65">Conversaciones organizadas</p>
-      </div>
-      <div className="absolute bottom-[19%] left-[3%] z-20 flex items-center gap-2 rounded-2xl border border-cyan-200/20 bg-[#06213b]/90 px-3 py-2.5 shadow-xl backdrop-blur-xl sm:left-[5%]">
-        <Zap className="text-cyan-300" size={18}/><span className="text-[10px] font-bold text-white">Siempre en movimiento</span>
-      </div>
-      <img
-        src="/mowbot-otter.svg"
-        alt="La nutria de MowBot, con sudadera tecnológica y laptop"
-        className="relative z-10 my-5 h-[390px] w-auto max-w-[88%] object-contain drop-shadow-[0_24px_35px_rgba(0,0,0,.48)] sm:h-[510px]"
-      />
-      <div className="absolute right-[7%] top-[8%] z-20 text-cyan-300 drop-shadow-[0_0_18px_#00d9ff]"><Sparkles size={34}/></div>
-      <div className="absolute bottom-[1%] left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-cyan-200/20 bg-[#06243a]/95 px-4 py-2.5 text-[10px] font-semibold tracking-wider text-cyan-50 shadow-xl backdrop-blur">
-        <Sparkles size={13} className="text-cyan-300"/> TU NEGOCIO, SIEMPRE EN MOVIMIENTO
-      </div>
-    </div>
-  );
-}
 
 export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -86,19 +56,18 @@ export default function HomePage() {
         {menuOpen&&<nav className="grid gap-1 border-t border-white/10 bg-[#06172a] p-4 lg:hidden"><a onClick={()=>setMenuOpen(false)} href="#inicio" className="rounded-xl px-4 py-3 text-sm">Inicio</a><a onClick={()=>setMenuOpen(false)} href="#funciones" className="rounded-xl px-4 py-3 text-sm">Características</a><a onClick={()=>setMenuOpen(false)} href="#planes" className="rounded-xl px-4 py-3 text-sm">Planes</a><a onClick={()=>setMenuOpen(false)} href="#soporte" className="rounded-xl px-4 py-3 text-sm">Soporte</a><Link href="/login" className="mt-2 rounded-full bg-cyan-400 px-4 py-3 text-center text-sm font-bold text-slate-950">Iniciar sesión</Link></nav>}
       </header>
 
-      <section id="inicio" className="relative z-10 mx-auto grid min-h-[570px] max-w-[1500px] items-center gap-2 px-5 pb-8 pt-12 sm:px-8 lg:grid-cols-[.92fr_1.08fr] lg:px-12 lg:pt-8">
-        <div className="relative z-30 py-8 lg:py-12">
+      <section id="inicio" className="relative z-10 mx-auto flex min-h-[500px] max-w-[1500px] items-center px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+        <div className="relative z-30 mx-auto w-full max-w-5xl py-8 text-center lg:py-12">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-gradient-to-r from-cyan-400/15 to-blue-500/10 px-4 py-2.5 text-xs font-semibold text-cyan-100 shadow-[0_0_24px_rgba(0,210,255,.1)]"><Zap size={16} className="fill-cyan-300 text-cyan-300"/> Tu negocio, más inteligente que nunca</div>
           <h1 className="mt-7 overflow-visible text-[clamp(3.7rem,7.6vw,7rem)] font-black italic leading-[1.08] tracking-[-.06em]"><span className="inline-block pr-2 text-white">Mow</span><span className="inline-block bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 bg-clip-text pb-2 pr-5 text-transparent">Bot</span></h1>
           <h2 className="mt-5 text-[clamp(1.65rem,3.4vw,3.1rem)] font-extrabold leading-tight tracking-[-.045em]">Automatiza. Conecta. <span className="text-cyan-300">Crece.</span></h2>
-          <p className="mt-6 max-w-xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">La plataforma todo en uno para llevar tu negocio al siguiente nivel. Gestiona tus conversaciones, organiza tu operación y ofrece una atención excepcional con ayuda de IA.</p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <p className="mt-6 mx-auto max-w-3xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">La plataforma todo en uno para llevar tu negocio al siguiente nivel. Gestiona tus conversaciones, organiza tu operación y ofrece una atención excepcional con ayuda de IA.</p>
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/login" className="group inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 px-7 py-4 text-sm font-extrabold text-[#03202b] shadow-[0_12px_35px_rgba(0,190,255,.22)] transition hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(0,190,255,.35)]"><Rocket size={18} className="fill-current"/> Comenzar ahora <ArrowRight size={17} className="transition group-hover:translate-x-1"/></Link>
             <a href="#como-funciona" className="inline-flex items-center justify-center gap-3 rounded-full border border-cyan-300/50 bg-cyan-300/[.04] px-7 py-4 text-sm font-bold text-cyan-50 transition hover:bg-cyan-300/10"><Play size={17} className="fill-cyan-300 text-cyan-300"/> Ver cómo funciona</a>
           </div>
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[11px] text-slate-400"><span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-cyan-300"/> Seguro y confiable</span><span className="inline-flex items-center gap-2"><Zap size={15} className="text-cyan-300"/> Fácil de usar</span><span className="inline-flex items-center gap-2"><Cloud size={15} className="text-cyan-300"/> En la nube</span></div>
+          <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-[11px] text-slate-400"><span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-cyan-300"/> Seguro y confiable</span><span className="inline-flex items-center gap-2"><Zap size={15} className="text-cyan-300"/> Fácil de usar</span><span className="inline-flex items-center gap-2"><Cloud size={15} className="text-cyan-300"/> En la nube</span></div>
         </div>
-        <div className="relative z-10 -mx-4 sm:mx-0"><OtterArtwork/></div>
       </section>
 
       <section id="funciones" className="scroll-mt-24 relative z-20 mx-auto max-w-[1500px] px-4 sm:px-8 lg:px-12">
