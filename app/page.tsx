@@ -311,9 +311,11 @@ export default function HomePage() {
     <main className="min-h-screen overflow-x-clip bg-[#040914] text-slate-100 antialiased selection:bg-cyan-400/25 selection:text-cyan-200">
       <style jsx global>{`
         @keyframes mowFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
-        @keyframes mowPulseRing { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.04); } }
+        @keyframes mowPulseRing { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 0.92; transform: scale(1.04); } }
+        @keyframes mowShimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
         .mow-float { animation: mowFloat 5.5s ease-in-out infinite; }
         .mow-ring { animation: mowPulseRing 4.2s ease-in-out infinite; }
+        .mow-shimmer { background-size: 200% 100%; animation: mowShimmer 7s linear infinite; }
       `}</style>
       {/* Toast */}
       {toastMessage && (
@@ -606,24 +608,17 @@ export default function HomePage() {
             })}
           </div>
 
-          <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mow-shimmer mt-6 flex flex-col gap-4 rounded-2xl border border-cyan-300/25 bg-gradient-to-r from-[#061426]/95 via-[#0b233c]/90 to-[#061426]/95 p-5 shadow-[0_12px_36px_rgba(0,0,0,.3)] sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-cyan-300">Control de automatizaciones</p>
+              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-300">
+                <span className={`h-2 w-2 rounded-full ${flowActive ? "bg-emerald-300 shadow-[0_0_10px_rgba(110,231,183,.9)]" : "bg-cyan-300/70"}`} />
+                Control de automatizaciones
+              </p>
               <p className="mt-1 text-sm text-slate-200">
-                {flowActive
-                  ? "Estado actual: Flujo activo en modo supervisión (puedes pausarlo o derivar)."
-                  : "Estado actual: Borrador validado (no activado por defecto)."}
+                {flowActive ? "Estado actual: Flujo activo en modo supervisión (puedes pausarlo o derivar)." : "Estado actual: Borrador validado (no activado por defecto)."}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                const next = !flowActive;
-                setFlowActive(next);
-                notify(next ? "Flujo activado para pruebas." : "Flujo pausado.");
-              }}
-              className="w-full shrink-0 rounded-xl border border-cyan-300/40 bg-cyan-400/15 px-4 py-2.5 text-xs font-bold text-cyan-100 transition hover:bg-cyan-400/25 sm:w-auto"
-            >
+            <button type="button" onClick={() => { const next = !flowActive; setFlowActive(next); notify(next ? "Flujo activado para pruebas." : "Flujo pausado."); }} className="w-full shrink-0 rounded-xl border border-cyan-300/45 bg-gradient-to-r from-cyan-400/20 to-sky-400/20 px-4 py-2.5 text-xs font-bold text-cyan-100 transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_26px_rgba(34,211,238,.35)] sm:w-auto">
               {flowActive ? "Pausar flujo" : "Activar flujo de prueba"}
             </button>
           </div>
@@ -675,17 +670,17 @@ export default function HomePage() {
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">{currentMood.copy}</p>
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl border border-white/10 bg-[#040914]/75 p-4 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/40">
+                <div className="rounded-2xl border border-cyan-300/15 bg-gradient-to-b from-[#0c2238]/90 to-[#040914]/90 p-4 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:shadow-[0_16px_38px_rgba(34,211,238,.2)]">
                   <p className="text-xs font-bold text-cyan-300">Tono humano</p>
                   <p className="mt-1 text-xs text-slate-300">Mensajes claros alineados a tu negocio.</p>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-[#040914]/75 p-4 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/40">
+                <div className="rounded-2xl border border-cyan-300/15 bg-gradient-to-b from-[#0c2238]/90 to-[#040914]/90 p-4 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:shadow-[0_16px_38px_rgba(34,211,238,.2)]">
                   <p className="text-xs font-bold text-cyan-300">Control real</p>
                   <p className="mt-1 text-xs text-slate-300">Revisa flujos antes de activarlos.</p>
                 </div>
-                <div className="rounded-2xl border border-white/10 bg-[#040914]/75 p-4 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/40">
-                  <p className="text-xs font-bold text-cyan-300">Ruta en repo</p>
-                  <p className="mt-1 break-all text-xs text-cyan-200">{currentMood.src}</p>
+                <div className="rounded-2xl border border-cyan-300/15 bg-gradient-to-b from-[#0c2238]/90 to-[#040914]/90 p-4 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50 hover:shadow-[0_16px_38px_rgba(34,211,238,.2)]">
+                  <p className="text-xs font-bold text-cyan-300">Identidad visual</p>
+                  <p className="mt-1 text-xs text-slate-300">Estados adaptados a atención, flujos y derivación.</p>
                 </div>
               </div>
             </div>
@@ -761,7 +756,7 @@ export default function HomePage() {
                 Personalización y orden de procesos en cada nivel
               </h2>
             </div>
-            <p className="text-xs text-slate-400">Prueba de 7 días exclusiva para el plan Inicial (1 vez por cuenta).</p>
+            <p className="text-xs text-slate-400">Ciclo de 30 días · Prueba gratuita de 7 días exclusiva para Inicial (1 vez por cuenta).</p>
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -781,6 +776,8 @@ export default function HomePage() {
                   <li className="flex items-center gap-2.5">
                     <Check size={16} className="text-cyan-300" /> Derivación manual a equipo
                   </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check size={16} className="text-cyan-300" /> Ciclo de 30 días · 7 días de prueba gratuita (solo Inicial)</li>
                   <li className="flex items-center gap-2.5">
                     <Check size={16} className="text-cyan-300" /> Incluye 1 número de WhatsApp
                   </li>
@@ -814,7 +811,9 @@ export default function HomePage() {
                     <Check size={16} className="text-cyan-300" /> Reglas para ordenar procesos operativos
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check size={16} className="text-cyan-300" /> Incluye 2 números de WhatsApp · Sin prueba
+                    <Check size={16} className="text-cyan-300" /> Ciclo de 30 días · Sin periodo de prueba gratuito</li>
+                  <li className="flex items-center gap-2.5">
+                    <Check size={16} className="text-cyan-300" /> Incluye 2 números de WhatsApp
                   </li>
                 </ul>
               </div>
@@ -840,7 +839,12 @@ export default function HomePage() {
                     <Check size={16} className="text-cyan-300" /> Máxima personalización y organización de procesos
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check size={16} className="text-cyan-300" /> Supervisión y derivación ampliada
+                    <Check size={16} className="text-cyan-300" /> Supervisión y derivación ampliada</li>
+                  <li className="flex items-center gap-2.5">
+                    <Check size={16} className="text-cyan-300" /> Ciclo de 30 días · Sin periodo de prueba gratuito
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check size={16} className="text-cyan-300" /> Incluye 3 números de WhatsApp
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Check size={16} className="text-cyan-300" /> Incluye 3 números de WhatsApp · Sin prueba
@@ -901,12 +905,7 @@ export default function HomePage() {
           <div className="grid gap-8 rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/85 to-[#081120]/95 p-8 backdrop-blur-xl lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <h2 className="text-2xl font-bold text-white sm:text-3xl">¿Listo para desplegar o cambiar de plan?</h2>
-              <p className="mt-2 text-sm text-slate-300">
-                Escríbenos a <strong className="text-cyan-200">MowBotOfficial@gmail.com</strong>. Para servir tus
-                archivos estáticos sin errores en móvil, mantén{" "}
-                <code className="rounded bg-white/10 px-1.5 py-0.5 text-cyan-200">/mowbot-logo.svg</code> y las imágenes
-                de Mowy en <code className="rounded bg-white/10 px-1.5 py-0.5 text-cyan-200">public/referencias/</code>.
-              </p>
+              <p className="mt-2 text-sm text-slate-300">Escríbenos a <strong className="text-cyan-200">MowBotOfficial@gmail.com</strong>. La disponibilidad y el ajuste de periodo se confirmarán antes de realizar cualquier cambio.</p>
             </div>
             <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
               <button
