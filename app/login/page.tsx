@@ -172,7 +172,7 @@ export default function LoginPage() {
               <div aria-hidden="true" className="absolute inset-x-[4%] top-[12%] aspect-square rounded-full bg-cyan-300/20 blur-[75px]"/>
               <div aria-hidden="true" className="absolute inset-x-[8%] top-[10%] aspect-square rounded-full border border-cyan-200/20"/>
               <div aria-hidden="true" className="absolute inset-x-[17%] top-[19%] aspect-square rounded-full border border-dashed border-blue-200/20"/>
-              <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[550px] w-full scale-[1.16] object-contain drop-shadow-[0_28px_42px_rgba(0,0,0,.42)]"/>
+              <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-auto max-h-[620px] w-full scale-[1.28] object-contain drop-shadow-[0_28px_42px_rgba(0,0,0,.42)]"/>
               <div className="absolute right-[-1%] top-[12%] z-20 w-[138px] rounded-[25px] border border-cyan-200/35 bg-gradient-to-b from-[#172d46] to-[#061426] p-2 shadow-[0_18px_45px_rgba(0,0,0,.48)] sm:w-[155px]">
                 <div className="overflow-hidden rounded-[19px] border border-white/10 bg-[#071321] p-2.5">
                   <div className="mx-auto mb-2 h-1 w-9 rounded-full bg-slate-600"/>
@@ -188,7 +188,7 @@ export default function LoginPage() {
                 <div className="flex items-center gap-2 text-cyan-200"><MessageCircle size={15}/><span className="text-[9px] font-bold">Siempre conectado</span></div>
                 <p className="mt-1.5 text-[9px] leading-4 text-slate-300">Conversaciones y tareas, en un mismo espacio.</p>
               </div>
-              <div className="absolute bottom-[1%] right-[8%] z-20 rounded-2xl border border-cyan-200/30 bg-gradient-to-br from-[#0d3450]/95 via-[#09243d]/95 to-[#07182d]/95 px-4 py-3 text-center shadow-[0_12px_35px_rgba(0,0,0,.4),0_0_24px_rgba(34,211,238,.1)] backdrop-blur-xl sm:right-[12%]">
+              <div className="absolute bottom-[5%] right-[8%] z-20 rounded-2xl border border-cyan-200/30 bg-gradient-to-br from-[#0d3450]/95 via-[#09243d]/95 to-[#07182d]/95 px-4 py-3 text-center shadow-[0_12px_35px_rgba(0,0,0,.4),0_0_24px_rgba(34,211,238,.1)] backdrop-blur-xl sm:right-[12%]">
                 <p className="bg-gradient-to-r from-cyan-200 via-white to-blue-200 bg-clip-text text-sm font-black tracking-wide text-transparent sm:text-base">¡Hola, soy Mowy!</p>
                 <p className="mt-1 text-[9px] font-medium tracking-[.12em] text-cyan-100/75 sm:text-[10px]">TU ALIADO DIGITAL</p>
               </div>
