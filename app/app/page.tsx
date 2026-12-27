@@ -18,20 +18,45 @@ export default async function WorkspacePage() {
   const { data: workspace, error: workspaceError } = await supabase.from("workspaces").select("id, name, slug").eq("id", membership.workspace_id).single();
   if (workspaceError || !workspace) return <section className="rounded-2xl border border-rose-400/20 bg-[#091a2d] p-6"><h1 className="text-lg font-semibold">No pudimos cargar tu negocio</h1><p className="mt-2 text-sm text-zinc-400">Comprueba la configuración de la base de datos antes de continuar.</p></section>;
 
-  const [{ data: profile }, { count: knowledgeCount }] = await Promise.all([
+  const [
+    { data: profile },
+    { count: knowledgeCount },
+    { data: channelConnection, error: channelError },
+    { data: assistant, error: assistantError },
+    { count: conversationCount, error: conversationError },
+  ] = await Promise.all([
     supabase.from("business_profiles").select("business_name, category, description, location, business_hours").eq("workspace_id", workspace.id).maybeSingle(),
     supabase.from("knowledge_sources").select("id", { count: "exact", head: true }).eq("workspace_id", workspace.id),
+    supabase.from("channel_connections").select("status, coexistence_confirmed, updated_at").eq("workspace_id", workspace.id).eq("provider", "ycloud").eq("channel", "whatsapp").order("updated_at", { ascending: false }).limit(1).maybeSingle(),
+    supabase.from("assistants").select("is_enabled").eq("workspace_id", workspace.id).maybeSingle(),
+    supabase.from("conversations").select("id", { count: "exact", head: true }).eq("workspace_id", workspace.id),
   ]);
   const profileFields = [profile?.business_name, profile?.category, profile?.description, profile?.location, profile?.business_hours];
   const completedFields = profileFields.filter(value => Boolean(value?.trim())).length;
   const completion = Math.round((completedFields / profileFields.length) * 100);
   const businessName = profile?.business_name || workspace.name;
 
+  const channelStatus = channelError
+    ? "No disponible"
+    : channelConnection?.status === "connected"
+      ? channelConnection.coexistence_confirmed ? "Conectado · coexistencia confirmada" : "Conectado · validar coexistencia"
+      : channelConnection?.status === "pending"
+        ? "En proceso"
+        : channelConnection?.status === "action_required"
+          ? "Requiere atención"
+          : channelConnection?.status === "error"
+            ? "Error de conexión"
+            : "Sin conectar";
+  const channelTone = channelError ? "slate" : channelConnection?.status === "connected" ? "emerald" : "amber";
+  const assistantStatus = assistantError
+    ? "No disponible"
+    : assistant?.is_enabled ? "Activado" : assistant ? "Desactivado" : "Sin configurar";
+
   const modules = [
-    { eyebrow: "CANALES", title: "WhatsApp Business", description: "Prepara la conexión y revisa los requisitos de coexistencia antes de vincular tu número.", status: "Pendiente", href: "/app/channels", action: "Configurar canal", icon: "◉", tone: "amber" },
+    { eyebrow: "CANALES", title: "WhatsApp Business", description: channelConnection?.status === "connected" ? "La cuenta está vinculada. Revisa la coexistencia y completa las pruebas antes de activar automatizaciones." : "Conecta la cuenta del negocio y revisa los requisitos de coexistencia con WhatsApp Business.", status: channelStatus, href: "/app/channels", action: "Revisar canal", icon: "◉", tone: channelTone },
     { eyebrow: "CONTENIDO", title: "Base de conocimiento", description: "Centraliza productos, políticas, envíos y respuestas frecuentes de tu negocio.", status: `${knowledgeCount ?? 0} documentos`, href: "/app/knowledge", action: "Gestionar contenido", icon: "▤", tone: "cyan" },
-    { eyebrow: "AUTOMATIZACIÓN", title: "Asistente del negocio", description: "Configura el tono, las instrucciones y los criterios de derivación a una persona.", status: "Configuración", href: "/app/assistant", action: "Configurar asistente", icon: "✳", tone: "slate" },
-    { eyebrow: "ATENCIÓN", title: "Conversaciones", description: "Organiza las conversaciones registradas, revisa su estado y asigna responsables.", status: "Bandeja", href: "/app/inbox", action: "Abrir bandeja", icon: "◌", tone: "slate" },
+    { eyebrow: "AUTOMATIZACIÓN", title: "Asistente del negocio", description: "Configura el tono, las instrucciones y los criterios de derivación a una persona.", status: assistantStatus, href: "/app/assistant", action: "Configurar asistente", icon: "✳", tone: assistant?.is_enabled ? "emerald" : "slate" },
+    { eyebrow: "ATENCIÓN", title: "Conversaciones", description: "Consulta y organiza las conversaciones registradas en tu espacio de trabajo.", status: conversationError ? "No disponible" : `${conversationCount ?? 0} conversaciones`, href: "/app/inbox", action: "Abrir bandeja", icon: "◌", tone: "slate" },
   ];
 
   return (
@@ -56,7 +81,7 @@ export default async function WorkspacePage() {
       <div className="mt-9 flex items-end justify-between gap-3"><div><p className="text-[10px] font-semibold tracking-[.2em] text-zinc-500">TU OPERACIÓN</p><h2 className="mt-2 text-lg font-semibold">Módulos del espacio</h2></div><span className="text-[10px] text-zinc-600">Estado actual</span></div>
       <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {modules.map((module) => <section key={module.title} className="group flex min-h-[235px] flex-col rounded-2xl border border-white/[.08] bg-[#091a2d] p-5 transition hover:-translate-y-0.5 hover:border-cyan-300/20 hover:bg-[#0d2238]">
-          <div className="flex items-center justify-between"><span className="text-[9px] font-semibold tracking-[.18em] text-zinc-500">{module.eyebrow}</span><span className={`rounded-full border px-2.5 py-1 text-[10px] ${module.tone === "amber" ? "border-amber-300/15 bg-amber-300/[.05] text-amber-200" : module.tone === "cyan" ? "border-cyan-300/15 bg-cyan-300/[.05] text-cyan-200" : "border-white/10 text-zinc-400"}`}>{module.status}</span></div>
+          <div className="flex items-center justify-between"><span className="text-[9px] font-semibold tracking-[.18em] text-zinc-500">{module.eyebrow}</span><span className={`rounded-full border px-2.5 py-1 text-[10px] ${module.tone === "amber" ? "border-amber-300/15 bg-amber-300/[.05] text-amber-200" : module.tone === "cyan" ? "border-cyan-300/15 bg-cyan-300/[.05] text-cyan-200" : module.tone === "emerald" ? "border-emerald-300/15 bg-emerald-300/[.05] text-emerald-200" : "border-white/10 text-zinc-400"}`}>{module.status}</span></div>
           <div className="mt-5 flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[.035] text-lg text-cyan-200">{module.icon}</span><h3 className="text-sm font-semibold">{module.title}</h3></div>
           <p className="mt-4 flex-1 text-xs leading-6 text-zinc-500">{module.description}</p>
           <Link href={module.href} className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-cyan-300 transition group-hover:text-cyan-200">{module.action} <span aria-hidden="true">→</span></Link>
