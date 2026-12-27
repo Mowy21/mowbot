@@ -137,10 +137,6 @@ export default function LoginPage() {
         <section className="relative flex min-h-[690px] flex-col overflow-hidden rounded-[1.65rem] border border-cyan-300/35 bg-gradient-to-br from-[#06345d] via-[#061a38] to-[#03132c] px-7 py-8 shadow-[0_25px_90px_rgba(0,105,220,.2)] sm:px-10 sm:py-10 lg:px-11 lg:py-9">
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-cyan-400/20 blur-[90px]" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 h-[26rem] w-[26rem] rounded-full bg-blue-600/25 blur-[90px]" />
-          <div className="relative z-10 flex items-center gap-4">
-            <img src="/mowbot-logo.svg" alt="" className="h-[4.2rem] w-auto sm:h-[5.4rem]" />
-            <div><p className="text-3xl font-black tracking-tight text-white sm:text-4xl">MowBot</p><p className="text-sm tracking-[.22em] text-blue-100/80 sm:text-base">Business OS</p></div>
-          </div>
           <div className="relative z-10 mt-7 max-w-[420px]">
             <h1 className="text-4xl font-black italic leading-[1.04] tracking-[-.045em] text-white sm:text-[3.25rem]">Tu negocio<br/>más inteligente<br/><span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">con IA</span></h1>
             <div className="mt-2 h-1.5 w-36 -rotate-6 rounded-full bg-gradient-to-r from-cyan-300 to-blue-500 shadow-[0_0_18px_rgba(0,210,255,.65)]" />
@@ -158,12 +154,6 @@ export default function LoginPage() {
                 <div><p className="text-sm font-bold text-white">{title}</p><p className="text-xs text-blue-100/75">{detail}</p></div>
               </div>
             ))}
-          </div>
-          <div className="pointer-events-none absolute bottom-0 right-[-1.5rem] z-10 w-[68%] max-w-[560px] sm:right-[-.5rem] sm:w-[65%] lg:w-[67%]">
-            <img src="/mowbot-otter.svg" alt="Nutria, mascota de MowBot" className="h-auto w-full drop-shadow-[0_22px_42px_rgba(0,195,255,.34)]" />
-          </div>
-          <div className="relative z-20 mt-auto flex max-w-[92%] items-center gap-3 rounded-full border border-cyan-300/40 bg-[#06345b]/90 px-4 py-3 shadow-[0_0_28px_rgba(0,190,255,.16)] backdrop-blur">
-            <span className="text-lg">🚀</span><p className="text-xs font-semibold text-white sm:text-sm">Únete a miles de negocios que ya confían en MowBot</p><span className="ml-auto grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 text-lg text-[#03172c]">›</span>
           </div>
         </section>
 
