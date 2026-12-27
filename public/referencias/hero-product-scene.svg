@@ -52,11 +52,12 @@
  <path d="M120 24h100a18 18 0 0 1 18 18v7H102v-7a18 18 0 0 1 18-18Z" fill="#030C17"/>
  <circle cx="208" cy="36" r="4" fill="#203F58"/>
  <text x="47" y="83" fill="#F2FBFF" font-family="Arial,sans-serif" font-size="18" font-weight="700">MowBot</text>
+ <g opacity=".85"><circle cx="270" cy="78" r="3" fill="#6DEAFF"/><circle cx="282" cy="78" r="3" fill="#4A9DFF"/><circle cx="294" cy="78" r="3" fill="#6DEAFF"/></g>
  <circle cx="55" cy="115" r="19" fill="#0D4969" stroke="#44DFF8" stroke-opacity=".8"/>
  <path d="M47 116c4-8 12-8 16 0M48 123h14" stroke="#75EDFF" stroke-width="2.5" stroke-linecap="round"/>
  <text x="83" y="112" fill="#F4FBFF" font-family="Arial,sans-serif" font-size="13" font-weight="700">Asistente MowBot</text>
- <circle cx="84" cy="128" r="3.5" fill="#42E3CB"/>
- <text x="94" y="132" fill="#72C9D6" font-family="Arial,sans-serif" font-size="10">En línea</text>
+ <circle cx="84" cy="128" r="3.5" fill="#55E9FF"/>
+ <text x="94" y="132" fill="#9BEFFF" font-family="Arial,sans-serif" font-size="10">En línea</text>
  <path d="M39 151h262" stroke="#8CB6D1" stroke-opacity=".16"/>
  <rect x="39" y="174" width="220" height="91" rx="19" fill="url(#bubble)" stroke="#4ABDE2" stroke-opacity=".25"/>
  <text x="56" y="202" fill="#E8F8FF" font-family="Arial,sans-serif" font-size="13">¡Hola! Bienvenido(a) 👋</text>
