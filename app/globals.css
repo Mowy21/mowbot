@@ -41,3 +41,9 @@ select.field-input { color-scheme:dark; }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } .loading-shimmer { animation:none; } }
 
 @media (prefers-reduced-motion:no-preference) { html:focus-within { scroll-behavior:smooth; } }
+
+@media (prefers-reduced-motion:no-preference) {
+  .mowbot-float { display:inline-block; transform-origin:center; animation:mowbot-float 4.2s ease-in-out infinite; }
+  .mowbot-float:nth-child(3n) { animation-delay:-1.4s; }
+}
+@keyframes mowbot-float { 0%,100% { transform:translateY(0) rotate(-3deg); } 50% { transform:translateY(-6px) rotate(3deg); } }
