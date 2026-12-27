@@ -26,27 +26,13 @@ export default async function WorkspaceLayout({ children }: Readonly<{ children:
 
   return (
     <div className="min-h-screen text-zinc-100 lg:grid lg:grid-cols-[276px_minmax(0,1fr)]">
-      <aside className="relative border-b border-white/[.08] bg-[#0a111b]/95 px-4 py-5 backdrop-blur-2xl lg:sticky lg:top-0 lg:flex lg:h-screen lg:min-h-screen lg:flex-col lg:border-b-0 lg:border-r lg:border-white/[.08] lg:px-5 lg:py-7">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_at_top,rgba(20,184,166,.17),transparent_68%)]" />
-        <Link href="/app" className="relative flex items-center gap-3 px-2">
-          <img src="/mowbot-logo.svg" alt="MowBot Business OS" className="h-11 w-auto" />
-        </Link>
-        <div className="relative mt-8 overflow-hidden rounded-2xl border border-cyan-300/15 bg-gradient-to-br from-cyan-300/[.10] via-white/[.035] to-blue-400/[.04] p-4 shadow-[0_12px_40px_rgba(0,0,0,.16)]">
-          <div className="flex items-center justify-between"><p className="text-[9px] font-bold uppercase tracking-[.2em] text-cyan-200/75">Espacio activo</p><span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(190,242,100,.8)]" /></div>
-          <p className="mt-2 truncate text-sm font-bold text-white">{workspace.name}</p>
-          <p className="mt-1 truncate font-mono text-[10px] text-slate-400">{workspace.slug}</p>
-        </div>
-        <div className="relative mt-8"><p className="mb-3 px-3 text-[9px] font-bold uppercase tracking-[.22em] text-slate-600">Tu espacio</p><AppNavigation /></div>
-        <div className="relative mt-6 overflow-hidden rounded-2xl border border-blue-300/10 bg-gradient-to-br from-blue-400/[.09] to-cyan-300/[.04] p-4 lg:mt-auto">
-          <div className="absolute -right-7 -top-8 h-24 w-24 rounded-full bg-cyan-300/10 blur-2xl" />
-          <div className="relative flex items-center gap-2"><span className="flex h-6 w-6 items-center justify-center rounded-lg bg-cyan-300/10 text-xs text-cyan-200">✦</span><p className="text-xs font-semibold text-slate-100">Centro de operaciones</p></div>
-          <p className="relative mt-2 text-[11px] leading-5 text-slate-400">Tu negocio, tus canales y tu equipo en un solo lugar.</p>
-        </div>
-        <div className="relative mt-5 flex items-center justify-between border-t border-white/[.08] pt-4">
-          <div><p className="text-xs font-semibold text-slate-200">Tu acceso</p><p className="mt-1 text-[10px] capitalize text-slate-500">{membership.role}</p></div>
-          <form action={signOut}><button type="submit" className="rounded-xl border border-white/10 bg-white/[.025] px-3 py-2 text-[11px] font-medium text-slate-400 hover:border-cyan-300/25 hover:bg-cyan-300/[.06] hover:text-cyan-100">Cerrar sesión</button></form>
-        </div>
-      </aside>
+      <div className="relative min-h-[auto] border-b border-white/[.08] lg:sticky lg:top-0 lg:h-screen lg:min-h-screen">
+        <AppNavigation
+          workspaceName={workspace.name}
+          role={membership.role}
+          signOutAction={signOut}
+        />
+      </div>
       <div className="min-w-0">
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-white/[.07] bg-[#080d15]/80 px-5 backdrop-blur-2xl sm:px-8">
           <div className="flex min-w-0 items-center gap-3"><span className="hidden h-7 w-1 rounded-full bg-gradient-to-b from-cyan-300 to-blue-500 sm:block" /><p className="truncate text-[11px] font-medium tracking-wide text-slate-500">PANEL DE CONTROL <span className="mx-2 text-slate-700">/</span> <span className="text-slate-200">{workspace.name}</span></p></div>
