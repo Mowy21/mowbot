@@ -25,15 +25,6 @@ import {
   Zap,
 } from "lucide-react";
 
-const ASSETS = {
-  rail: "/referencias/mowy-rail-strip.jpg",
-  twins: "/referencias/mowy-twins.jpg",
-  corner: "/referencias/mowy-corner.jpg",
-  feature: ["/referencias/mowy-note.jpg", "/referencias/mowy-stars.jpg", "/referencias/mowy-wave.jpg", "/referencias/mowy-shield.jpg", "/referencias/mowy-perch.jpg"],
-  steps: ["/referencias/mowy-wave.jpg", "/referencias/mowy-note.jpg", "/referencias/mowy-cheer.jpg"],
-  plans: ["/referencias/mowy-perch.jpg", "/referencias/mowy-crown.jpg", "/referencias/mowy-shield.jpg"],
-} as const;
-
 type MowyMoodId = "atenta" | "rapida" | "cuidada";
 type ScenarioKey = "catalogo" | "envios" | "humano";
 
@@ -232,21 +223,16 @@ function MowyBadge({
   );
 }
 
-function SectionBorderRail({ src }: { src: string }) {
-  return (
-    <div aria-hidden="true" className="mx-auto -mb-3 w-full max-w-5xl overflow-hidden rounded-t-3xl border-x border-t border-cyan-300/25 bg-[#061426]/90 px-3 pt-2">
-      <img src={src} alt="" className="h-14 w-full rounded-t-2xl object-cover object-bottom opacity-95 sm:h-16" />
-    </div>
-  );
-}
-
-function CardCornerTrim({ src }: { src: string }) {
+function MiniMowy({ src, className = "h-8 w-8" }: { src: string; className?: string }) {
   return (
     <img
       src={src}
       alt=""
       aria-hidden="true"
-      className="pointer-events-none absolute -right-2 -top-2 h-12 w-12 rounded-tl-2xl rounded-br-3xl border border-cyan-300/40 object-cover opacity-90 shadow-[0_0_18px_rgba(34,211,238,.25)]"
+      onError={(e) => {
+        e.currentTarget.src = "/referencias/mowy-atenta.jpeg";
+      }}
+      className={`shrink-0 rounded-xl border border-cyan-300/30 bg-[#071525] object-cover ${className}`}
     />
   );
 }
@@ -668,7 +654,6 @@ export default function HomePage() {
                   key={f.title}
                   className="relative overflow-visible rounded-2xl border border-cyan-300/15 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-5 pt-8 transition duration-200 hover:-translate-y-1 hover:border-cyan-300/45 hover:shadow-[0_18px_44px_-14px_rgba(34,211,238,0.28)]"
                 >
-                  <CardCornerTrim src={ASSETS.feature[i]} />
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400/15 text-cyan-300">
                     <Icon size={20} />
                   </div>
@@ -684,7 +669,7 @@ export default function HomePage() {
 
           <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-cyan-300/20 bg-[#061426]/85 p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
-              <img src="/referencias/mowy-mini.jpg" alt="" className="h-9 w-9 rounded-xl border border-cyan-300/30 object-cover" />
+              <MiniMowy src="/referencias/mowy-note.jpg" className="h-9 w-9" />
               <p className="text-xs text-slate-300 sm:text-sm">Los flujos no se activan solos: tú decides cuándo probarlos y cuándo derivar.</p>
             </div>
             <a href="#mowy" className="text-xs font-bold text-cyan-300 hover:underline">Ver modos de Mowy</a>
@@ -787,11 +772,13 @@ export default function HomePage() {
 
       {/* Steps */}
       <section id="como-funciona" className="py-16 sm:py-20">
-        <SectionBorderRail src={ASSETS.twins} />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center gap-3">
             <MowyBadge src="/referencias/mowy-cheer.jpg" className="h-14 w-14 sm:h-16 sm:w-16" />
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Puesta en marcha</p>
+            <div className="flex items-center gap-2">
+              <MiniMowy src="/referencias/mowy-cheer.jpg" className="h-8 w-8" />
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Puesta en marcha</p>
+            </div>
             <h2 className="text-3xl font-bold text-white sm:text-4xl">Listo en 3 pasos</h2>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -802,7 +789,6 @@ export default function HomePage() {
                   key={st.num}
                   className="relative overflow-visible rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-6 pt-9 backdrop-blur-xl"
                 >
-                  <CardCornerTrim src={ASSETS.steps[i]} />
                   <div className="flex items-center justify-between">
                     <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-400/15 text-sm font-bold text-cyan-300">
                       {st.num}
@@ -823,13 +809,15 @@ export default function HomePage() {
 
       {/* Plans */}
       <section id="planes" className="border-y border-white/10 bg-[#081120]/40 py-16 sm:py-24">
-        <SectionBorderRail src={ASSETS.rail} />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="flex items-center gap-3.5">
               <MowyBadge src="/referencias/mowy-crown.jpg" className="h-12 w-12 sm:h-14 sm:w-14" />
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Planes y capacidad</p>
+                <div className="flex items-center gap-2">
+                  <MiniMowy src="/referencias/mowy-crown.jpg" className="h-8 w-8" />
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Planes y capacidad</p>
+                </div>
                 <h2 className="mt-1 text-3xl font-bold text-white sm:text-4xl">Personalización y orden de procesos en cada nivel</h2>
               </div>
             </div>
@@ -838,7 +826,6 @@ export default function HomePage() {
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-7 pt-10 backdrop-blur-xl">
-              <CardCornerTrim src={ASSETS.plans[0]} />
 
               <div>
                 <div className="flex items-center justify-between">
@@ -872,7 +859,6 @@ export default function HomePage() {
             </div>
 
             <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/50 bg-gradient-to-b from-cyan-400/15 to-[#081120] p-7 pt-10 shadow-2xl shadow-cyan-500/10">
-              <CardCornerTrim src={ASSETS.plans[1]} />
 
 
               <div>
@@ -908,7 +894,6 @@ export default function HomePage() {
             </div>
 
             <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-7 pt-9 backdrop-blur-xl">
-              <CardCornerTrim src={ASSETS.plans[2]} />
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-xl font-bold text-white">Profesional</h3>
