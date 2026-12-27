@@ -192,11 +192,18 @@ function Brand() {
   );
 }
 
+const productPillars = [
+  { tag: "CANALES", title: "Coexistencia bajo tu control", desc: "Prepara la incorporación de WhatsApp Business y revisa el estado de cada línea sin perder el historial.", badge: "Configuración guiada" },
+  { tag: "CONTEXTO", title: "Respuestas basadas en tu configuración", desc: "Conecta catálogo, políticas y criterios de atención para que el asistente responda dentro de tus límites.", badge: "Revisión humana" },
+  { tag: "OPERACIÓN", title: "Derivación limpia a tu equipo", desc: "Cede el turno a una persona cuando el caso lo requiera, manteniendo el contexto visible para todos.", badge: "Trazabilidad" },
+];
+
 export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [mowyMood, setMowyMood] = useState<MowyMoodId>("atenta");
   const [mowyPulse, setMowyPulse] = useState(false);
+  const [activePillar, setActivePillar] = useState(0);
   const [flowActive, setFlowActive] = useState(false);
   const [activeScenario, setActiveScenario] = useState<ScenarioKey>("catalogo");
   const [activeConvIdx, setActiveConvIdx] = useState(0);
@@ -302,6 +309,12 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen overflow-x-clip bg-[#040914] text-slate-100 antialiased selection:bg-cyan-400/25 selection:text-cyan-200">
+      <style jsx global>{`
+        @keyframes mowFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+        @keyframes mowPulseRing { 0%, 100% { opacity: 0.45; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.04); } }
+        .mow-float { animation: mowFloat 5.5s ease-in-out infinite; }
+        .mow-ring { animation: mowPulseRing 4.2s ease-in-out infinite; }
+      `}</style>
       {/* Toast */}
       {toastMessage && (
         <div
@@ -555,75 +568,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="relative rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/85 to-[#081120]/95 p-5 shadow-2xl backdrop-blur-xl">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-cyan-300/30 bg-[#071525]">
-                      <img
-                        src="/referencias/mowy-atenta.jpeg"
-                        alt="Mowy, nutria mascota oficial de MowBot"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                    <div>
-                      <p className="text-sm font-bold text-white">Mowy · Aliado Digital</p>
-                      <p className="text-xs text-cyan-300">En línea · Base de conocimiento activa</p>
-                    </div>
-                  </div>
-                  <span className="rounded-full border border-cyan-300/25 bg-cyan-400/10 px-2.5 py-1 text-[11px] font-semibold text-cyan-200">
-                    OS v2.4
-                  </span>
-                </div>
-
-                <div className="mt-4 space-y-3 text-xs">
-                  <div className="max-w-[88%] rounded-2xl rounded-tl-sm border border-white/10 bg-[#040914]/80 p-3 text-slate-200">
-                    ¡Hola! ¿En qué te ayudo hoy? Puedo responder con tu catálogo y políticas.
-                  </div>
-                  <div className="ml-auto max-w-[82%] rounded-2xl rounded-tr-sm bg-gradient-to-r from-cyan-400 to-sky-400 p-3 font-medium text-slate-950">
-                    ¿Cuántos números de WhatsApp incluye el plan Crecimiento?
-                  </div>
-                  <div className="max-w-[92%] rounded-2xl rounded-tl-sm border border-cyan-300/20 bg-cyan-400/10 p-3 text-cyan-50">
-                    Cada nivel amplía la personalización y el orden de procesos; en capacidad de conexión, Inicial
-                    incluye 1 número de WhatsApp, Crecimiento 2 y Profesional 3.
-                  </div>
-                </div>
-
-                <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-4 text-center">
-                  <div className="rounded-xl bg-white/5 p-2.5">
-                    <p className="text-base font-bold text-white">1–3</p>
-                    <p className="text-[10px] text-slate-400">Números WA</p>
-                  </div>
-                  <div className="rounded-xl bg-white/5 p-2.5">
-                    <p className="text-base font-bold text-cyan-300">7 días</p>
-                    <p className="text-[10px] text-slate-400">Prueba Inicial</p>
-                  </div>
-                  <div className="rounded-xl bg-white/5 p-2.5">
-                    <p className="text-base font-bold text-white">100%</p>
-                    <p className="text-[10px] text-slate-400">Derivación</p>
-                  </div>
-                </div>
-
-                <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-cyan-300/20 bg-[#040914]/75 p-3">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-[#071525]">
-                      <img
-                        src="/referencias/mowy-atenta.jpeg"
-                        alt="Mowy nutria oficial"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <span className="inline-block rounded border border-white/20 bg-white/10 px-2 py-0.5 text-xs font-bold tracking-wider text-white">
-                        Mowy
-                      </span>
-                      <p className="mt-1 truncate text-xs text-slate-300">Nutria · Aliado Digital</p>
-                    </div>
-                  </div>
-                  <span className="shrink-0 rounded-full border border-cyan-300/25 bg-cyan-400/10 px-2.5 py-1 text-[10px] font-semibold text-cyan-200">
-                    Oficial
-                  </span>
-                </div>
+            <div className="relative flex min-h-[420px] items-center justify-center lg:col-span-5">
+              <div className="mow-ring pointer-events-none absolute left-1/2 top-1/2 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-300/25 shadow-[0_0_56px_rgba(34,211,238,.2)] sm:h-[370px] sm:w-[370px] lg:h-[390px] lg:w-[390px]" />
+              <div className="mow-float relative z-10 flex h-[340px] w-[340px] items-center justify-center overflow-hidden rounded-full border border-cyan-300/25 bg-gradient-to-b from-cyan-400/15 via-[#081b31] to-[#040914] p-2 shadow-[0_24px_60px_rgba(34,211,238,.25)] sm:h-[400px] sm:w-[400px] lg:h-[420px] lg:w-[420px]">
+                <img src="/referencias/mowy-atenta.jpeg" alt="Mascota oficial de MowBot" className="h-full w-full rounded-full object-cover" />
               </div>
             </div>
           </div>
@@ -746,113 +694,30 @@ export default function HomePage() {
       </section>
 
       {/* Interactive Product Workspace */}
-      <section id="producto" className="border-y border-white/10 bg-[#081120]/50 py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
-                Centro de atención interactivo
-              </p>
-              <h2 className="mt-2 text-3xl font-bold text-white sm:text-4xl">Prueba cómo responde MowBot</h2>
-            </div>
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Escenarios de prueba">
-              {(Object.keys(scenarios) as ScenarioKey[]).map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => handleScenario(key)}
-                  className={
-                    activeScenario === key
-                      ? "rounded-xl border border-cyan-300/50 bg-cyan-400/15 px-4 py-2 text-xs font-bold text-cyan-200"
-                      : "rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 hover:border-cyan-300/30"
-                  }
-                >
-                  {scenarios[key].label}
-                </button>
-              ))}
-            </div>
+      <section id="producto" className="relative z-10 mx-auto mt-10 max-w-[1500px] rounded-[30px] border border-blue-200/15 bg-gradient-to-br from-[#0b2944] via-[#081d34] to-[#061426] px-5 pb-12 pt-12 shadow-[0_22px_65px_rgba(0,0,0,.28)] sm:px-8 sm:pt-14 lg:px-12">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/[.07] px-3 py-2 text-[10px] font-bold tracking-[.18em] text-cyan-200"><Sparkles size={14} /> ASÍ SE VE MOWBOT</p>
+            <h2 className="mt-4 text-3xl font-black leading-tight sm:text-4xl lg:text-5xl">Cada conversación, con el <span className="text-cyan-300">contexto de tu negocio.</span></h2>
           </div>
-
-          <div className="mt-8 grid overflow-hidden rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/85 to-[#081120]/95 backdrop-blur-xl lg:grid-cols-12">
-            <aside className="border-b border-white/10 bg-[#040914]/70 p-4 lg:col-span-4 lg:border-b-0 lg:border-r">
-              <p className="px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                Conversaciones activas
-              </p>
-              <div className="mt-3 space-y-2">
-                {conversations.map((conv, idx) => (
-                  <button
-                    key={conv.title}
-                    type="button"
-                    onClick={() => setActiveConvIdx(idx)}
-                    className={
-                      idx === activeConvIdx
-                        ? "w-full rounded-2xl border border-cyan-300/30 bg-cyan-400/10 p-3.5 text-left transition"
-                        : "w-full rounded-2xl border border-white/10 bg-white/[0.02] p-3.5 text-left transition hover:border-white/25"
-                    }
-                  >
-                    <div className="flex items-center justify-between text-xs font-bold text-white">
-                      <span>{conv.title}</span>
-                      <span className="text-[10px] text-cyan-300">{handedOff[idx] ? "Humano" : conv.badge}</span>
-                    </div>
-                    <p className="mt-1 text-xs text-slate-400">{conv.meta}</p>
-                  </button>
-                ))}
-              </div>
-            </aside>
-
-            <div className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-8">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-                  <div>
-                    <h3 className="text-base font-bold text-white">{currentConv.title}</h3>
-                    <p className="text-xs text-slate-400">
-                      {handedOff[activeConvIdx]
-                        ? "Canal: WhatsApp Business · Estado: Derivada a asesor humano"
-                        : currentConv.meta}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleHandoff}
-                    className="rounded-xl border border-amber-300/30 bg-amber-400/10 px-3.5 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-400/20"
-                  >
-                    Derivar a persona
-                  </button>
-                </div>
-
-                <div className="mt-5 space-y-3">
-                  {currentConv.messages.map((m, i) => (
-                    <div
-                      key={`${i}-${m.from}`}
-                      className={
-                        m.from === "client"
-                          ? "ml-auto max-w-[82%] rounded-2xl rounded-tr-sm bg-gradient-to-r from-cyan-400 to-sky-400 px-4 py-2.5 text-xs font-medium text-slate-950"
-                          : "max-w-[88%] rounded-2xl rounded-tl-sm border border-white/10 bg-[#040914]/90 px-4 py-2.5 text-xs text-slate-200"
-                      }
-                    >
-                      {m.text}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <form onSubmit={handleSendMessage} className="mt-6 flex gap-2">
-                <input
-                  type="text"
-                  value={chatInput}
-                  onChange={(e) => setChatInput(e.target.value)}
-                  placeholder="Escribe una pregunta (ej. prueba gratis, planes, soporte)..."
-                  className="flex-1 rounded-xl border border-white/15 bg-[#040914]/90 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-300 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"
-                >
-                  <Send size={16} /> Enviar
-                </button>
-              </form>
-            </div>
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Pilares del producto">
+            {productPillars.map((pillar, idx) => (
+              <button key={pillar.tag} type="button" onClick={() => setActivePillar(idx)} className={activePillar === idx ? "rounded-xl border border-cyan-300/60 bg-cyan-400/20 px-4 py-2 text-xs font-bold text-cyan-100 shadow-[0_0_22px_rgba(34,211,238,.25)] transition" : "rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-300 transition hover:border-cyan-300/40"}>{pillar.tag}</button>
+            ))}
           </div>
+        </div>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {productPillars.map((pillar, idx) => (
+            <button key={pillar.title} type="button" onClick={() => setActivePillar(idx)} className={`group rounded-3xl border p-6 text-left transition duration-300 hover:-translate-y-1 ${idx === activePillar ? "border-cyan-300/60 bg-gradient-to-b from-cyan-400/15 to-[#071525] shadow-[0_18px_50px_rgba(34,211,238,.22)]" : "border-white/10 bg-[#071525]/80 hover:border-cyan-300/35"}`}>
+              <div className="flex items-center justify-between text-[11px] font-bold tracking-wider text-cyan-300"><span>{pillar.tag}</span><span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] text-slate-200">{pillar.badge}</span></div>
+              <h3 className="mt-4 text-lg font-bold text-white">{pillar.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">{pillar.desc}</p>
+            </button>
+          ))}
+        </div>
+        <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-cyan-300/20 bg-[#061426]/85 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div><p className="text-xs font-bold uppercase tracking-wider text-cyan-300">Enfoque seleccionado · {productPillars[activePillar].tag}</p><p className="mt-1 text-sm text-slate-200">{productPillars[activePillar].title}</p></div>
+          <Link href="/login" className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 px-5 py-2.5 text-xs font-extrabold text-slate-950 transition hover:brightness-110">Explorar MowBot <ArrowRight size={15} /></Link>
         </div>
       </section>
 
