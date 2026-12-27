@@ -188,9 +188,15 @@ export default function LoginPage() {
                 <div className="flex items-center gap-2 text-cyan-200"><MessageCircle size={15}/><span className="text-[9px] font-bold">Siempre conectado</span></div>
                 <p className="mt-1.5 text-[9px] leading-4 text-slate-300">Conversaciones y tareas, en un mismo espacio.</p>
               </div>
-              <div className="absolute bottom-[5%] right-[8%] z-20 rounded-2xl border border-cyan-200/30 bg-gradient-to-br from-[#0d3450]/95 via-[#09243d]/95 to-[#07182d]/95 px-4 py-3 text-center shadow-[0_12px_35px_rgba(0,0,0,.4),0_0_24px_rgba(34,211,238,.1)] backdrop-blur-xl sm:right-[12%]">
-                <p className="bg-gradient-to-r from-cyan-200 via-white to-blue-200 bg-clip-text text-sm font-black tracking-wide text-transparent sm:text-base">¡Hola, soy Mowy!</p>
-                <p className="mt-1 text-[9px] font-medium tracking-[.12em] text-cyan-100/75 sm:text-[10px]">TU ALIADO DIGITAL</p>
+              <div aria-label="Identificación de Mowy" className="pointer-events-none absolute left-1/2 top-[1%] z-30 flex -translate-x-1/2 flex-col items-center">
+                <span className="h-5 w-1 rounded-full bg-gradient-to-b from-cyan-100/80 to-cyan-400/70 shadow-[0_0_12px_rgba(34,211,238,.35)]"/>
+                <div className="relative flex min-w-[154px] items-center justify-center gap-2 rounded-xl border border-cyan-100/55 bg-gradient-to-b from-[#1b4665] via-[#0d2b48] to-[#071a30] px-4 py-2 shadow-[0_10px_28px_rgba(0,0,0,.45),0_0_24px_rgba(34,211,238,.22)] ring-1 ring-white/10">
+                  <span className="absolute left-2 top-1.5 h-1.5 w-1.5 rounded-full border border-cyan-100/60"/>
+                  <span className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full border border-cyan-100/60"/>
+                  <span className="text-lg font-black italic leading-none tracking-wide text-white drop-shadow-[0_2px_8px_rgba(34,211,238,.45)]">Mowy</span>
+                  <span className="h-5 w-px bg-cyan-200/35"/>
+                  <span className="text-[7px] font-extrabold uppercase leading-[1.35] tracking-[.13em] text-cyan-100">Tu aliado<br/>digital</span>
+                </div>
               </div>
             </div>
           </div>
