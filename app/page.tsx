@@ -223,6 +223,28 @@ function MowyBadge({
   );
 }
 
+function OtterPerch({
+  src,
+  align = "right",
+}: {
+  src: string;
+  align?: "left" | "right";
+}) {
+  return (
+    <img
+      src={src}
+      alt=""
+      aria-hidden="true"
+      onError={(e) => {
+        e.currentTarget.src = "/referencias/mowy-atenta.jpeg";
+      }}
+      className={`mow-float pointer-events-none absolute -top-6 z-20 h-12 w-12 rounded-2xl border border-cyan-300/45 bg-[#071525] object-cover shadow-[0_8px_22px_rgba(34,211,238,.3)] sm:-top-7 sm:h-14 sm:w-14 ${
+        align === "left" ? "left-4 -rotate-6" : "right-4 rotate-6"
+      }`}
+    />
+  );
+}
+
 function Brand() {
   return (
     <img
@@ -805,7 +827,11 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            <div className="flex flex-col justify-between rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-7 backdrop-blur-xl">
+            <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-7 pt-9 backdrop-blur-xl">
+              <OtterPerch src="/referencias/mowy-crown.jpg" align="right" />
+
+              <OtterPerch src="/referencias/mowy-crown.jpg" align="right" />
+
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-xl font-bold text-white">Inicial</h3>
@@ -837,7 +863,9 @@ export default function HomePage() {
               </button>
             </div>
 
-            <div className="flex flex-col justify-between rounded-3xl border border-cyan-300/50 bg-gradient-to-b from-cyan-400/15 to-[#081120] p-7 shadow-2xl shadow-cyan-500/10">
+            <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/50 bg-gradient-to-b from-cyan-400/15 to-[#081120] p-7 pt-9 shadow-2xl shadow-cyan-500/10">
+              <OtterPerch src="/referencias/mowy-crown.jpg" align="left" />
+
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-xl font-bold text-white">Crecimiento</h3>
@@ -870,7 +898,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="flex flex-col justify-between rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-7 backdrop-blur-xl">
+            <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-7 pt-9 backdrop-blur-xl">
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-xl font-bold text-white">Profesional</h3>
