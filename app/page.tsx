@@ -62,10 +62,14 @@ export default function HomePage() {
         {menuOpen&&<nav id="menu-movil" className="grid gap-1 border-t border-cyan-200/15 bg-[#06172a] p-4 xl:hidden"><a onClick={()=>setMenuOpen(false)} href="#inicio" className="rounded-xl px-4 py-3 text-sm">Inicio</a><a onClick={()=>setMenuOpen(false)} href="#funciones" className="rounded-xl px-4 py-3 text-sm">Características</a><a onClick={()=>setMenuOpen(false)} href="#producto" className="rounded-xl px-4 py-3 text-sm">Producto</a><a onClick={()=>setMenuOpen(false)} href="#planes" className="rounded-xl px-4 py-3 text-sm">Planes</a><a onClick={()=>setMenuOpen(false)} href="#soporte" className="rounded-xl px-4 py-3 text-sm">Soporte</a><a onClick={()=>setMenuOpen(false)} href="#contacto" className="rounded-xl px-4 py-3 text-sm">Contacto</a><Link href="/login" className="mt-2 rounded-full bg-cyan-400 px-4 py-3 text-center text-sm font-bold text-slate-950">Iniciar sesión</Link></nav>}
       </header>
 
-      <section id="inicio" className="relative z-10 mx-auto block min-h-[650px] max-w-[1700px] px-4 py-8 sm:px-8 lg:min-h-[760px] lg:px-10 lg:py-8 xl:px-14">
-        <div className="relative mx-auto grid min-h-[620px] w-full max-w-[1580px] grid-cols-1 items-center gap-5 py-5 sm:min-h-[740px] sm:gap-5 lg:min-h-[700px] lg:grid-cols-[.9fr_2.1fr_.9fr] lg:gap-8 lg:py-0 xl:min-h-[760px] xl:grid-cols-[.92fr_2.16fr_.92fr]">
+      <section id="inicio" className="relative z-10 mx-auto block min-h-[760px] max-w-[1800px] px-4 py-8 sm:px-8 lg:min-h-[calc(100vh-5rem)] lg:px-10 lg:py-5 xl:px-14">
+        <div className="relative z-20 mx-auto mb-1 flex max-w-4xl flex-col items-center text-center lg:mb-0">
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/35 bg-cyan-300/[.08] px-4 py-2 text-[10px] font-extrabold tracking-[.22em] text-cyan-100 shadow-[0_0_25px_rgba(34,211,238,.12)]"><Bot size={14}/> MOWBOT IA</span>
+          <h1 className="mt-3 text-[clamp(2.7rem,5vw,4.8rem)] font-black leading-none tracking-[-.065em] text-white">Mow<span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-blue-400 bg-clip-text text-transparent">Bot</span></h1>
+        </div>
+        <div className="relative mx-auto grid min-h-[650px] w-full max-w-[1660px] grid-cols-1 items-center gap-5 py-5 sm:min-h-[760px] sm:gap-5 lg:min-h-[850px] lg:grid-cols-[.88fr_1.8fr_.88fr] lg:gap-7 lg:py-0 xl:min-h-[980px] xl:grid-cols-[.9fr_1.9fr_.9fr] xl:gap-10">
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/[.10] blur-[90px]"/>
-          <div className="relative z-20 order-2 flex flex-col gap-3 sm:flex-row lg:order-1 lg:flex-col lg:justify-center">
+          <div className="relative z-20 order-2 flex flex-col gap-4 sm:flex-row lg:order-1 lg:flex-col lg:justify-center">
             <article className="group relative flex min-h-[112px] flex-1 items-center gap-4 overflow-hidden rounded-[22px] border border-cyan-200/25 bg-gradient-to-br from-[#123858]/95 via-[#0b2742]/95 to-[#071a30]/95 p-4 shadow-[0_18px_45px_rgba(0,0,0,.38)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-200/55 hover:shadow-[0_20px_55px_rgba(0,190,255,.13)] lg:rotate-[-2deg]">
               <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-cyan-300/10 blur-2xl"/>
               <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-cyan-200/25 bg-gradient-to-br from-cyan-300/25 to-blue-500/20 text-cyan-200 shadow-[inset_0_1px_0_rgba(255,255,255,.15)]"><MessageCircle size={23}/></div>
@@ -78,22 +82,21 @@ export default function HomePage() {
             </article>
           </div>
 
-          <div className="relative z-10 order-1 flex min-h-[500px] flex-col items-center justify-center sm:min-h-[610px] lg:order-2 lg:min-h-[700px] xl:min-h-[760px]">
+          <div className="relative z-10 order-1 flex min-h-[560px] flex-col items-center justify-center sm:min-h-[680px] lg:order-2 lg:min-h-[850px] xl:min-h-[980px]">
             <div className="absolute left-1/2 top-1/2 h-[82%] w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-300/15 shadow-[0_0_75px_rgba(34,211,238,.12),inset_0_0_55px_rgba(34,211,238,.05)]"/>
             <div className="absolute left-1/2 top-1/2 h-[68%] w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-cyan-300/15 via-blue-500/10 to-transparent blur-2xl"/>
             <div className="absolute left-[8%] top-[15%] grid h-9 w-9 place-items-center rounded-xl border border-cyan-200/30 bg-[#0b2944]/90 text-cyan-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><Sparkles size={17}/></div>
             <div className="absolute bottom-[17%] right-[7%] grid h-10 w-10 place-items-center rounded-xl border border-blue-200/30 bg-[#10294a]/90 text-blue-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><ShieldCheck size={18}/></div>
-            <div aria-label="Nombre de Mowy, tu aliado digital" className="pointer-events-none absolute left-1/2 top-[8%] z-30 flex -translate-x-1/2 flex-col items-center lg:top-[8%] lg:translate-x-[-50%] xl:top-[7%] xl:translate-x-[-50%]">
+            <div aria-label="Nombre de Mowy, tu aliado digital" className="pointer-events-none absolute left-1/2 top-[12%] z-30 flex -translate-x-1/2 flex-col items-center lg:top-[17%] lg:translate-x-[-50%] xl:top-[17%] xl:translate-x-[-50%]">
               <div className="flex flex-col items-center rounded-md border border-white/25 bg-[#080b12]/85 px-6 py-2.5 shadow-[0_5px_22px_rgba(0,0,0,.55)] ring-1 ring-black/40 backdrop-blur-sm lg:px-8 lg:py-3">
                 <span className="font-mono text-xl font-extrabold leading-none tracking-[.12em] text-white [text-shadow:2px_2px_0_#30343b,0_0_8px_rgba(255,255,255,.25)] lg:text-3xl">Mowy</span>
                 <span className="mt-1.5 font-mono text-[9px] font-semibold tracking-wide text-cyan-200 [text-shadow:1px_1px_0_#30343b] lg:mt-2 lg:text-xs">Tu aliado digital</span>
               </div>
             </div>
-            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[480px] w-auto max-w-full scale-[1.12] object-contain drop-shadow-[0_30px_50px_rgba(0,0,0,.62)] sm:h-[590px] sm:scale-[1.16] lg:h-[690px] lg:translate-y-3 lg:scale-[1.18] xl:h-[750px] xl:translate-y-2 xl:scale-[1.2]"/>
-            <p className="pointer-events-none absolute bottom-[5%] z-20 text-center text-lg font-medium tracking-wide text-cyan-100/90 drop-shadow-[0_2px_12px_rgba(34,211,238,.35)] sm:text-xl lg:bottom-[3%]">Tu aliado digital ✨</p>
+            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[560px] w-auto max-w-full scale-[1.12] object-contain drop-shadow-[0_34px_58px_rgba(0,0,0,.65)] sm:h-[700px] sm:scale-[1.16] lg:h-[930px] lg:translate-y-5 lg:scale-[1.22] xl:h-[1080px] xl:translate-y-3 xl:scale-[1.25]"/>
           </div>
 
-          <div className="relative z-20 order-3 flex items-center justify-center lg:justify-end">
+          <div className="relative z-20 order-3 flex items-center justify-center lg:justify-end lg:scale-[1.08] xl:scale-[1.12]">
             <div className="relative w-[min(100%,290px)] rounded-[38px] border-[5px] border-[#31536c] bg-gradient-to-br from-[#172e43] via-[#081726] to-[#030b16] p-[7px] shadow-[0_28px_70px_rgba(0,0,0,.58),0_0_38px_rgba(34,211,238,.13)] transition duration-300 hover:-translate-y-1 lg:rotate-[2deg]">
               <div className="relative overflow-hidden rounded-[29px] border border-white/10 bg-[#071827]">
                 <div className="absolute left-1/2 top-0 z-20 h-[17px] w-[94px] -translate-x-1/2 rounded-b-2xl bg-[#020812]"/>
