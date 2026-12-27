@@ -123,10 +123,10 @@ export default function HomePage() {
       <ShieldCheck size={16} />
     </div>
 
-    {/* NAMETAG ESTILO MINECRAFT */}
+    {/* NAMETAG ESTILO MINECRAFT (ajuste solo en PC) */}
     <div
       aria-label="Nombre de Mowy, tu aliado digital"
-      className="pointer-events-none relative z-30 mb-[-14px] flex flex-col items-center"
+      className="pointer-events-none relative z-30 mb-[-14px] flex flex-col items-center lg:mb-[-44px] lg:translate-y-6"
     >
       <div className="rounded-[4px] border border-white/25 bg-[#070c14]/85 px-5 py-1.5 shadow-[0_6px_20px_rgba(0,0,0,.55)] ring-1 ring-black/50 backdrop-blur-sm lg:px-6 lg:py-2">
         <span className="font-['Space_Grotesk','Inter',sans-serif] text-2xl font-bold leading-none tracking-[.06em] text-white [text-shadow:0_2px_0_rgba(0,0,0,.75),0_0_12px_rgba(103,232,249,.28)] lg:text-[32px]">
@@ -135,11 +135,11 @@ export default function HomePage() {
       </div>
     </div>
 
-    {/* IMAGEN OFICIAL (escala contenida para PC) */}
+    {/* IMAGEN OFICIAL (nutria +15% solo en PC; conserva tu móvil) */}
     <img
       src="/referencias/MowBot%20(1)-removebg.png"
       alt="Mascota oficial de MowBot"
-      className="relative z-10 h-[440px] w-auto max-w-none translate-x-10 object-contain drop-shadow-[0_24px_42px_rgba(0,0,0,.6)] sm:h-[510px] sm:translate-x-10 lg:h-[490px] lg:max-w-full lg:translate-x-10 xl:h-[515px] xl:translate-x-10"
+      className="relative z-10 h-[440px] w-auto max-w-none translate-x-4 object-contain drop-shadow-[0_24px_42px_rgba(0,0,0,.6)] sm:h-[510px] sm:translate-x-3 lg:h-[495px] lg:max-w-full lg:translate-x-0 xl:h-[518px]"
     />
 
     {/* DESCRIPCIÓN */}
