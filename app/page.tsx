@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -25,15 +25,19 @@ import {
   Zap,
 } from "lucide-react";
 
-const OTTER_SET = [
-  "/referencias/mowy-perch.jpg",
-  "/referencias/mowy-wave.jpg",
-  "/referencias/mowy-note.jpg",
-  "/referencias/mowy-shield.jpg",
-  "/referencias/mowy-stars.jpg",
-  "/referencias/mowy-cheer.jpg",
-  "/referencias/mowy-crown.jpg",
-];
+const CARD_OTTERS = {
+  conv: "/referencias/mowy-perch.jpg",
+  biz: "/referencias/mowy-note.jpg",
+  kb: "/referencias/mowy-stars.jpg",
+  auto: "/referencias/mowy-wave.jpg",
+  sec: "/referencias/mowy-shield.jpg",
+  step1: "/referencias/mowy-wave.jpg",
+  step2: "/referencias/mowy-note.jpg",
+  step3: "/referencias/mowy-cheer.jpg",
+  plan1: "/referencias/mowy-perch.jpg",
+  plan2: "/referencias/mowy-crown.jpg",
+  plan3: "/referencias/mowy-shield.jpg",
+} as const;
 
 type MowyMoodId = "atenta" | "rapida" | "cuidada";
 type ScenarioKey = "catalogo" | "envios" | "humano";
@@ -233,35 +237,37 @@ function MowyBadge({
   );
 }
 
-function OtterPerch({
-  align = "right",
-  startIndex = 0,
+function BorderTopper({
+  src,
+  side = "right",
+  label,
 }: {
-  align?: "left" | "right";
-  startIndex?: number;
+  src: string;
+  side?: "left" | "right";
+  label?: string;
 }) {
-  const [imageIndex, setImageIndex] = useState(startIndex % OTTER_SET.length);
-
-  useEffect(() => {
-    const rotation = window.setInterval(() => {
-      setImageIndex((current) => (current + 1) % OTTER_SET.length);
-    }, 2600);
-
-    return () => window.clearInterval(rotation);
-  }, []);
-
   return (
-    <img
-      src={OTTER_SET[imageIndex]}
-      alt=""
+    <div
       aria-hidden="true"
-      onError={(e) => {
-        e.currentTarget.src = "/referencias/mowy-atenta.jpeg";
-      }}
-      className={`mow-float pointer-events-none absolute -top-6 z-20 h-12 w-12 rounded-2xl border border-cyan-300/45 bg-[#071525] object-cover shadow-[0_8px_22px_rgba(34,211,238,.3)] sm:-top-7 sm:h-14 sm:w-14 ${
-        align === "left" ? "left-4 -rotate-6" : "right-4 rotate-6"
+      className={`pointer-events-none absolute -top-7 z-20 flex items-center gap-1.5 ${
+        side === "left" ? "left-4 -rotate-3" : "right-4 rotate-3"
       }`}
-    />
+    >
+      <span className="h-2.5 w-2.5 rounded-full border border-cyan-300/60 bg-cyan-300/25 shadow-[0_0_12px_rgba(34,211,238,.7)]" />
+      <img
+        src={src}
+        alt=""
+        onError={(e) => {
+          e.currentTarget.src = "/referencias/mowy-atenta.jpeg";
+        }}
+        className="h-12 w-12 rounded-2xl border-2 border-cyan-300/50 bg-[#071525] object-cover shadow-[0_10px_26px_rgba(34,211,238,.32)] sm:h-14 sm:w-14"
+      />
+      {label && (
+        <span className="rounded-full border border-cyan-300/30 bg-[#071525]/95 px-2 py-0.5 text-[9px] font-bold text-cyan-200">
+          {label}
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -680,8 +686,9 @@ export default function HomePage() {
               return (
                 <article
                   key={f.title}
-                  className="rounded-2xl border border-cyan-300/15 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-5 transition duration-200 hover:-translate-y-1 hover:border-cyan-300/45 hover:shadow-[0_18px_44px_-14px_rgba(34,211,238,0.28)]"
+                  className="relative overflow-visible rounded-2xl border border-cyan-300/15 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-5 pt-8 transition duration-200 hover:-translate-y-1 hover:border-cyan-300/45 hover:shadow-[0_18px_44px_-14px_rgba(34,211,238,0.28)]"
                 >
+                  <BorderTopper src={CARD_OTTERS[(["conv", "biz", "kb", "auto", "sec"] as const)[features.indexOf(f)]]} side={features.indexOf(f) % 2 === 0 ? "right" : "left"} />
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400/15 text-cyan-300">
                     <Icon size={20} />
                   </div>
@@ -812,8 +819,9 @@ export default function HomePage() {
               return (
                 <div
                   key={st.num}
-                  className="rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-6 backdrop-blur-xl"
+                  className="relative overflow-visible rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-6 pt-9 backdrop-blur-xl"
                 >
+                  <BorderTopper src={CARD_OTTERS[st.num === "01" ? "step1" : st.num === "02" ? "step2" : "step3"]} side={st.num === "02" ? "left" : "right"} />
                   <div className="flex items-center justify-between">
                     <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-400/15 text-sm font-bold text-cyan-300">
                       {st.num}
@@ -847,8 +855,8 @@ export default function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
-            <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-7 pt-9 backdrop-blur-xl">
-              <OtterPerch align="right" startIndex={0} />
+            <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-7 pt-10 backdrop-blur-xl">
+              <BorderTopper src={CARD_OTTERS.plan1} side="right" />
 
               <div>
                 <div className="flex items-center justify-between">
@@ -881,8 +889,8 @@ export default function HomePage() {
               </button>
             </div>
 
-            <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/50 bg-gradient-to-b from-cyan-400/15 to-[#081120] p-7 pt-9 shadow-2xl shadow-cyan-500/10">
-              <OtterPerch align="left" startIndex={2} />
+            <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/50 bg-gradient-to-b from-cyan-400/15 to-[#081120] p-7 pt-10 shadow-2xl shadow-cyan-500/10">
+              <BorderTopper src={CARD_OTTERS.plan2} side="left" />
 
               <div>
                 <div className="flex items-center justify-between">
@@ -917,7 +925,7 @@ export default function HomePage() {
             </div>
 
             <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-7 pt-9 backdrop-blur-xl">
-              <OtterPerch align="right" startIndex={4} />
+              <BorderTopper src={CARD_OTTERS.plan3} side="right" />
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-xl font-bold text-white">Profesional</h3>
