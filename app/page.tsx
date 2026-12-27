@@ -48,7 +48,7 @@ export default function HomePage() {
       <header className="sticky top-0 z-50 border-b border-cyan-300/15 bg-[#03101f]/90 shadow-[0_8px_35px_rgba(0,0,0,.22)] backdrop-blur-2xl">
         <div className="mx-auto flex h-[82px] max-w-[1500px] items-center justify-between px-5 sm:px-8 lg:px-12">
           <Link href="/" aria-label="MowBot inicio"><Brand/></Link>
-          <nav className="hidden items-center gap-2 lg:flex">
+          <nav className="hidden items-center gap-2 xl:flex">
             <a href="#inicio" className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-cyan-300/10 px-5 py-3 text-xs font-semibold text-cyan-200 shadow-[0_0_22px_rgba(0,210,255,.08)]"><House size={15}/> Inicio</a>
             <a href="#funciones" className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs text-slate-300 transition hover:bg-white/[.06] hover:text-white"><Sparkles size={16}/> Características</a>
             <a href="#producto" className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs text-slate-300 transition hover:bg-white/[.06] hover:text-white"><MessageCircle size={16}/> Producto</a>
@@ -57,12 +57,12 @@ export default function HomePage() {
             <a href="#contacto" className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs text-slate-300 transition hover:bg-white/[.06] hover:text-white"><Mail size={16}/> Contacto</a>
           </nav>
           <div className="hidden sm:block"><Link href="/login" className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 px-7 py-3.5 text-xs font-extrabold text-[#03202b] shadow-[0_8px_30px_rgba(0,190,255,.2)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_38px_rgba(0,190,255,.35)]">Iniciar sesión <ArrowRight size={16} className="transition group-hover:translate-x-1"/></Link></div>
-          <button onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Cerrar menú":"Abrir menú"} className="rounded-xl border border-white/10 p-2.5 text-slate-200 sm:hidden">{menuOpen?<X size={20}/>:<Menu size={20}/>}</button>
+          <button type="button" onClick={()=>setMenuOpen(v=>!v)} aria-label={menuOpen?"Cerrar menú":"Abrir menú"} aria-expanded={menuOpen} aria-controls="menu-movil" className="rounded-xl border border-cyan-200/25 bg-[#0b2943] p-2.5 text-cyan-100 transition hover:border-cyan-200/50 xl:hidden">{menuOpen?<X size={20}/>:<Menu size={20}/>}</button>
         </div>
-        {menuOpen&&<nav className="grid gap-1 border-t border-white/10 bg-[#06172a] p-4 lg:hidden"><a onClick={()=>setMenuOpen(false)} href="#inicio" className="rounded-xl px-4 py-3 text-sm">Inicio</a><a onClick={()=>setMenuOpen(false)} href="#funciones" className="rounded-xl px-4 py-3 text-sm">Características</a><a onClick={()=>setMenuOpen(false)} href="#producto" className="rounded-xl px-4 py-3 text-sm">Producto</a><a onClick={()=>setMenuOpen(false)} href="#planes" className="rounded-xl px-4 py-3 text-sm">Planes</a><a onClick={()=>setMenuOpen(false)} href="#soporte" className="rounded-xl px-4 py-3 text-sm">Soporte</a><a onClick={()=>setMenuOpen(false)} href="#contacto" className="rounded-xl px-4 py-3 text-sm">Contacto</a><Link href="/login" className="mt-2 rounded-full bg-cyan-400 px-4 py-3 text-center text-sm font-bold text-slate-950">Iniciar sesión</Link></nav>}
+        {menuOpen&&<nav id="menu-movil" className="grid gap-1 border-t border-cyan-200/15 bg-[#06172a] p-4 xl:hidden"><a onClick={()=>setMenuOpen(false)} href="#inicio" className="rounded-xl px-4 py-3 text-sm">Inicio</a><a onClick={()=>setMenuOpen(false)} href="#funciones" className="rounded-xl px-4 py-3 text-sm">Características</a><a onClick={()=>setMenuOpen(false)} href="#producto" className="rounded-xl px-4 py-3 text-sm">Producto</a><a onClick={()=>setMenuOpen(false)} href="#planes" className="rounded-xl px-4 py-3 text-sm">Planes</a><a onClick={()=>setMenuOpen(false)} href="#soporte" className="rounded-xl px-4 py-3 text-sm">Soporte</a><a onClick={()=>setMenuOpen(false)} href="#contacto" className="rounded-xl px-4 py-3 text-sm">Contacto</a><Link href="/login" className="mt-2 rounded-full bg-cyan-400 px-4 py-3 text-center text-sm font-bold text-slate-950">Iniciar sesión</Link></nav>}
       </header>
 
-      <section id="inicio" className="scroll-mt-[112px] relative z-10 mx-auto grid min-h-[650px] max-w-[1500px] items-center gap-4 px-5 py-10 sm:px-8 lg:min-h-[720px] lg:grid-cols-1 lg:gap-8 lg:px-12 lg:py-12">
+      <section id="inicio" className="scroll-mt-[96px] relative z-10 mx-auto grid min-h-[650px] max-w-[1500px] items-center gap-4 px-5 py-10 sm:px-8 lg:min-h-[720px] lg:grid-cols-1 lg:gap-8 lg:px-12 lg:py-12">
         <div className="relative z-20 mx-auto w-full max-w-4xl py-6 text-center lg:mx-auto lg:py-10 lg:text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-gradient-to-r from-cyan-400/15 to-blue-500/10 px-4 py-2.5 text-xs font-semibold text-cyan-100 shadow-[0_0_24px_rgba(0,210,255,.1)]"><Zap size={16} className="fill-cyan-300 text-cyan-300"/> Tu negocio, más inteligente que nunca</div>
           <h1 className="mt-7 overflow-visible text-[clamp(3.7rem,7.6vw,7rem)] font-black italic leading-[1.08] tracking-[-.06em]"><span className="inline-block pr-2 text-white">Mow</span><span className="inline-block bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 bg-clip-text pb-2 pr-5 text-transparent">Bot</span></h1>
@@ -75,7 +75,7 @@ export default function HomePage() {
           <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-[11px] text-slate-400 lg:justify-center"><span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-cyan-300"/> Seguro y confiable</span><span className="inline-flex items-center gap-2"><Zap size={15} className="text-cyan-300"/> Fácil de usar</span><span className="inline-flex items-center gap-2"><Cloud size={15} className="text-cyan-300"/> En la nube</span></div>
         </div>
 
-        <div className="relative mx-auto grid min-h-[560px] w-full max-w-[1360px] grid-cols-1 items-center gap-5 py-8 sm:min-h-[680px] sm:gap-4 lg:min-h-[650px] lg:grid-cols-[.9fr_2.1fr_.9fr] lg:gap-5 lg:py-0">
+        <div className="relative mx-auto grid min-h-[440px] w-full max-w-[1360px] grid-cols-1 items-center gap-5 py-6 sm:min-h-[560px] sm:gap-4 lg:min-h-[650px] lg:grid-cols-[.9fr_2.1fr_.9fr] lg:gap-5 lg:py-0">
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/[.10] blur-[90px]"/>
           <div className="relative z-20 order-2 flex flex-col gap-3 sm:flex-row lg:order-1 lg:flex-col lg:justify-center">
             <article className="group relative flex min-h-[112px] flex-1 items-center gap-4 overflow-hidden rounded-[22px] border border-cyan-200/25 bg-gradient-to-br from-[#123858]/95 via-[#0b2742]/95 to-[#071a30]/95 p-4 shadow-[0_18px_45px_rgba(0,0,0,.38)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-200/55 hover:shadow-[0_20px_55px_rgba(0,190,255,.13)] lg:rotate-[-2deg]">
@@ -90,7 +90,7 @@ export default function HomePage() {
             </article>
           </div>
 
-          <div className="relative z-10 order-1 flex min-h-[620px] flex-col items-center justify-center sm:min-h-[760px] lg:order-2 lg:min-h-[740px]">
+          <div className="relative z-10 order-1 flex min-h-[460px] flex-col items-center justify-center sm:min-h-[590px] lg:order-2 lg:min-h-[700px]">
             <div className="absolute left-1/2 top-1/2 h-[82%] w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-300/15 shadow-[0_0_75px_rgba(34,211,238,.12),inset_0_0_55px_rgba(34,211,238,.05)]"/>
             <div className="absolute left-1/2 top-1/2 h-[68%] w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-cyan-300/15 via-blue-500/10 to-transparent blur-2xl"/>
             <div className="absolute left-[8%] top-[15%] grid h-9 w-9 place-items-center rounded-xl border border-cyan-200/30 bg-[#0b2944]/90 text-cyan-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><Sparkles size={17}/></div>
