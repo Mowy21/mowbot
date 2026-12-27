@@ -69,13 +69,13 @@ export default function HomePage() {
           <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-[11px] text-slate-400 lg:justify-start"><span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-cyan-300"/> Seguro y confiable</span><span className="inline-flex items-center gap-2"><Zap size={15} className="text-cyan-300"/> Fácil de usar</span><span className="inline-flex items-center gap-2"><Cloud size={15} className="text-cyan-300"/> En la nube</span></div>
         </div>
 
-        <div className="relative mx-auto flex min-h-[540px] w-full max-w-[820px] items-center justify-center sm:min-h-[620px] lg:min-h-[690px]">
-          <div className="pointer-events-none absolute inset-x-[8%] bottom-[7%] h-[28%] rounded-full bg-cyan-400/20 blur-[70px]"/>
-          <img src="/referencias/hero-product-scene.svg" alt="Interfaz visual de MowBot con teléfono, conversaciones y paneles de automatización" className="absolute inset-0 h-full w-full object-contain drop-shadow-[0_30px_55px_rgba(0,0,0,.35)]"/>
-          <div className="pointer-events-none absolute inset-x-[16%] top-[8%] h-[72%] rounded-full bg-blue-500/[.08] blur-[75px]"/>
-          <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="pointer-events-none absolute left-[7%] top-[-1%] z-20 h-[560px] w-auto max-w-none object-contain drop-shadow-[0_28px_42px_rgba(0,0,0,.48)] sm:left-[8%] sm:h-[680px] lg:left-[6%] lg:h-[760px]"/>
-          <div className="absolute bottom-[4%] right-[10%] z-30 rounded-full border border-cyan-200/35 bg-[#06182b]/90 px-5 py-3 text-[10px] font-bold tracking-wide text-cyan-100 shadow-[0_12px_35px_rgba(0,0,0,.4)] backdrop-blur-xl sm:right-[12%] sm:text-xs">
-            <span className="mr-2 inline-block h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(103,232,249,.9)]"/> Tu aliado digital
+        <div className="relative mx-auto flex min-h-[500px] w-full max-w-[900px] items-center justify-center sm:min-h-[620px] lg:min-h-[720px]">
+          <div className="pointer-events-none absolute inset-x-[12%] bottom-[7%] h-[24%] rounded-full bg-cyan-400/25 blur-[85px]"/>
+          <img src="/referencias/hero-product-scene.svg" alt="Escena de producto MowBot: paneles inteligentes a la izquierda y conversación móvil a la derecha" className="absolute inset-0 z-0 h-full w-full object-contain drop-shadow-[0_35px_65px_rgba(0,0,0,.48)]"/>
+          <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-[72%] w-[52%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300/15 blur-[85px]"/>
+          <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="pointer-events-none absolute left-1/2 top-1/2 z-20 h-[650px] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_32px_48px_rgba(0,0,0,.62)] sm:h-[790px] lg:h-[900px]"/>
+          <div className="absolute bottom-[3%] right-[8%] z-30 inline-flex items-center gap-2 rounded-full border border-cyan-200/40 bg-[#06182b]/95 px-4 py-2.5 text-[10px] font-extrabold tracking-wide text-cyan-50 shadow-[0_14px_38px_rgba(0,0,0,.5)] backdrop-blur-xl sm:right-[10%] sm:px-5 sm:py-3 sm:text-xs">
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-cyan-300 to-blue-500 text-[#052238]"><Sparkles size={13}/></span> Tu aliado digital
           </div>
         </div>
       </section>
