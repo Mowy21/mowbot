@@ -203,7 +203,6 @@ export default function HomePage() {
     </div>
   </div>
 </div>
-</div>
       </section>
 
       <section id="funciones" className=" relative z-20 mx-auto max-w-[1500px] rounded-[28px] border border-cyan-200/15 bg-gradient-to-br from-[#0b2943] via-[#081d33] to-[#061426] px-4 py-7 shadow-[0_22px_65px_rgba(0,0,0,.28)] sm:px-8 sm:py-9 lg:px-12">
