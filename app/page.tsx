@@ -95,12 +95,13 @@ export default function HomePage() {
             <div className="absolute left-1/2 top-1/2 h-[68%] w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-cyan-300/15 via-blue-500/10 to-transparent blur-2xl"/>
             <div className="absolute left-[8%] top-[15%] grid h-9 w-9 place-items-center rounded-xl border border-cyan-200/30 bg-[#0b2944]/90 text-cyan-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><Sparkles size={17}/></div>
             <div className="absolute bottom-[17%] right-[7%] grid h-10 w-10 place-items-center rounded-xl border border-blue-200/30 bg-[#10294a]/90 text-blue-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><ShieldCheck size={18}/></div>
-            <div aria-label="Nombre de Mowy" className="pointer-events-none absolute left-1/2 top-[3%] z-30 flex -translate-x-1/2 flex-col items-center lg:top-[14%] lg:translate-x-[calc(-50%+2rem)] xl:top-[14%] xl:translate-x-[calc(-50%+2.5rem)]">
-              <div className="rounded-md border border-white/25 bg-[#080b12]/80 px-6 py-2.5 shadow-[0_5px_22px_rgba(0,0,0,.55)] ring-1 ring-black/40 backdrop-blur-sm lg:px-8 lg:py-3">
+            <div aria-label="Nombre de Mowy, tu aliado digital" className="pointer-events-none absolute left-1/2 top-[8%] z-30 flex -translate-x-1/2 flex-col items-center lg:top-[22%] lg:translate-x-[calc(-50%+3rem)] xl:top-[22%] xl:translate-x-[calc(-50%+3.5rem)]">
+              <div className="flex flex-col items-center rounded-md border border-white/25 bg-[#080b12]/85 px-6 py-2.5 shadow-[0_5px_22px_rgba(0,0,0,.55)] ring-1 ring-black/40 backdrop-blur-sm lg:px-8 lg:py-3">
                 <span className="font-mono text-xl font-extrabold leading-none tracking-[.12em] text-white [text-shadow:2px_2px_0_#30343b,0_0_8px_rgba(255,255,255,.25)] lg:text-3xl">Mowy</span>
+                <span className="mt-1.5 font-mono text-[9px] font-semibold tracking-wide text-cyan-200 [text-shadow:1px_1px_0_#30343b] lg:mt-2 lg:text-xs">Tu aliado digital</span>
               </div>
             </div>
-            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[700px] w-auto max-w-full scale-[1.28] object-contain drop-shadow-[0_34px_55px_rgba(0,0,0,.62)] sm:h-[880px] sm:scale-[1.34] lg:h-[1160px] lg:translate-x-8 lg:scale-[1.44] xl:h-[1280px] xl:translate-x-10 xl:scale-[1.5]"/>
+            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[700px] w-auto max-w-full scale-[1.28] object-contain drop-shadow-[0_34px_55px_rgba(0,0,0,.62)] sm:h-[880px] sm:scale-[1.34] lg:h-[1160px] lg:translate-x-12 lg:scale-[1.44] xl:h-[1280px] xl:translate-x-12 xl:scale-[1.5]"/>
           </div>
 
           <div className="relative z-20 order-3 flex items-center justify-center lg:justify-end">
