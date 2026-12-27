@@ -124,21 +124,21 @@ export default function LoginPage() {
   );
 
   return (
-    <main id="contenido-acceso" className="relative min-h-screen overflow-hidden bg-[#070b1b] text-white selection:bg-cyan-300/30">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-blue-600/20 blur-[130px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 right-[-8rem] h-[38rem] w-[38rem] rounded-full bg-cyan-500/10 blur-[140px]" />
+    <main id="contenido-acceso" className="relative min-h-screen overflow-hidden bg-[#080817] text-white selection:bg-cyan-300/30">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-violet-600/20 blur-[130px]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 right-[-8rem] h-[38rem] w-[38rem] rounded-full bg-indigo-500/10 blur-[140px]" />
 
       <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-[1600px] items-stretch lg:grid-cols-[1.12fr_.88fr]">
         <section className="relative flex min-h-[680px] flex-col overflow-hidden px-6 pb-8 pt-9 sm:px-10 sm:pt-12 lg:min-h-screen lg:px-14 lg:pb-12 lg:pt-14 xl:px-20">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_58%_60%,rgba(30,130,220,.20),transparent_48%),linear-gradient(145deg,rgba(20,35,78,.78),rgba(7,12,31,.2)_65%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_58%_60%,rgba(75,110,210,.22),transparent_48%),linear-gradient(145deg,rgba(38,25,78,.94),rgba(10,10,31,.35)_65%)]" />
           <div className="relative z-20">
-            <Link href="/" aria-label="MowBot, ir al inicio" className="inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-cyan-300/10 px-4 py-2 text-[11px] font-extrabold tracking-[.16em] text-cyan-100 shadow-[0_0_28px_rgba(34,211,238,.10)] transition hover:bg-cyan-300/15">
-              <span className="grid h-6 w-6 place-items-center rounded-full bg-cyan-300/15 text-cyan-200"><Bot size={14}/></span>
+            <Link href="/" aria-label="MowBot, ir al inicio" className="inline-flex items-center gap-2 rounded-full border border-violet-200/35 bg-gradient-to-r from-violet-300/15 to-cyan-300/15 px-4 py-2 text-[11px] font-extrabold tracking-[.16em] text-blue-100 shadow-[0_0_28px_rgba(150,130,255,.14)] transition hover:bg-cyan-300/15">
+              <span className="grid h-6 w-6 place-items-center rounded-full bg-violet-300/20 text-violet-100"><Bot size={14}/></span>
               MOWBOT IA
             </Link>
             <h1 className="mt-8 max-w-[660px] text-[clamp(2.55rem,5vw,4.55rem)] font-black leading-[1.04] tracking-[-.055em]">
               Tu negocio responde,<br />
-              incluso <span className="bg-gradient-to-r from-cyan-200 via-sky-300 to-blue-400 bg-clip-text text-transparent">cuando descansas.</span>
+              incluso <span className="bg-gradient-to-r from-violet-300 via-sky-300 to-cyan-400 bg-clip-text text-transparent">cuando descansas.</span>
             </h1>
             <p className="mt-5 max-w-[590px] text-base leading-7 text-blue-100/75 sm:text-lg sm:leading-8">
               Centraliza chats, automatiza respuestas y cierra ventas sin perder el toque humano.
@@ -172,17 +172,17 @@ export default function LoginPage() {
           </div>
         </section>
 
-        <section className="relative flex items-center justify-center border-t border-cyan-100/10 bg-[#080d1c]/75 px-4 py-10 sm:px-8 lg:min-h-screen lg:border-l lg:border-t-0 lg:px-10 xl:px-16">
+        <section className="relative flex items-center justify-center border-t border-cyan-100/10 bg-[#080817]/95 px-4 py-10 sm:px-8 lg:min-h-screen lg:border-l lg:border-t-0 lg:px-10 xl:px-16">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(30,90,160,.14),transparent_62%)]"/>
-          <div ref={authPanelRef} id="panel-acceso" className="relative z-10 w-full max-w-[500px] scroll-mt-[112px] rounded-[28px] border border-blue-100/15 bg-gradient-to-b from-[#18233e]/95 via-[#111b32]/95 to-[#0c1428]/95 p-6 shadow-[0_28px_90px_rgba(0,0,0,.52)] backdrop-blur-2xl sm:p-9 lg:p-10">
+          <div ref={authPanelRef} id="panel-acceso" className="relative z-10 w-full max-w-[500px] scroll-mt-[112px] rounded-[28px] border border-violet-100/15 bg-gradient-to-b from-[#20243f]/95 via-[#1b2039]/95 to-[#191d35]/95 p-6 shadow-[0_28px_90px_rgba(0,0,0,.52)] backdrop-blur-2xl sm:p-9 lg:p-10">
             <div className="mb-8">
               <h2 className="text-center text-3xl font-extrabold tracking-tight text-white sm:text-[2.35rem]">
                 {mode === "login" ? "Bienvenido de nuevo" : "Crea tu cuenta"}
               </h2>
             </div>
 
-            <div className="mb-7 grid grid-cols-2 rounded-xl border border-white/10 bg-[#080f21]/90 p-1">
-              <button type="button" onClick={() => { setMode("login"); setMessage(""); }} aria-pressed={mode === "login"} className={`rounded-lg px-3 py-3 text-xs font-bold transition ${mode === "login" ? "bg-gradient-to-r from-cyan-200 to-sky-300 text-[#071629] shadow-lg shadow-cyan-950/30" : "text-slate-400 hover:text-white"}`}>
+            <div className="mb-7 grid grid-cols-2 rounded-xl border border-white/10 bg-[#111329]/95 p-1">
+              <button type="button" onClick={() => { setMode("login"); setMessage(""); }} aria-pressed={mode === "login"} className={`rounded-lg px-3 py-3 text-xs font-bold transition ${mode === "login" ? "bg-gradient-to-r from-cyan-200 to-sky-300 text-[#071629] shadow-lg shadow-violet-950/30" : "text-slate-400 hover:text-white"}`}>
                 Iniciar sesión
               </button>
               <button type="button" onClick={() => { setMode("register"); setMessage(""); }} aria-pressed={mode === "register"} className={`rounded-lg px-3 py-3 text-xs font-bold transition ${mode === "register" ? "bg-gradient-to-r from-cyan-200 to-sky-300 text-[#071629] shadow-lg shadow-cyan-950/30" : "text-slate-400 hover:text-white"}`}>
@@ -198,7 +198,7 @@ export default function LoginPage() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <label className="block text-xs font-semibold text-blue-100/85">
                   Correo electrónico
-                  <input required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="nombre@empresa.com" className="mt-2.5 w-full rounded-xl border border-blue-100/15 bg-[#080f20] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 hover:border-cyan-100/30 focus:border-cyan-300/75 focus:ring-4 focus:ring-cyan-300/[.10]" />
+                  <input required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="nombre@empresa.com" className="mt-2.5 w-full rounded-xl border border-violet-100/20 bg-[#0c1024] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 hover:border-cyan-100/30 focus:border-violet-300/75 focus:ring-4 focus:ring-violet-300/[.10]" />
                 </label>
                 <label className="block text-xs font-semibold text-blue-100/85">
                   Contraseña
@@ -208,12 +208,12 @@ export default function LoginPage() {
 
                 {mode === "login" && (
                   <div className="flex justify-end">
-                    <button type="button" onClick={resetPassword} disabled={busy} className="text-xs font-semibold text-cyan-300 transition hover:text-cyan-100 disabled:opacity-50">¿Olvidaste tu contraseña?</button>
+                    <button type="button" onClick={resetPassword} disabled={busy} className="text-xs font-semibold text-violet-200 transition hover:text-white disabled:opacity-50">¿Olvidaste tu contraseña?</button>
                   </div>
                 )}
 
                 {message && (
-                  <p role="status" aria-live="polite" className={`rounded-xl border p-3 text-xs leading-5 ${messageType === "error" ? "border-rose-400/20 bg-rose-400/[.07] text-rose-200" : "border-cyan-300/20 bg-cyan-300/[.07] text-cyan-100"}`}>
+                  <p role="status" aria-live="polite" className={`rounded-xl border p-3 text-xs leading-5 ${messageType === "error" ? "border-rose-400/20 bg-rose-400/[.07] text-rose-200" : "border-violet-300/20 bg-violet-300/[.07] text-violet-100"}`}>
                     {message}
                   </p>
                 )}
@@ -229,7 +229,7 @@ export default function LoginPage() {
               </form>
             )}
 
-            <div className="mt-8 border-t border-blue-100/10 pt-5">
+            <div className="mt-8 border-t border-violet-100/10 pt-5">
               <p className="text-center text-[10px] leading-5 text-slate-500">MowBot · Acceso seguro a tu espacio de trabajo</p>
             </div>
           </div>
