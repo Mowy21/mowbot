@@ -151,7 +151,7 @@ export default function LoginPage() {
             <div aria-hidden="true" className="absolute bottom-[15%] left-[13%] h-2 w-2 rounded-full bg-cyan-200 shadow-[0_0_18px_5px_rgba(34,211,238,.35)]" />
             <div aria-hidden="true" className="absolute right-[13%] top-[23%] h-1.5 w-1.5 rounded-full bg-blue-200 shadow-[0_0_16px_4px_rgba(96,165,250,.35)]" />
 
-            <div className="absolute left-0 top-[20%] z-20 max-w-[190px] rounded-2xl rounded-br-sm border border-cyan-100/35 bg-[#101e3b]/90 px-4 py-3 shadow-[0_16px_42px_rgba(0,0,0,.38)] backdrop-blur-xl sm:left-[2%] sm:max-w-[230px] sm:px-5 sm:py-4">
+            <div className="absolute right-0 top-[20%] z-20 max-w-[190px] rounded-2xl rounded-br-sm border border-cyan-100/35 bg-[#101e3b]/90 px-4 py-3 shadow-[0_16px_42px_rgba(0,0,0,.38)] backdrop-blur-xl sm:right-[2%] sm:max-w-[230px] sm:px-5 sm:py-4">
               <p className="text-sm font-bold italic leading-5 text-white sm:text-base">Hola, ¿listo para vender más?</p>
               <span className="absolute -bottom-1.5 right-7 h-3 w-3 rotate-45 border-b border-r border-cyan-100/30 bg-[#101e3b]"/>
             </div>
@@ -159,17 +159,14 @@ export default function LoginPage() {
             <img
               src="/referencias/MowBot%20(1)-removebg.png"
               alt="Mowy, la mascota oficial de MowBot"
-              className="relative z-10 h-auto max-h-[470px] w-[min(88%,510px)] object-contain drop-shadow-[0_30px_55px_rgba(0,0,0,.58)] sm:max-h-[560px] sm:w-[min(84%,570px)] lg:max-h-[610px] lg:w-[min(92%,640px)]"
+              className="relative z-10 h-auto max-h-[340px] w-[min(78%,390px)] object-contain drop-shadow-[0_30px_55px_rgba(0,0,0,.58)] sm:max-h-[390px] sm:w-[min(78%,430px)] lg:max-h-[410px] lg:w-[min(82%,460px)]"
             />
 
-            <div className="absolute bottom-[8%] left-[1%] z-20 max-w-[190px] rounded-2xl rounded-tl-sm border border-cyan-100/30 bg-[#101d38]/95 px-4 py-3 shadow-[0_16px_42px_rgba(0,0,0,.38)] backdrop-blur-xl sm:bottom-[9%] sm:left-[4%] sm:max-w-[230px] sm:px-5 sm:py-4">
+            <div className="absolute bottom-[13%] left-[2%] z-20 max-w-[190px] rounded-2xl rounded-tl-sm border border-cyan-100/30 bg-[#101d38]/95 px-4 py-3 shadow-[0_16px_42px_rgba(0,0,0,.38)] backdrop-blur-xl sm:bottom-[13%] sm:left-[4%] sm:max-w-[230px] sm:px-5 sm:py-4">
               <p className="text-sm leading-5 text-blue-50 sm:text-base">Respondo en segundos, 24/7.</p><span aria-hidden="true" className="absolute right-3 top-3 h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]"/>
             </div>
           </div>
 
-          <div className="relative z-20 mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-medium text-blue-100/45 sm:text-xs">
-            <span>Atención con contexto</span><span className="h-1 w-1 rounded-full bg-cyan-300/60"/><span>Automatizaciones configurables</span><span className="h-1 w-1 rounded-full bg-cyan-300/60"/><span>Tú mantienes el control</span>
-          </div>
         </section>
 
         <section className="relative flex items-center justify-center border-t border-cyan-100/10 bg-[#080817]/95 px-4 py-10 sm:px-8 lg:min-h-screen lg:border-l lg:border-t-0 lg:px-10 xl:px-16">
@@ -182,10 +179,10 @@ export default function LoginPage() {
             </div>
 
             <div className="mb-7 grid grid-cols-2 rounded-xl border border-white/10 bg-[#111329]/95 p-1">
-              <button type="button" onClick={() => { setMode("login"); setMessage(""); }} aria-pressed={mode === "login"} className={`rounded-lg px-3 py-3 text-xs font-bold transition ${mode === "login" ? "bg-gradient-to-r from-cyan-200 to-sky-300 text-[#071629] shadow-lg shadow-violet-950/30" : "text-slate-400 hover:text-white"}`}>
+              <button type="button" onClick={() => { setMode("login"); setMessage(""); }} aria-pressed={mode === "login"} className={`rounded-lg px-3 py-2.5 text-xs font-bold transition ${mode === "login" ? "bg-[#cbb8ff] text-[#101027] shadow-lg shadow-violet-950/30" : "text-slate-400 hover:text-white"}`}>
                 Iniciar sesión
               </button>
-              <button type="button" onClick={() => { setMode("register"); setMessage(""); }} aria-pressed={mode === "register"} className={`rounded-lg px-3 py-3 text-xs font-bold transition ${mode === "register" ? "bg-gradient-to-r from-cyan-200 to-sky-300 text-[#071629] shadow-lg shadow-cyan-950/30" : "text-slate-400 hover:text-white"}`}>
+              <button type="button" onClick={() => { setMode("register"); setMessage(""); }} aria-pressed={mode === "register"} className={`rounded-lg px-3 py-2.5 text-xs font-bold transition ${mode === "register" ? "bg-[#cbb8ff] text-[#101027] shadow-lg shadow-violet-950/30" : "text-slate-400 hover:text-white"}`}>
                 Crear cuenta
               </button>
             </div>
@@ -218,7 +215,7 @@ export default function LoginPage() {
                   </p>
                 )}
 
-                <button type="submit" disabled={busy} className="w-full rounded-xl bg-gradient-to-r from-cyan-200 via-sky-300 to-blue-400 px-4 py-3.5 text-sm font-extrabold text-[#061321] shadow-lg shadow-cyan-950/30 transition hover:brightness-110 disabled:cursor-wait disabled:opacity-55">
+                <button type="submit" disabled={busy} className="w-full rounded-xl bg-gradient-to-r from-[#c9a7ff] via-[#9ccaff] to-[#24c9ed] px-4 py-3.5 text-sm font-extrabold text-[#101027] shadow-lg shadow-violet-950/30 transition hover:brightness-110 disabled:cursor-wait disabled:opacity-55">
                   {busy ? "Procesando..." : mode === "login" ? "Iniciar sesión" : "Crear mi cuenta"}
                 </button>
                 {mode === "register" ? (
