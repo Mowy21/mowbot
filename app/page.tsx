@@ -139,7 +139,7 @@ export default function HomePage() {
     <img
       src="/referencias/MowBot%20(1)-removebg.png"
       alt="Mascota oficial de MowBot"
-      className="relative z-10 h-[440px] w-auto max-w-none translate-x-4 object-contain drop-shadow-[0_24px_42px_rgba(0,0,0,.6)] sm:h-[510px] sm:translate-x-3 lg:h-[460px] lg:max-w-none lg:translate-x-5 lg:scale-[1.28] xl:h-[480px] xl:translate-x-6 xl:scale-[1.35]"
+      className="relative z-10 h-[440px] w-auto max-w-none translate-x-4 object-contain drop-shadow-[0_24px_42px_rgba(0,0,0,.6)] sm:h-[510px] sm:translate-x-3 lg:h-[460px] lg:max-w-none lg:translate-x-9 lg:scale-[1.28] xl:h-[480px] xl:translate-x-11 xl:scale-[1.35]"
     />
 
     {/* DESCRIPCIÓN (fijada abajo en PC para no desplazar la nutria) */}
