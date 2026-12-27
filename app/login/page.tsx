@@ -2,13 +2,33 @@
 
 import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
-import { Bot } from "lucide-react";
+import { ArrowLeft, Bot, KeyRound, Lock, Mail, ShieldCheck, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type Mode = "login" | "register";
+type Scene = "acceso" | "flujos" | "soporte";
+
+const SCENES: Record<Scene, { label: string; quote: string; src: string }> = {
+  acceso: {
+    label: "Acceso",
+    quote: "Hola, ¿listo para vender más?",
+    src: "/referencias/mowy-login.jpg",
+  },
+  flujos: {
+    label: "Flujos",
+    quote: "Respondo en segundos, 24/7.",
+    src: "/referencias/mowy-portal.jpg",
+  },
+  soporte: {
+    label: "Soporte",
+    quote: "Tu equipo siempre al mando.",
+    src: "/referencias/mowy-login-mini.jpg",
+  },
+};
 
 export default function LoginPage() {
   const [mode, setMode] = useState<Mode>("login");
+  const [scene, setScene] = useState<Scene>("acceso");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -36,10 +56,7 @@ export default function LoginPage() {
     setBusy(true);
     try {
       const supabase = createClient();
-      const { error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
-      });
+      const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
       if (error) throw error;
       window.location.assign("/app");
     } catch (error) {
@@ -67,9 +84,7 @@ export default function LoginPage() {
       const { data, error } = await supabase.auth.signUp({
         email: email.trim(),
         password,
-        options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=/app`,
-        },
+        options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=/app` },
       });
       if (error) throw error;
       if (data.session) {
@@ -118,144 +133,149 @@ export default function LoginPage() {
     }
   }
 
-  const configured = Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  );
+  const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+  const currentScene = SCENES[scene];
 
   return (
-    <main id="contenido-acceso" className="relative min-h-screen overflow-hidden bg-[#060917] text-white selection:bg-cyan-300/30">
+    <main id="contenido-acceso" className="relative min-h-screen overflow-x-clip bg-[#030712] text-white selection:bg-cyan-300/30">
       <style jsx global>{`
-        @keyframes loginFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
-        @keyframes loginBubble { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
-        .login-float { animation: loginFloat 5.6s ease-in-out infinite; }
-        .login-bubble { animation: loginBubble 4.4s ease-in-out infinite; }
+        @keyframes orbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes portalHover { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+        .orbit-ring { animation: orbitSpin 26s linear infinite; }
+        .portal-hover { animation: portalHover 5s ease-in-out infinite; }
       `}</style>
 
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full bg-cyan-500/15 blur-[130px]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 right-[-8rem] h-[38rem] w-[38rem] rounded-full bg-violet-600/15 blur-[140px]" />
+      {/* Fondo orbital */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0">
+        <div className="absolute left-1/2 top-1/2 h-[42rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.16),rgba(139,92,246,0.08)_48%,transparent_72%)] blur-3xl" />
+      </div>
 
-      <div className="relative z-10 mx-auto grid min-h-screen w-full max-w-[1600px] items-stretch lg:grid-cols-[1.12fr_.88fr]">
-        <section className="relative flex min-h-[680px] flex-col overflow-hidden px-6 pb-8 pt-9 sm:px-10 sm:pt-12 lg:min-h-screen lg:px-14 lg:pb-12 lg:pt-14 xl:px-20">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_58%_60%,rgba(34,211,238,.18),transparent_48%),linear-gradient(145deg,rgba(14,34,68,.92),rgba(8,12,28,.45)_65%)]" />
-          <div className="relative z-20">
-            <Link
-              href="/"
-              aria-label="MowBot, ir al inicio"
-              className="inline-flex items-center gap-2.5 rounded-full border border-cyan-300/35 bg-gradient-to-r from-cyan-400/15 to-violet-400/15 px-4 py-2 text-[11px] font-extrabold tracking-[.16em] text-blue-100 shadow-[0_0_28px_rgba(34,211,238,.18)] transition hover:border-cyan-300/60 hover:bg-cyan-300/15"
-            >
-              <img src="/referencias/mowy-login-mini.jpg" alt="" className="h-6 w-6 rounded-full object-cover" />
-              MOWBOT IA
-            </Link>
-            <h1 className="mt-8 max-w-[660px] text-[clamp(2.55rem,5vw,4.55rem)] font-black leading-[1.04] tracking-[-.055em]">
-              Tu negocio responde,<br />
-              incluso{" "}
-              <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-300 bg-clip-text text-transparent">
-                cuando descansas.
-              </span>
-            </h1>
-            <p className="mt-5 max-w-[590px] text-base leading-7 text-blue-100/75 sm:text-lg sm:leading-8">
-              Centraliza chats, automatiza respuestas y cierra ventas sin perder el toque humano.
-            </p>
-          </div>
+      {/* Barra superior mínima */}
+      <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-5 pt-6 sm:px-8">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-[#091528]/80 px-4 py-2 text-xs font-bold text-cyan-100 backdrop-blur-xl transition hover:border-cyan-300/55"
+        >
+          <ArrowLeft size={14} /> Volver a MowBot
+        </Link>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold text-slate-300">
+          <ShieldCheck size={14} className="text-cyan-300" /> Portal seguro
+        </span>
+      </header>
 
-          <div className="relative mx-auto mt-5 flex min-h-[420px] w-full max-w-[760px] flex-1 items-end justify-center sm:min-h-[480px] lg:mt-0 lg:min-h-[500px]">
-            <div aria-hidden="true" className="absolute bottom-[4%] left-1/2 h-[74%] w-[78%] -translate-x-1/2 rounded-full bg-cyan-400/18 blur-[85px]" />
-            <div aria-hidden="true" className="absolute bottom-[8%] left-1/2 h-[68%] w-[72%] -translate-x-1/2 rounded-full border border-cyan-200/20 shadow-[0_0_75px_rgba(34,211,238,.16),inset_0_0_55px_rgba(34,211,238,.06)]" />
-
-            <div className="login-bubble absolute right-0 top-[20%] z-20 max-w-[195px] rounded-2xl rounded-br-sm border border-cyan-300/35 bg-[#0c1d34]/92 px-4 py-3 shadow-[0_16px_42px_rgba(34,211,238,.18)] backdrop-blur-xl sm:right-[2%] sm:max-w-[235px] sm:px-5 sm:py-4">
-              <p className="text-sm font-bold italic leading-5 text-white sm:text-base">Hola, ¿listo para vender más?</p>
-              <span className="absolute -bottom-1.5 right-7 h-3 w-3 rotate-45 border-b border-r border-cyan-300/30 bg-[#0c1d34]" />
-            </div>
-
-            <div className="login-float relative z-10 flex h-[340px] w-[340px] items-center justify-center overflow-hidden rounded-full border border-cyan-300/30 bg-[#071525] p-2 shadow-[0_30px_65px_rgba(34,211,238,.28)] sm:h-[390px] sm:w-[390px] lg:h-[410px] lg:w-[410px]">
+      {/* Escena central */}
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-5 py-10 sm:px-8 lg:grid-cols-12 lg:py-14">
+        {/* Portal holográfico de Mowy */}
+        <section className="flex flex-col items-center text-center lg:col-span-6">
+          <div className="relative flex h-72 w-72 items-center justify-center sm:h-80 sm:w-80">
+            <div className="orbit-ring absolute inset-0 rounded-full border border-dashed border-cyan-300/40" />
+            <div className="absolute inset-3 rounded-full bg-gradient-to-tr from-violet-500/20 via-cyan-400/15 to-transparent blur-xl" />
+            <div className="portal-hover relative h-60 w-60 overflow-hidden rounded-full border-2 border-cyan-300/45 bg-[#071629] shadow-[0_0_60px_rgba(34,211,238,.28)] sm:h-68 sm:w-68">
               <img
-                src="/referencias/mowy-login.jpg"
-                alt="Mowy, la mascota oficial de MowBot"
-                className="h-full w-full rounded-full object-cover"
+                src={currentScene.src}
+                alt={`Mowy en modo ${currentScene.label}`}
+                onError={(e) => {
+                  e.currentTarget.src = "/referencias/MowBot%20(1)-removebg.png";
+                }}
+                className="h-full w-full object-cover"
               />
             </div>
+          </div>
 
-            <div className="login-bubble absolute bottom-[13%] left-[2%] z-20 max-w-[195px] rounded-2xl rounded-tl-sm border border-cyan-300/30 bg-[#0c1d34]/95 px-4 py-3 shadow-[0_16px_42px_rgba(0,0,0,.4)] backdrop-blur-xl sm:left-[4%] sm:max-w-[235px] sm:px-5 sm:py-4">
-              <p className="text-sm leading-5 text-blue-50 sm:text-base">Respondo en segundos, 24/7.</p>
-              <span aria-hidden="true" className="absolute right-3 top-3 h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]" />
-            </div>
+          <p className="mt-6 max-w-sm text-lg font-extrabold italic text-cyan-100">“{currentScene.quote}”</p>
+
+          <div className="mt-4 flex gap-2" role="group" aria-label="Cambiar escena de Mowy">
+            {(Object.keys(SCENES) as Scene[]).map((key) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setScene(key)}
+                className={
+                  scene === key
+                    ? "rounded-full border border-cyan-300/60 bg-cyan-400/20 px-4 py-1.5 text-xs font-bold text-cyan-100 shadow-[0_0_18px_rgba(34,211,238,.25)]"
+                    : "rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold text-slate-400 hover:border-cyan-300/35 hover:text-white"
+                }
+              >
+                {SCENES[key].label}
+              </button>
+            ))}
           </div>
         </section>
 
-        <section className="relative flex items-center justify-center border-t border-cyan-100/10 bg-[#060917]/95 px-4 py-10 sm:px-8 lg:min-h-screen lg:border-l lg:border-t-0 lg:px-10 xl:px-16">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(34,211,238,.14),transparent_62%)]" />
+        {/* Cápsula de acceso */}
+        <section className="lg:col-span-6">
           <div
             ref={authPanelRef}
             id="panel-acceso"
-            className="relative z-10 w-full max-w-[500px] scroll-mt-[112px] rounded-[28px] border border-cyan-300/20 bg-gradient-to-b from-[#13223b]/95 via-[#0d182d]/95 to-[#081120]/95 p-6 shadow-[0_28px_90px_rgba(0,0,0,.55)] backdrop-blur-2xl sm:p-9 lg:p-10"
+            className="mx-auto w-full max-w-md rounded-[32px] border border-cyan-300/25 bg-gradient-to-b from-[#0d1c35]/95 via-[#091324]/95 to-[#050b16]/95 p-6 shadow-[0_30px_90px_rgba(0,0,0,.65)] backdrop-blur-2xl sm:p-9"
           >
-            <div className="mb-8 flex items-center justify-center gap-3">
-              <img src="/referencias/mowy-login-mini.jpg" alt="" className="h-10 w-10 rounded-2xl border border-cyan-300/30 object-cover" />
-              <h2 className="text-center text-3xl font-extrabold tracking-tight text-white sm:text-[2.2rem]">
-                {mode === "login" ? "Bienvenido de nuevo" : "Crea tu cuenta"}
-              </h2>
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.16em] text-cyan-300">
+                <Sparkles size={14} /> MowBot OS
+              </span>
+              <div className="inline-flex rounded-xl border border-white/10 bg-[#050a14] p-1">
+                <button
+                  type="button"
+                  onClick={() => selectMode("login")}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                    mode === "login" ? "bg-cyan-300 text-[#041522]" : "text-slate-400 hover:text-white"
+                  }`}
+                >
+                  Entrar
+                </button>
+                <button
+                  type="button"
+                  onClick={() => selectMode("register")}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                    mode === "register" ? "bg-cyan-300 text-[#041522]" : "text-slate-400 hover:text-white"
+                  }`}
+                >
+                  Crear
+                </button>
+              </div>
             </div>
 
-            <div className="mb-7 grid grid-cols-2 rounded-xl border border-cyan-300/15 bg-[#060b19]/95 p-1">
-              <button
-                type="button"
-                onClick={() => selectMode("login")}
-                aria-pressed={mode === "login"}
-                className={`rounded-lg px-3 py-2.5 text-xs font-bold transition duration-200 ${
-                  mode === "login"
-                    ? "bg-gradient-to-r from-cyan-300 to-sky-300 text-[#051824] shadow-lg shadow-cyan-950/30"
-                    : "text-slate-400 hover:text-white"
-                }`}
-              >
-                Iniciar sesión
-              </button>
-              <button
-                type="button"
-                onClick={() => selectMode("register")}
-                aria-pressed={mode === "register"}
-                className={`rounded-lg px-3 py-2.5 text-xs font-bold transition duration-200 ${
-                  mode === "register"
-                    ? "bg-gradient-to-r from-cyan-300 to-sky-300 text-[#051824] shadow-lg shadow-cyan-950/30"
-                    : "text-slate-400 hover:text-white"
-                }`}
-              >
-                Crear cuenta
-              </button>
-            </div>
+            <h1 className="mt-6 text-3xl font-black tracking-tight text-white">
+              {mode === "login" ? "Accede a tu espacio" : "Crea tu cuenta"}
+            </h1>
+            <p className="mt-1.5 text-sm text-slate-400">
+              {mode === "login"
+                ? "Centraliza chats y automatizaciones sin perder el toque humano."
+                : "Registra tu correo y confirma el enlace para activar tu espacio."}
+            </p>
 
             {!configured ? (
-              <div className="rounded-2xl border border-amber-400/20 bg-amber-400/[.06] p-4 text-sm leading-6 text-amber-200">
+              <div className="mt-6 rounded-2xl border border-amber-400/25 bg-amber-400/10 p-4 text-sm text-amber-200">
                 La autenticación todavía no está configurada. Añade la URL del proyecto Supabase y su clave pública en las variables de entorno de Cloudflare.
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <label className="block text-xs font-semibold text-blue-100/85">
-                  Correo electrónico
+              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                <div className="relative">
+                  <Mail size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-cyan-300/70" />
                   <input
                     required
                     type="email"
                     autoComplete="email"
                     value={email}
-                    onChange={(event) => setEmail(event.target.value)}
+                    onChange={(e) => setEmail(e.target.value)}
                     placeholder="nombre@empresa.com"
-                    className="mt-2.5 w-full rounded-xl border border-cyan-300/20 bg-[#050b18] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 hover:border-cyan-300/40 focus:border-cyan-300 focus:ring-4 focus:ring-cyan-300/[.14]"
+                    className="w-full rounded-2xl border border-white/15 bg-[#050b18] py-3.5 pl-11 pr-4 text-sm text-white outline-none transition focus:border-cyan-300 focus:ring-4 focus:ring-cyan-300/15"
                   />
-                </label>
-                <label className="block text-xs font-semibold text-blue-100/85">
-                  Contraseña
+                </div>
+
+                <div className="relative">
+                  <Lock size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-cyan-300/70" />
                   <input
                     required
                     type="password"
                     minLength={mode === "register" ? 8 : 1}
                     autoComplete={mode === "register" ? "new-password" : "current-password"}
                     value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    placeholder={mode === "register" ? "Crea una contraseña (mín. 8 caracteres)" : "Tu contraseña"}
-                    className="mt-2.5 w-full rounded-xl border border-cyan-300/20 bg-[#050b18] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-slate-600 hover:border-cyan-300/40 focus:border-cyan-300 focus:ring-4 focus:ring-cyan-300/[.14]"
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder={mode === "register" ? "Contraseña (mín. 8 caracteres)" : "Tu contraseña"}
+                    className="w-full rounded-2xl border border-white/15 bg-[#050b18] py-3.5 pl-11 pr-4 text-sm text-white outline-none transition focus:border-cyan-300 focus:ring-4 focus:ring-cyan-300/15"
                   />
-                  {mode === "register" && <span className="mt-2 block text-[11px] text-slate-500">Usa al menos 8 caracteres.</span>}
-                </label>
+                </div>
 
                 {mode === "login" && (
                   <div className="flex justify-end">
@@ -263,9 +283,9 @@ export default function LoginPage() {
                       type="button"
                       onClick={resetPassword}
                       disabled={busy}
-                      className="text-xs font-semibold text-cyan-200 transition hover:text-white disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-200 transition hover:text-white disabled:opacity-50"
                     >
-                      ¿Olvidaste tu contraseña?
+                      <KeyRound size={13} /> Recuperar contraseña
                     </button>
                   </div>
                 )}
@@ -274,10 +294,10 @@ export default function LoginPage() {
                   <p
                     role="status"
                     aria-live="polite"
-                    className={`rounded-xl border p-3 text-xs leading-5 ${
+                    className={`rounded-2xl border p-3.5 text-xs leading-5 ${
                       messageType === "error"
-                        ? "border-rose-400/25 bg-rose-400/[.08] text-rose-200"
-                        : "border-cyan-300/25 bg-cyan-300/[.08] text-cyan-100"
+                        ? "border-rose-400/30 bg-rose-400/10 text-rose-200"
+                        : "border-cyan-300/30 bg-cyan-300/10 text-cyan-100"
                     }`}
                   >
                     {message}
@@ -287,32 +307,16 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={busy}
-                  className="w-full rounded-xl bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-300 px-4 py-3.5 text-sm font-extrabold text-[#051824] shadow-lg shadow-cyan-950/35 transition duration-200 hover:brightness-110 disabled:cursor-wait disabled:opacity-55"
+                  className="w-full rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-300 to-violet-300 px-4 py-3.5 text-sm font-black text-[#041522] shadow-[0_12px_35px_rgba(34,211,238,.28)] transition hover:brightness-110 disabled:cursor-wait disabled:opacity-55"
                 >
                   {busy ? "Procesando..." : mode === "login" ? "Iniciar sesión" : "Crear mi cuenta"}
                 </button>
-                {mode === "register" ? (
-                  <p className="text-center text-[11px] leading-5 text-slate-500">
-                    Te enviaremos un correo para confirmar tu dirección y activar la cuenta.
-                  </p>
-                ) : (
-                  <p className="text-center text-[11px] leading-5 text-slate-500">
-                    ¿Todavía no tienes una cuenta?{" "}
-                    <button
-                      type="button"
-                      onClick={() => selectMode("register")}
-                      className="font-bold text-cyan-300 transition hover:text-cyan-100"
-                    >
-                      Regístrate gratis
-                    </button>
-                  </p>
-                )}
               </form>
             )}
 
-            <div className="mt-8 flex items-center justify-center gap-2 border-t border-cyan-300/10 pt-5 text-[10px] text-slate-500">
-              <Bot size={13} className="text-cyan-300" />
-              <span>MowBot · Acceso seguro a tu espacio de trabajo</span>
+            <div className="mt-6 flex items-center justify-center gap-2 border-t border-white/10 pt-4 text-[11px] text-slate-400">
+              <Bot size={14} className="text-cyan-300" />
+              <span>MowBot · Soporte: MowBotOfficial@gmail.com</span>
             </div>
           </div>
         </section>
