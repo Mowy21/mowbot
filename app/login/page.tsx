@@ -123,55 +123,50 @@ export default function LoginPage() {
         <Link href="/" className="text-xs font-medium text-zinc-400 transition hover:text-cyan-200 sm:text-sm">Volver al inicio</Link>
       </header>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1320px] items-center gap-10 px-5 pb-14 pt-4 sm:px-10 lg:min-h-[calc(100vh-170px)] lg:grid-cols-[1.08fr_.92fr] lg:gap-14 lg:px-14 lg:pb-16">
-        <section className="relative flex min-h-[470px] flex-col justify-center overflow-hidden rounded-[2rem] border border-cyan-300/15 bg-gradient-to-br from-[#07335a] via-[#082347] to-[#07142b] px-7 py-9 shadow-[0_30px_100px_rgba(0,0,0,.32)] sm:px-10 sm:py-12">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-cyan-400/15 blur-3xl" />
-          <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl" />
-          <div className="relative z-10 max-w-[440px]">
-            <p className="text-[10px] font-bold tracking-[.24em] text-cyan-200 sm:text-xs">MOWBOT · BUSINESS OS</p>
-            <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-[-.045em] text-white sm:text-5xl xl:text-[3.6rem]">
-              Tu negocio,
-              <br />
-              <span className="bg-gradient-to-r from-teal-200 via-cyan-300 to-blue-400 bg-clip-text text-transparent">en movimiento.</span>
-            </h1>
-            <p className="mt-5 max-w-md text-sm leading-7 text-blue-100/75 sm:text-base">
-              Conversaciones, automatizaciones y herramientas para que tu operación avance desde un solo lugar.
-            </p>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              {[
-                ["01", "Atiende mejor", "Centraliza tus conversaciones."],
-                ["02", "Automatiza", "Deja que tu asistente te ayude."],
-                ["03", "Organiza", "Ten el contexto a la mano."],
-                ["04", "Crece", "Toma decisiones con claridad."],
-              ].map(([number, title, detail]) => (
-                <div key={number} className="rounded-2xl border border-white/10 bg-white/[.045] p-4 backdrop-blur-sm">
-                  <span className="text-[10px] font-bold tracking-[.18em] text-cyan-300">{number}</span>
-                  <p className="mt-2 text-sm font-semibold text-white">{title}</p>
-                  <p className="mt-1 text-xs leading-5 text-blue-100/60">{detail}</p>
-                </div>
-              ))}
-            </div>
+      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] items-stretch gap-5 px-4 pb-8 pt-2 sm:px-7 lg:min-h-[calc(100vh-150px)] lg:grid-cols-[1.55fr_.95fr] lg:gap-5 lg:px-10 lg:pb-8">
+        <section className="relative flex min-h-[650px] flex-col overflow-hidden rounded-[1.65rem] border border-cyan-300/35 bg-gradient-to-br from-[#07345d] via-[#061b39] to-[#04132b] px-7 py-8 shadow-[0_25px_90px_rgba(0,105,220,.18)] sm:px-10 sm:py-10">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-cyan-400/20 blur-[90px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-28 -left-24 h-[26rem] w-[26rem] rounded-full bg-blue-600/25 blur-[90px]" />
+          <div className="relative z-10 flex items-center gap-4">
+            <img src="/mowbot-logo.svg" alt="" className="h-[4.2rem] w-auto sm:h-[5.4rem]" />
+            <div><p className="text-3xl font-black tracking-tight text-white sm:text-4xl">MowBot</p><p className="text-sm tracking-[.22em] text-blue-100/80 sm:text-base">Business OS</p></div>
           </div>
-          <div className="pointer-events-none absolute -bottom-5 -right-8 w-[45%] max-w-[310px] opacity-95 sm:-bottom-8 sm:right-0 sm:w-[43%]">
-            <img src="/mowbot-otter.svg" alt="Nutria mascota de MowBot" className="h-auto w-full drop-shadow-[0_18px_35px_rgba(0,195,255,.2)]" />
+          <div className="relative z-10 mt-8 max-w-[390px]">
+            <h1 className="text-4xl font-black italic leading-[1.04] tracking-[-.045em] text-white sm:text-[3.25rem]">Tu negocio<br/>más inteligente<br/><span className="bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">con IA</span></h1>
+            <div className="mt-2 h-1.5 w-36 -rotate-6 rounded-full bg-gradient-to-r from-cyan-300 to-blue-500 shadow-[0_0_18px_rgba(0,210,255,.65)]" />
+            <p className="mt-6 max-w-[340px] text-sm leading-6 text-blue-50/85 sm:text-base">Automatiza, vende y crece con el poder de un asistente virtual en WhatsApp, redes y mucho más.</p>
           </div>
-          <div className="relative z-10 mt-10 flex items-center gap-3 sm:mt-12">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-200/20 bg-cyan-300/10 text-lg">✦</span>
-            <p className="text-xs text-blue-100/70">Una plataforma. Más claridad para tu negocio.</p>
+          <div className="relative z-10 mt-6 grid max-w-[290px] gap-3">
+            {[
+              ["⚡", "Vendedor con IA", "Convierte más clientes"],
+              ["▣", "Automatizaciones", "Trabaja por ti 24/7"],
+              ["▥", "Panel completo", "Controla tu negocio"],
+              ["◉", "Soporte dedicado", "Siempre contigo"],
+            ].map(([symbol, title, detail]) => (
+              <div key={title} className="flex items-center gap-3">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-cyan-300/25 bg-blue-500/20 text-xl text-cyan-300 shadow-[0_0_22px_rgba(0,190,255,.13)]">{symbol}</span>
+                <div><p className="text-sm font-bold text-white">{title}</p><p className="text-xs text-blue-100/75">{detail}</p></div>
+              </div>
+            ))}
+          </div>
+          <div className="pointer-events-none absolute bottom-2 right-[-2.5rem] z-10 w-[58%] max-w-[430px] sm:right-[-1rem] sm:w-[56%]">
+            <img src="/mowbot-otter.svg" alt="Nutria, mascota de MowBot" className="h-auto w-full drop-shadow-[0_20px_35px_rgba(0,195,255,.3)]" />
+          </div>
+          <div className="relative z-20 mt-auto flex max-w-[92%] items-center gap-3 rounded-full border border-cyan-300/40 bg-[#06345b]/90 px-4 py-3 shadow-[0_0_28px_rgba(0,190,255,.16)] backdrop-blur">
+            <span className="text-lg">🚀</span><p className="text-xs font-semibold text-white sm:text-sm">Únete a miles de negocios que ya confían en MowBot</p><span className="ml-auto grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 text-lg text-[#03172c]">›</span>
           </div>
         </section>
 
-        <section className="flex items-center justify-center py-4 lg:py-10">
-          <div className="w-full max-w-[440px] rounded-[2rem] border border-white/10 bg-[#0b1221]/90 p-6 shadow-[0_30px_100px_rgba(0,0,0,.38)] backdrop-blur-xl sm:p-9">
+        <section className="flex items-center justify-center py-2 lg:py-0">
+          <div className="w-full max-w-[540px] rounded-[1.65rem] border border-white/15 bg-gradient-to-b from-[#0a1325]/95 to-[#07101f]/95 p-6 shadow-[0_25px_80px_rgba(0,0,0,.42)] backdrop-blur-xl sm:p-9">
             <div className="mb-7">
-              <p className="text-[10px] font-bold tracking-[.22em] text-cyan-300">TU ESPACIO DE TRABAJO</p>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-[1.9rem]">
+              <h2 className="text-center text-3xl font-bold tracking-tight text-white sm:text-[2.2rem]">
                 {mode === "login" ? "Bienvenido de nuevo" : "Crea tu cuenta"}
               </h2>
-              <p className="mt-2 text-sm leading-6 text-zinc-400">
+              <p className="mt-3 text-center text-sm leading-6 text-blue-100/80">
                 {mode === "login"
-                  ? "Inicia sesión y continúa donde lo dejaste."
-                  : "Empieza a organizar tu negocio con MowBot."}
+                  ? "Tu negocio sigue avanzando. Inicia sesión para continuar donde lo dejaste."
+                  : "Crea tu espacio de trabajo y empieza a avanzar con MowBot."}
               </p>
             </div>
 
