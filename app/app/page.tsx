@@ -363,7 +363,7 @@ export default async function WorkspacePage() {
                         aria-hidden="true"
                         className="h-12 w-12 rounded-2xl border border-cyan-300/35 object-cover shadow-[0_0_18px_rgba(34,211,238,.22)] transition group-hover:scale-105"
                       />
-                      <span className={\`rounded-full border px-3 py-1 text-[10px] font-semibold \${badgeClass}\`}>
+                      <span className={`rounded-full border px-3 py-1 text-[10px] font-semibold ${badgeClass}`}>
                         {mod.status}
                       </span>
                     </div>
