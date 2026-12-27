@@ -96,7 +96,6 @@ export default function HomePage() {
                 <span className="mt-2 text-[8px] font-bold uppercase tracking-[.22em] text-cyan-100/80 sm:text-[9px]">Tu aliado digital</span>
                 <span className="mt-2 h-px w-16 bg-gradient-to-r from-transparent via-cyan-300/90 to-transparent"/>
               </div>
-            </div>
           </div>
 
           <div className="relative z-20 order-3 flex items-center justify-center lg:justify-end">
