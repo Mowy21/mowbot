@@ -95,13 +95,17 @@ export default function HomePage() {
             <div className="absolute left-1/2 top-1/2 h-[68%] w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-cyan-300/15 via-blue-500/10 to-transparent blur-2xl"/>
             <div className="absolute left-[8%] top-[15%] grid h-9 w-9 place-items-center rounded-xl border border-cyan-200/30 bg-[#0b2944]/90 text-cyan-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><Sparkles size={17}/></div>
             <div className="absolute bottom-[17%] right-[7%] grid h-10 w-10 place-items-center rounded-xl border border-blue-200/30 bg-[#10294a]/90 text-blue-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><ShieldCheck size={18}/></div>
-            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[570px] w-auto max-w-full scale-[1.04] object-contain drop-shadow-[0_30px_42px_rgba(0,0,0,.58)] sm:h-[730px] lg:h-[680px]"/>
-            <div className="pointer-events-none relative z-20 -mt-12 flex items-center justify-center gap-2 text-center sm:-mt-16 lg:-mt-[4.5rem]">
-                <span className="absolute -left-5 -top-2 h-8 w-8 rounded-full border border-cyan-200/25 shadow-[0_0_24px_rgba(34,211,238,.22)]"/>
-                <span className="flex items-center gap-1.5 text-[clamp(1.8rem,3vw,2.7rem)] font-black italic leading-none tracking-[-.07em] text-transparent bg-gradient-to-r from-white via-cyan-100 to-cyan-300 bg-clip-text drop-shadow-[0_4px_18px_rgba(34,211,238,.35)]">Mowy<Sparkles size={15} className="mt-[-1.2rem] text-cyan-200"/></span>
-                <span className="mt-2 text-[8px] font-bold uppercase tracking-[.22em] text-cyan-100/80 sm:text-[9px]">Tu aliado digital</span>
-                <span className="mt-2 h-px w-16 bg-gradient-to-r from-transparent via-cyan-300/90 to-transparent"/>
+            <div aria-label="Identificación de Mowy" className="pointer-events-none absolute left-1/2 top-[1.5%] z-30 flex -translate-x-1/2 flex-col items-center">
+              <span className="h-5 w-1 rounded-full bg-gradient-to-b from-cyan-100/80 to-cyan-400/70 shadow-[0_0_12px_rgba(34,211,238,.35)]"/>
+              <div className="relative flex min-w-[154px] items-center justify-center gap-2 rounded-xl border border-cyan-100/55 bg-gradient-to-b from-[#1b4665] via-[#0d2b48] to-[#071a30] px-4 py-2 shadow-[0_10px_28px_rgba(0,0,0,.45),0_0_24px_rgba(34,211,238,.22)] ring-1 ring-white/10">
+                <span className="absolute left-2 top-1.5 h-1.5 w-1.5 rounded-full border border-cyan-100/60"/>
+                <span className="absolute right-2 top-1.5 h-1.5 w-1.5 rounded-full border border-cyan-100/60"/>
+                <span className="text-lg font-black italic leading-none tracking-wide text-white drop-shadow-[0_2px_8px_rgba(34,211,238,.45)]">Mowy</span>
+                <span className="h-5 w-px bg-cyan-200/35"/>
+                <span className="text-[7px] font-extrabold uppercase leading-[1.35] tracking-[.13em] text-cyan-100">Tu aliado<br/>digital</span>
               </div>
+            </div>
+            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[570px] w-auto max-w-full scale-[1.04] object-contain drop-shadow-[0_30px_42px_rgba(0,0,0,.58)] sm:h-[730px] lg:h-[680px]"/>
           </div>
 
           <div className="relative z-20 order-3 flex items-center justify-center lg:justify-end">
