@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -24,6 +24,16 @@ import {
   X,
   Zap,
 } from "lucide-react";
+
+const OTTER_SET = [
+  "/referencias/mowy-perch.jpg",
+  "/referencias/mowy-wave.jpg",
+  "/referencias/mowy-note.jpg",
+  "/referencias/mowy-shield.jpg",
+  "/referencias/mowy-stars.jpg",
+  "/referencias/mowy-cheer.jpg",
+  "/referencias/mowy-crown.jpg",
+];
 
 type MowyMoodId = "atenta" | "rapida" | "cuidada";
 type ScenarioKey = "catalogo" | "envios" | "humano";
@@ -224,15 +234,25 @@ function MowyBadge({
 }
 
 function OtterPerch({
-  src,
   align = "right",
+  startIndex = 0,
 }: {
-  src: string;
   align?: "left" | "right";
+  startIndex?: number;
 }) {
+  const [imageIndex, setImageIndex] = useState(startIndex % OTTER_SET.length);
+
+  useEffect(() => {
+    const rotation = window.setInterval(() => {
+      setImageIndex((current) => (current + 1) % OTTER_SET.length);
+    }, 2600);
+
+    return () => window.clearInterval(rotation);
+  }, []);
+
   return (
     <img
-      src={src}
+      src={OTTER_SET[imageIndex]}
       alt=""
       aria-hidden="true"
       onError={(e) => {
@@ -828,9 +848,7 @@ export default function HomePage() {
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-7 pt-9 backdrop-blur-xl">
-              <OtterPerch src="/referencias/mowy-crown.jpg" align="right" />
-
-              <OtterPerch src="/referencias/mowy-crown.jpg" align="right" />
+              <OtterPerch align="right" startIndex={0} />
 
               <div>
                 <div className="flex items-center justify-between">
@@ -864,7 +882,7 @@ export default function HomePage() {
             </div>
 
             <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/50 bg-gradient-to-b from-cyan-400/15 to-[#081120] p-7 pt-9 shadow-2xl shadow-cyan-500/10">
-              <OtterPerch src="/referencias/mowy-crown.jpg" align="left" />
+              <OtterPerch align="left" startIndex={2} />
 
               <div>
                 <div className="flex items-center justify-between">
@@ -899,6 +917,7 @@ export default function HomePage() {
             </div>
 
             <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/80 to-[#081120]/95 p-7 pt-9 backdrop-blur-xl">
+              <OtterPerch align="right" startIndex={4} />
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-xl font-bold text-white">Profesional</h3>
