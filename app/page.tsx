@@ -841,7 +841,15 @@ export default function HomePage() {
       </section>
 
       {/* Plans */}
-      <section id="planes" className="border-y border-white/10 bg-[#081120]/40 py-16 sm:py-24">
+      <div className="mx-auto -mb-3 w-full max-w-4xl overflow-hidden rounded-t-3xl border-x border-t border-cyan-300/25 bg-[#061426]/90">
+  <img
+    src="/referencias/mowy-rail-strip.jpg"
+    alt=""
+    aria-hidden="true"
+    className="h-16 w-full object-cover object-bottom opacity-95 sm:h-20"
+  />
+</div>
+<section id="planes" className="border-y border-white/10 bg-[#081120]/40 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="flex items-center gap-3.5">
@@ -891,6 +899,12 @@ export default function HomePage() {
 
             <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/50 bg-gradient-to-b from-cyan-400/15 to-[#081120] p-7 pt-10 shadow-2xl shadow-cyan-500/10">
               <BorderTopper src={CARD_OTTERS.plan2} side="left" />
+              <img
+                src="/referencias/mowy-corner.jpg"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-2 -top-2 h-14 w-14 rounded-tl-xl rounded-br-3xl border border-cyan-300/35 object-cover shadow-[0_0_20px_rgba(34,211,238,.25)]"
+              />
 
               <div>
                 <div className="flex items-center justify-between">
