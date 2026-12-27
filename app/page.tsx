@@ -265,9 +265,6 @@ export default function HomePage() {
   const [conversations, setConversations] = useState<Conversation[]>(initialConversations);
   const [handedOff, setHandedOff] = useState<boolean[]>([false, false, false]);
   const [chatInput, setChatInput] = useState("");
-  const [authModalMode, setAuthModalMode] = useState<"login" | "trial" | null>(null);
-  const [authEmail, setAuthEmail] = useState("");
-  const [authCompany, setAuthCompany] = useState("");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const notify = (msg: string) => {
@@ -351,14 +348,6 @@ export default function HomePage() {
     notify("Correo MowBotOfficial@gmail.com copiado.");
   };
 
-  const handleAuthSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setAuthModalMode(null);
-    setAuthEmail("");
-    setAuthCompany("");
-    notify("Datos registrados en vista previa. Usa /login para acceder a tu cuenta.");
-  };
-
   const currentConv = conversations[activeConvIdx];
   const currentMood = mowyMoods.find((m) => m.id === mowyMood) ?? mowyMoods[0];
 
@@ -381,87 +370,6 @@ export default function HomePage() {
         >
           <span className="h-2 w-2 rounded-full bg-cyan-300" />
           <span>{toastMessage}</span>
-        </div>
-      )}
-
-      {/* Modal de acceso / prueba */}
-      {authModalMode && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="auth-title"
-        >
-          <div className="relative w-full max-w-md rounded-3xl border border-cyan-300/20 bg-gradient-to-b from-[#0e1b30]/95 to-[#081120]/95 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
-            <button
-              type="button"
-              onClick={() => setAuthModalMode(null)}
-              aria-label="Cerrar ventana"
-              className="absolute right-5 top-5 rounded-xl border border-white/10 bg-white/5 p-2 text-slate-300 transition hover:border-cyan-300/40 hover:text-white"
-            >
-              <X size={16} />
-            </button>
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-200">
-              <Sparkles size={14} />
-              <span>{authModalMode === "trial" ? "Prueba 7 días · Plan Inicial" : "Acceso a MowBot OS"}</span>
-            </div>
-            <h3 id="auth-title" className="mt-4 text-2xl font-bold text-white">
-              {authModalMode === "trial" ? "Activa tu prueba de 7 días" : "Inicia sesión en tu espacio"}
-            </h3>
-            <p className="mt-2 text-sm text-slate-300">
-              Conecta tu negocio y gestiona tus conversaciones desde un solo lugar.
-            </p>
-            <form onSubmit={handleAuthSubmit} className="mt-6 space-y-4">
-              <div>
-                <label
-                  htmlFor="auth-email"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-400"
-                >
-                  Correo de trabajo
-                </label>
-                <input
-                  id="auth-email"
-                  type="email"
-                  required
-                  value={authEmail}
-                  onChange={(e) => setAuthEmail(e.target.value)}
-                  placeholder="equipo@tunegocio.com"
-                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#040914]/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-300 focus:outline-none"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="auth-company"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-400"
-                >
-                  Nombre del negocio
-                </label>
-                <input
-                  id="auth-company"
-                  type="text"
-                  required
-                  value={authCompany}
-                  onChange={(e) => setAuthCompany(e.target.value)}
-                  placeholder="Ej. Clínica Surco / Tienda Mow"
-                  className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#040914]/80 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-300 focus:outline-none"
-                />
-              </div>
-              <div className="flex flex-col gap-2.5 sm:flex-row">
-                <button
-                  type="submit"
-                  className="flex-1 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
-                >
-                  Continuar
-                </button>
-                <Link
-                  href="/login"
-                  className="inline-flex items-center justify-center rounded-xl border border-cyan-300/35 bg-cyan-400/10 px-5 py-3.5 text-sm font-bold text-cyan-200 transition hover:bg-cyan-400/20"
-                >
-                  Ir a /login
-                </Link>
-              </div>
-            </form>
-          </div>
         </div>
       )}
 
@@ -598,18 +506,17 @@ export default function HomePage() {
                 limpia y rápida. Diseñada para operar sin fricción y escalar con tu equipo.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => setAuthModalMode("trial")}
+                <Link
+                  href="/login"
                   className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-xl shadow-cyan-500/20 transition hover:-translate-y-0.5"
                 >
                   <Rocket size={16} /> Comenzar prueba (7 días · Inicial)
-                </button>
+                </Link>
                 <a
                   href="#producto"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-cyan-300/40 hover:bg-cyan-400/10"
                 >
-                  <Play size={16} className="text-cyan-300" /> Ver demo interactiva
+                  <Play size={16} className="text-cyan-300" /> Conoce más
                 </a>
               </div>
               <div className="mt-8 flex flex-wrap gap-6 text-xs text-slate-400">
@@ -849,13 +756,12 @@ export default function HomePage() {
                   </li>
                 </ul>
               </div>
-              <button
-                type="button"
-                onClick={() => setAuthModalMode("trial")}
-                className="mt-8 w-full rounded-xl border border-cyan-300/40 bg-cyan-400/10 py-3 text-sm font-bold text-cyan-200 transition hover:bg-cyan-400/20"
+              <Link
+                href="/login"
+                className="mt-8 block w-full rounded-xl border border-cyan-300/40 bg-cyan-400/10 py-3 text-center text-sm font-bold text-cyan-200 transition hover:bg-cyan-400/20"
               >
                 Probar Inicial
-              </button>
+              </Link>
             </div>
 
             <div className="relative flex flex-col justify-between overflow-visible rounded-3xl border border-cyan-300/50 bg-gradient-to-b from-cyan-400/15 to-[#081120] p-7 pt-10 shadow-2xl shadow-cyan-500/10">
