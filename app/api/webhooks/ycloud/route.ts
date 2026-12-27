@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
-import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
 
@@ -55,10 +55,7 @@ async function verifySignature(rawBody: string, header: string, secret: string) 
 
 export async function POST(request: Request) {
   const signingSecret = process.env.YCLOUD_WEBHOOK_SIGNING_SECRET;
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-  if (!signingSecret || !supabaseUrl || !serviceRoleKey) {
+  if (!signingSecret || !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
     return NextResponse.json({ error: "Webhook no configurado." }, { status: 503 });
   }
 
@@ -95,9 +92,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ received: true });
   }
 
-  const supabase = createSupabaseClient(supabaseUrl, serviceRoleKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
+  const supabase = createAdminClient();
 
   const { error: eventError } = await supabase.from("webhook_events").insert({
     provider: "ycloud",
