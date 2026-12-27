@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760" fill="none">
+<defs>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#163C60" stop-opacity=".96"/><stop offset=".52" stop-color="#0A2039" stop-opacity=".94"/><stop offset="1" stop-color="#061426" stop-opacity=".98"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8BF4FF"/><stop offset=".45" stop-color="#25C8F4"/><stop offset="1" stop-color="#3977FF"/></linearGradient>
+ <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#102D49"/><stop offset="1" stop-color="#07182B"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8AF7FF"/><stop offset=".5" stop-color="#20D4F5"/><stop offset="1" stop-color="#438CFF"/></linearGradient>
+ <linearGradient id="bubble" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1C5276"/><stop offset="1" stop-color="#10314F"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="drop" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="18"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="560" cy="660" rx="430" ry="46" fill="#06BDEB" opacity=".18" filter="url(#shadow)"/>
+<circle cx="550" cy="370" r="290" stroke="#24C9F5" stroke-opacity=".15" stroke-width="1.5"/>
+<circle cx="550" cy="370" r="248" stroke="#68E8FF" stroke-opacity=".2" stroke-width="1.2" stroke-dasharray="5 13"/>
+<path d="M104 550C218 655 407 701 590 650C787 595 883 464 958 308" stroke="url(#edge)" stroke-width="4" stroke-linecap="round" opacity=".55" filter="url(#glow)"/>
+<!-- floating automation panel -->
+<g transform="translate(92 115) rotate(-7 150 76)" filter="url(#drop)">
+ <rect width="300" height="150" rx="27" fill="url(#glass)" stroke="url(#edge)" stroke-opacity=".75" stroke-width="2"/>
+ <rect x="15" y="15" width="270" height="120" rx="19" stroke="#9BEFFF" stroke-opacity=".12"/>
+ <rect x="27" y="34" width="58" height="58" rx="17" fill="#0C4568" stroke="#4BDDF8" stroke-opacity=".55"/>
+ <path d="M42 73V60M56 73V49M70 73V40" stroke="url(#cyan)" stroke-width="8" stroke-linecap="round"/>
+ <text x="105" y="55" fill="#F2FBFF" font-family="Arial,sans-serif" font-size="19" font-weight="700">Automatización</text>
+ <text x="105" y="81" fill="#F2FBFF" font-family="Arial,sans-serif" font-size="19" font-weight="700">inteligente</text>
+ <text x="105" y="111" fill="#8EB7D0" font-family="Arial,sans-serif" font-size="12">Flujos conectados · siempre activos</text>
+</g>
+<!-- 24/7 panel -->
+<g transform="translate(55 300) rotate(-4 142 64)" filter="url(#drop)">
+ <rect width="284" height="128" rx="25" fill="url(#glass)" stroke="#42DDF8" stroke-opacity=".65" stroke-width="2"/>
+ <rect x="20" y="22" width="58" height="58" rx="17" fill="#0B3C5B" stroke="#38D9F5" stroke-opacity=".55"/>
+ <path d="M38 43h22a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8H49l-10 8v-8h-1a8 8 0 0 1-8-8V51a8 8 0 0 1 8-8Z" fill="url(#cyan)"/>
+ <circle cx="44" cy="56" r="2.5" fill="#08233A"/><circle cx="51" cy="56" r="2.5" fill="#08233A"/><circle cx="58" cy="56" r="2.5" fill="#08233A"/>
+ <text x="96" y="55" fill="#F2FBFF" font-family="Arial,sans-serif" font-size="20" font-weight="700">Atención 24/7</text>
+ <text x="96" y="80" fill="#9DBBD0" font-family="Arial,sans-serif" font-size="13">Respuestas oportunas</text>
+ <circle cx="104" cy="103" r="4" fill="#53E8FF" filter="url(#glow)"/>
+ <text x="116" y="107" fill="#6DEBFF" font-family="Arial,sans-serif" font-size="11">Asistente disponible</text>
+</g>
+<!-- growth mini panel -->
+<g transform="translate(110 485) rotate(5 135 61)" filter="url(#drop)">
+ <rect width="270" height="122" rx="24" fill="url(#glass)" stroke="#579DFF" stroke-opacity=".6" stroke-width="2"/>
+ <rect x="19" y="22" width="57" height="57" rx="16" fill="#102F5A" stroke="#5A9CFF" stroke-opacity=".5"/>
+ <path d="M32 64 45 51 54 57 68 39M57 39h11v11" stroke="#61C9FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="94" y="53" fill="#F2FBFF" font-family="Arial,sans-serif" font-size="18" font-weight="700">Más oportunidades</text>
+ <text x="94" y="78" fill="#9DBBD0" font-family="Arial,sans-serif" font-size="12">Cada conversación cuenta</text>
+ <path d="M95 99h145" stroke="#4B7899" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/>
+ <path d="M95 99h104" stroke="url(#cyan)" stroke-width="4" stroke-linecap="round"/>
+</g>
+<!-- phone -->
+<g transform="translate(690 76) rotate(7 170 300)" filter="url(#drop)">
+ <rect x="0" y="0" width="340" height="590" rx="55" fill="#081525" stroke="url(#edge)" stroke-width="5"/>
+ <rect x="10" y="10" width="320" height="570" rx="47" fill="#102B45" stroke="#A4EDFF" stroke-opacity=".35"/>
+ <rect x="22" y="22" width="296" height="546" rx="39" fill="url(#screen)"/>
+ <path d="M120 24h100a18 18 0 0 1 18 18v7H102v-7a18 18 0 0 1 18-18Z" fill="#030C17"/>
+ <circle cx="208" cy="36" r="4" fill="#203F58"/>
+ <text x="47" y="83" fill="#F2FBFF" font-family="Arial,sans-serif" font-size="18" font-weight="700">MowBot</text>
+ <circle cx="55" cy="115" r="19" fill="#0D4969" stroke="#44DFF8" stroke-opacity=".8"/>
+ <path d="M47 116c4-8 12-8 16 0M48 123h14" stroke="#75EDFF" stroke-width="2.5" stroke-linecap="round"/>
+ <text x="83" y="112" fill="#F4FBFF" font-family="Arial,sans-serif" font-size="13" font-weight="700">Asistente MowBot</text>
+ <circle cx="84" cy="128" r="3.5" fill="#42E3CB"/>
+ <text x="94" y="132" fill="#72C9D6" font-family="Arial,sans-serif" font-size="10">En línea</text>
+ <path d="M39 151h262" stroke="#8CB6D1" stroke-opacity=".16"/>
+ <rect x="39" y="174" width="220" height="91" rx="19" fill="url(#bubble)" stroke="#4ABDE2" stroke-opacity=".25"/>
+ <text x="56" y="202" fill="#E8F8FF" font-family="Arial,sans-serif" font-size="13">¡Hola! Bienvenido(a) 👋</text>
+ <text x="56" y="225" fill="#C7E4F3" font-family="Arial,sans-serif" font-size="12">¿En qué podemos ayudarte</text>
+ <text x="56" y="245" fill="#C7E4F3" font-family="Arial,sans-serif" font-size="12">hoy?</text>
+ <rect x="106" y="282" width="193" height="72" rx="19" fill="#123F61" stroke="#42D7F5" stroke-opacity=".45"/>
+ <text x="122" y="310" fill="#EAFBFF" font-family="Arial,sans-serif" font-size="12">Quiero conocer sus</text>
+ <text x="122" y="331" fill="#EAFBFF" font-family="Arial,sans-serif" font-size="12">servicios.</text>
+ <rect x="39" y="370" width="244" height="103" rx="19" fill="url(#bubble)" stroke="#4ABDE2" stroke-opacity=".25"/>
+ <text x="56" y="398" fill="#E8F8FF" font-family="Arial,sans-serif" font-size="12">¡Claro! Centraliza tus chats,</text>
+ <text x="56" y="419" fill="#C7E4F3" font-family="Arial,sans-serif" font-size="12">automatiza tareas y mantén</text>
+ <text x="56" y="440" fill="#C7E4F3" font-family="Arial,sans-serif" font-size="12">el control de tu negocio.</text>
+ <rect x="39" y="492" width="262" height="48" rx="24" fill="#0B1C2E" stroke="#6DCBE5" stroke-opacity=".35"/>
+ <text x="57" y="521" fill="#688DA7" font-family="Arial,sans-serif" font-size="11">Escribe un mensaje...</text>
+ <circle cx="273" cy="516" r="16" fill="url(#cyan)"/>
+ <path d="m267 516 11-5-4 11-2-4-5-2Z" fill="#062238"/>
+</g>
+<!-- cyan sparks and small data glyphs -->
+<g fill="#6DEAFF" filter="url(#glow)"><circle cx="644" cy="112" r="5"/><circle cx="1000" cy="690" r="4"/><circle cx="412" cy="188" r="3"/><circle cx="510" cy="640" r="4"/></g>
+<path d="M410 122l13-22 13 22M1038 250l15-15 15 15" stroke="#51DFFB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/>
+</svg>
