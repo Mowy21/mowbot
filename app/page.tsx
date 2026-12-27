@@ -105,7 +105,7 @@ export default function HomePage() {
                 <span className="text-[7px] font-extrabold uppercase leading-[1.35] tracking-[.13em] text-cyan-100">Tu aliado<br/>digital</span>
               </div>
             </div>
-            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[570px] w-auto max-w-full scale-[1.04] object-contain drop-shadow-[0_30px_42px_rgba(0,0,0,.58)] sm:h-[730px] lg:h-[680px]"/>
+            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[440px] w-auto max-w-full scale-[1.02] object-contain drop-shadow-[0_30px_42px_rgba(0,0,0,.58)] sm:h-[570px] lg:h-[650px]"/>
           </div>
 
           <div className="relative z-20 order-3 flex items-center justify-center lg:justify-end">
