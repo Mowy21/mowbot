@@ -90,7 +90,14 @@ export default function HomePage() {
             <div className="absolute left-[8%] top-[15%] grid h-9 w-9 place-items-center rounded-xl border border-cyan-200/30 bg-[#0b2944]/90 text-cyan-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><Sparkles size={17}/></div>
             <div className="absolute bottom-[17%] right-[7%] grid h-10 w-10 place-items-center rounded-xl border border-blue-200/30 bg-[#10294a]/90 text-blue-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><ShieldCheck size={18}/></div>
             <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[440px] w-auto max-w-full object-contain drop-shadow-[0_30px_42px_rgba(0,0,0,.58)] sm:h-[580px] lg:h-[500px]"/>
-            <div className="absolute bottom-[2%] left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-2xl border border-cyan-200/35 bg-gradient-to-br from-[#0d3450]/95 via-[#09243d]/95 to-[#07182d]/95 px-5 py-3 text-center shadow-[0_12px_32px_rgba(0,0,0,.45),0_0_24px_rgba(34,211,238,.1)] backdrop-blur-xl"><p className="bg-gradient-to-r from-cyan-200 via-white to-blue-200 bg-clip-text text-sm font-black tracking-wide text-transparent">¡Hola, soy Mowy!</p><p className="mt-1 text-[9px] font-medium tracking-[.14em] text-cyan-100/75">TU ALIADO DIGITAL</p></div>
+            <div className="pointer-events-none absolute right-[1%] top-[7%] z-20 flex items-center gap-2 sm:right-[5%] sm:top-[9%] lg:right-[3%] lg:top-[13%]">
+              <div className="relative flex flex-col items-start">
+                <span className="absolute -left-4 -top-3 h-8 w-8 rounded-full border border-cyan-200/25 shadow-[0_0_24px_rgba(34,211,238,.22)]"/>
+                <span className="flex items-center gap-1.5 text-[clamp(1.8rem,3vw,2.7rem)] font-black italic leading-none tracking-[-.07em] text-transparent bg-gradient-to-r from-white via-cyan-100 to-cyan-300 bg-clip-text drop-shadow-[0_4px_18px_rgba(34,211,238,.35)]">Mowy<Sparkles size={15} className="mt-[-1.2rem] text-cyan-200"/></span>
+                <span className="mt-2 ml-1 text-[8px] font-bold uppercase tracking-[.22em] text-cyan-100/80 sm:text-[9px]">Tu aliado digital</span>
+                <span className="mt-2 ml-1 h-px w-16 bg-gradient-to-r from-cyan-300/90 via-blue-300/60 to-transparent"/>
+              </div>
+            </div>
           </div>
 
           <div className="relative z-20 order-3 flex items-center justify-center lg:justify-end">
