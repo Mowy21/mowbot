@@ -218,13 +218,15 @@ export default async function WorkspacePage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-3.5 py-1.5 text-xs capitalize text-zinc-200 backdrop-blur">
-            <ShieldCheck size={14} className="text-cyan-300" /> Rol · {membership.role}
-          </span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/35 py-1 pl-1.5 pr-3.5 text-xs capitalize text-zinc-200 backdrop-blur">
+              <img src="/referencias/panel-mowy-role.jpg" alt="" aria-hidden="true" className="h-6 w-6 rounded-full object-cover" />
+              <ShieldCheck size={14} className="text-cyan-300" /> Rol · {membership.role}
+            </span>
           <Link
             href="/app/settings"
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-400 to-violet-300 px-4 py-1.5 text-xs font-extrabold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,.35)] transition hover:brightness-110"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-violet-300 py-1 pl-1.5 pr-4 text-xs font-extrabold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,.35)] transition hover:brightness-110"
           >
+            <img src="/referencias/panel-mowy-gear.jpg" alt="" aria-hidden="true" className="h-6 w-6 rounded-full object-cover" />
             <Settings size={14} /> Ajustes
           </Link>
         </div>
@@ -265,7 +267,7 @@ export default async function WorkspacePage() {
 
             <div className="flex w-full shrink-0 flex-col items-center gap-3 rounded-3xl border border-cyan-300/25 bg-[#040914]/85 p-5 shadow-[0_0_40px_rgba(34,211,238,.12)] sm:w-64">
               <div className="relative">
-                <div className="absolute -inset-1.5 rounded-2xl bg-cyan-400/25 blur-md" />
+                <div className="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-cyan-400/35 to-violet-400/35 blur-lg" />
                 <img
                   src="/referencias/panel-mowy-hero.jpg"
                   alt="Mowy en tu espacio de trabajo"
@@ -299,17 +301,17 @@ export default async function WorkspacePage() {
           {kpis.map((item) => (
             <div
               key={item.label}
-              className="flex items-center justify-between rounded-2xl border border-white/10 bg-gradient-to-r from-[#0a192e] to-[#060f1d] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/45 hover:shadow-[0_12px_32px_rgba(34,211,238,.16)]"
+              className="flex items-center justify-between rounded-2xl border border-cyan-300/15 bg-gradient-to-r from-[#0a1d34] via-[#081426] to-[#110e29] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/45 hover:shadow-[0_14px_34px_rgba(34,211,238,.18)]"
             >
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-[.18em] text-zinc-500">{item.label}</span>
+                <span className="text-[10px] font-bold uppercase tracking-[.18em] text-zinc-400">{item.label}</span>
                 <p className={`mt-1.5 text-lg font-extrabold tracking-tight ${item.accent}`}>{item.value}</p>
               </div>
               <img
                 src={item.otter}
                 alt=""
                 aria-hidden="true"
-                className="h-12 w-12 rounded-xl border border-cyan-300/35 object-cover shadow-[0_0_16px_rgba(34,211,238,.2)]"
+                className="h-12 w-12 rounded-2xl border border-cyan-300/35 object-cover shadow-[0_0_18px_rgba(34,211,238,.22)]"
               />
             </div>
           ))}
@@ -389,7 +391,7 @@ export default async function WorkspacePage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <img
-              src="/referencias/panel-mowy-hero.jpg"
+              src="/referencias/panel-mowy-gear.jpg"
               alt=""
               aria-hidden="true"
               className="h-11 w-11 rounded-2xl border border-cyan-300/35 object-cover"
