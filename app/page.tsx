@@ -57,16 +57,16 @@ export default function HomePage() {
       </header>
 
       <section id="inicio" className="relative z-10 mx-auto grid min-h-[650px] max-w-[1500px] items-center gap-4 px-5 py-10 sm:px-8 lg:min-h-[720px] lg:grid-cols-1 lg:gap-8 lg:px-12 lg:py-12">
-        <div className="relative z-20 mx-auto w-full max-w-3xl py-6 text-center lg:mx-0 lg:py-10 lg:text-left">
+        <div className="relative z-20 mx-auto w-full max-w-4xl py-6 text-center lg:mx-auto lg:py-10 lg:text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-gradient-to-r from-cyan-400/15 to-blue-500/10 px-4 py-2.5 text-xs font-semibold text-cyan-100 shadow-[0_0_24px_rgba(0,210,255,.1)]"><Zap size={16} className="fill-cyan-300 text-cyan-300"/> Tu negocio, más inteligente que nunca</div>
           <h1 className="mt-7 overflow-visible text-[clamp(3.7rem,7.6vw,7rem)] font-black italic leading-[1.08] tracking-[-.06em]"><span className="inline-block pr-2 text-white">Mow</span><span className="inline-block bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 bg-clip-text pb-2 pr-5 text-transparent">Bot</span></h1>
           <h2 className="mt-5 text-[clamp(1.65rem,3.4vw,3.1rem)] font-extrabold leading-tight tracking-[-.045em]">Automatiza. Conecta. <span className="text-cyan-300">Crece.</span></h2>
           <p className="mt-6 mx-auto max-w-2xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8 lg:mx-0">La plataforma todo en uno para llevar tu negocio al siguiente nivel. Gestiona tus conversaciones, organiza tu operación y ofrece una atención excepcional con ayuda de IA.</p>
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row lg:justify-center">
             <Link href="/login" className="group inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 px-7 py-4 text-sm font-extrabold text-[#03202b] shadow-[0_12px_35px_rgba(0,190,255,.22)] transition hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(0,190,255,.35)]"><Rocket size={18} className="fill-current"/> Comenzar ahora <ArrowRight size={17} className="transition group-hover:translate-x-1"/></Link>
             <a href="#como-funciona" className="inline-flex items-center justify-center gap-3 rounded-full border border-cyan-300/50 bg-cyan-300/[.04] px-7 py-4 text-sm font-bold text-cyan-50 transition hover:bg-cyan-300/10"><Play size={17} className="fill-cyan-300 text-cyan-300"/> Ver cómo funciona</a>
           </div>
-          <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-[11px] text-slate-400 lg:justify-start"><span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-cyan-300"/> Seguro y confiable</span><span className="inline-flex items-center gap-2"><Zap size={15} className="text-cyan-300"/> Fácil de usar</span><span className="inline-flex items-center gap-2"><Cloud size={15} className="text-cyan-300"/> En la nube</span></div>
+          <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-[11px] text-slate-400 lg:justify-center"><span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-cyan-300"/> Seguro y confiable</span><span className="inline-flex items-center gap-2"><Zap size={15} className="text-cyan-300"/> Fácil de usar</span><span className="inline-flex items-center gap-2"><Cloud size={15} className="text-cyan-300"/> En la nube</span></div>
         </div>
 
         <div className="relative mx-auto grid min-h-[560px] w-full max-w-[1360px] grid-cols-1 items-center gap-5 py-8 sm:min-h-[680px] sm:gap-4 lg:min-h-[650px] lg:grid-cols-[.9fr_2.1fr_.9fr] lg:gap-5 lg:py-0">
@@ -90,7 +90,7 @@ export default function HomePage() {
             <div className="absolute left-[8%] top-[15%] grid h-9 w-9 place-items-center rounded-xl border border-cyan-200/30 bg-[#0b2944]/90 text-cyan-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><Sparkles size={17}/></div>
             <div className="absolute bottom-[17%] right-[7%] grid h-10 w-10 place-items-center rounded-xl border border-blue-200/30 bg-[#10294a]/90 text-blue-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><ShieldCheck size={18}/></div>
             <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[440px] w-auto max-w-full object-contain drop-shadow-[0_30px_42px_rgba(0,0,0,.58)] sm:h-[580px] lg:h-[500px]"/>
-            <div className="absolute bottom-[3%] left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-cyan-200/35 bg-[#06182b]/95 px-4 py-2.5 text-[10px] font-extrabold text-cyan-50 shadow-[0_12px_32px_rgba(0,0,0,.45)] backdrop-blur-xl"><Sparkles size={13} className="text-cyan-300"/> Tu aliado digital</div>
+            <div className="absolute bottom-[2%] left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-2xl border border-cyan-200/35 bg-gradient-to-br from-[#0d3450]/95 via-[#09243d]/95 to-[#07182d]/95 px-5 py-3 text-center shadow-[0_12px_32px_rgba(0,0,0,.45),0_0_24px_rgba(34,211,238,.1)] backdrop-blur-xl"><p className="bg-gradient-to-r from-cyan-200 via-white to-blue-200 bg-clip-text text-sm font-black tracking-wide text-transparent">¡Hola, soy Mowy!</p><p className="mt-1 text-[9px] font-medium tracking-[.14em] text-cyan-100/75">TU ALIADO DIGITAL</p></div>
           </div>
 
           <div className="relative z-20 order-3 flex items-center justify-center lg:justify-end">
