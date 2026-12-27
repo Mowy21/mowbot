@@ -69,7 +69,7 @@ export default function HomePage() {
           <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3 text-[11px] text-slate-400 lg:justify-start"><span className="inline-flex items-center gap-2"><ShieldCheck size={15} className="text-cyan-300"/> Seguro y confiable</span><span className="inline-flex items-center gap-2"><Zap size={15} className="text-cyan-300"/> Fácil de usar</span><span className="inline-flex items-center gap-2"><Cloud size={15} className="text-cyan-300"/> En la nube</span></div>
         </div>
 
-        <div className="relative mx-auto grid min-h-[560px] w-full max-w-[940px] grid-cols-1 items-center gap-5 py-8 sm:min-h-[650px] sm:gap-4 lg:min-h-[700px] lg:grid-cols-[1fr_1.08fr_1fr] lg:gap-3 lg:py-0">
+        <div className="relative mx-auto grid min-h-[560px] w-full max-w-[1060px] grid-cols-1 items-center gap-5 py-8 sm:min-h-[680px] sm:gap-4 lg:min-h-[760px] lg:grid-cols-[.9fr_1.35fr_.9fr] lg:gap-4 lg:py-0">
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/[.10] blur-[90px]"/>
           <div className="relative z-20 order-2 flex flex-col gap-3 sm:flex-row lg:order-1 lg:flex-col lg:justify-center">
             <article className="group relative flex min-h-[112px] flex-1 items-center gap-4 overflow-hidden rounded-[22px] border border-cyan-200/25 bg-gradient-to-br from-[#123858]/95 via-[#0b2742]/95 to-[#071a30]/95 p-4 shadow-[0_18px_45px_rgba(0,0,0,.38)] backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:border-cyan-200/55 hover:shadow-[0_20px_55px_rgba(0,190,255,.13)] lg:rotate-[-2deg]">
@@ -84,12 +84,12 @@ export default function HomePage() {
             </article>
           </div>
 
-          <div className="relative z-10 order-1 flex min-h-[360px] items-center justify-center sm:min-h-[470px] lg:order-2 lg:min-h-[620px]">
+          <div className="relative z-10 order-1 flex min-h-[390px] items-center justify-center sm:min-h-[520px] lg:order-2 lg:min-h-[720px]">
             <div className="absolute left-1/2 top-1/2 h-[82%] w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-300/15 shadow-[0_0_75px_rgba(34,211,238,.12),inset_0_0_55px_rgba(34,211,238,.05)]"/>
             <div className="absolute left-1/2 top-1/2 h-[68%] w-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-cyan-300/15 via-blue-500/10 to-transparent blur-2xl"/>
             <div className="absolute left-[8%] top-[15%] grid h-9 w-9 place-items-center rounded-xl border border-cyan-200/30 bg-[#0b2944]/90 text-cyan-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><Sparkles size={17}/></div>
             <div className="absolute bottom-[17%] right-[7%] grid h-10 w-10 place-items-center rounded-xl border border-blue-200/30 bg-[#10294a]/90 text-blue-200 shadow-[0_8px_25px_rgba(0,0,0,.3)]"><ShieldCheck size={18}/></div>
-            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[350px] w-auto max-w-full object-contain drop-shadow-[0_28px_38px_rgba(0,0,0,.55)] sm:h-[470px] lg:h-[590px]"/>
+            <img src="/referencias/MowBot%20(1)-removebg.png" alt="Mascota oficial de MowBot" className="relative z-10 h-[390px] w-auto max-w-full object-contain drop-shadow-[0_30px_42px_rgba(0,0,0,.58)] sm:h-[520px] lg:h-[680px]"/>
             <div className="absolute bottom-[3%] left-1/2 z-20 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-cyan-200/35 bg-[#06182b]/95 px-4 py-2.5 text-[10px] font-extrabold text-cyan-50 shadow-[0_12px_32px_rgba(0,0,0,.45)] backdrop-blur-xl"><Sparkles size={13} className="text-cyan-300"/> Tu aliado digital</div>
           </div>
 
