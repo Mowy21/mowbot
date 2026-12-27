@@ -179,11 +179,6 @@ export default function LoginPage() {
               <h2 className="text-center text-3xl font-extrabold tracking-tight text-white sm:text-[2.35rem]">
                 {mode === "login" ? "Bienvenido de nuevo" : "Crea tu cuenta"}
               </h2>
-              <p className="mt-3 hidden text-center text-sm leading-6 text-blue-100/65">
-                {mode === "login"
-                  ? ""
-                  : ""}
-              </p>
             </div>
 
             <div className="mb-7 grid grid-cols-2 rounded-xl border border-white/10 bg-[#080f21]/90 p-1">
