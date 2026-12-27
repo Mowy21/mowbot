@@ -21,10 +21,10 @@ export default async function BusinessSettingsPage() {
   if (membershipError) {
     return (
       <main className="min-h-screen bg-[#09090f] px-5 py-10 text-zinc-100">
-        <div className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-[#11111b] p-6">
+        <div className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-[#091a2d] p-6">
           <h1 className="text-xl font-semibold">No pudimos cargar tu espacio</h1>
           <p className="mt-3 text-sm leading-6 text-zinc-400">Actualiza la página. Si el problema continúa, revisa la conexión con Supabase.</p>
-          <Link href="/app" className="mt-5 inline-block text-sm text-teal-300">Volver al panel</Link>
+          <Link href="/app" className="mt-5 inline-block text-sm text-cyan-300">Volver al panel</Link>
         </div>
       </main>
     );
@@ -58,14 +58,14 @@ export default async function BusinessSettingsPage() {
   return (
     <main className="min-h-screen bg-[#09090f] px-5 py-8 text-zinc-100 sm:px-8 sm:py-10">
       <div className="mx-auto max-w-3xl">
-        <Link href="/app" className="text-xs text-teal-300 transition hover:text-teal-200">← Volver al espacio</Link>
+        <Link href="/app" className="text-xs text-cyan-300 transition hover:text-cyan-200">← Volver al espacio</Link>
         <header className="mt-7">
-          <p className="text-xs font-semibold tracking-[.2em] text-teal-300">MOWBOT · CONFIGURACIÓN</p>
+          <p className="text-xs font-semibold tracking-[.2em] text-cyan-300">MOWBOT · CONFIGURACIÓN</p>
           <h1 className="mt-4 text-3xl font-semibold">Perfil del negocio</h1>
           <p className="mt-2 text-sm leading-6 text-zinc-400">Administra la información principal de tu negocio. Estos datos servirán como base para configurar tus canales y asistentes.</p>
         </header>
 
-        <section className="mt-8 rounded-2xl border border-white/10 bg-[#11111b] p-5 sm:p-7">
+        <section className="mt-8 rounded-2xl border border-white/10 bg-[#091a2d] p-5 sm:p-7">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/[.06] pb-5">
             <div>
               <h2 className="text-sm font-semibold">{workspace.name}</h2>
