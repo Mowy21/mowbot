@@ -141,7 +141,7 @@ export default function LoginPage() {
               incluso <span className="bg-gradient-to-r from-cyan-200 via-sky-300 to-blue-400 bg-clip-text text-transparent">cuando descansas.</span>
             </h1>
             <p className="mt-5 max-w-[590px] text-base leading-7 text-blue-100/75 sm:text-lg sm:leading-8">
-              Centraliza chats, organiza la atención y automatiza respuestas sin perder el toque humano.
+              Centraliza chats, automatiza respuestas y cierra ventas sin perder el toque humano.
             </p>
           </div>
 
@@ -163,8 +163,7 @@ export default function LoginPage() {
             />
 
             <div className="absolute bottom-[8%] left-[1%] z-20 max-w-[190px] rounded-2xl rounded-tl-sm border border-cyan-100/30 bg-[#101d38]/95 px-4 py-3 shadow-[0_16px_42px_rgba(0,0,0,.38)] backdrop-blur-xl sm:bottom-[9%] sm:left-[4%] sm:max-w-[230px] sm:px-5 sm:py-4">
-              <div className="flex items-center gap-2"><MessageCircle size={14} className="text-cyan-300"/><span className="text-[10px] font-bold uppercase tracking-wider text-cyan-200">MowBot te acompaña</span></div>
-              <p className="mt-1.5 text-sm leading-5 text-blue-50 sm:text-base">Tus conversaciones, organizadas en un solo lugar.</p>
+              <p className="text-sm leading-5 text-blue-50 sm:text-base">Respondo en segundos, 24/7.</p><span aria-hidden="true" className="absolute right-3 top-3 h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.8)]"/>
             </div>
           </div>
 
@@ -180,10 +179,10 @@ export default function LoginPage() {
               <h2 className="text-center text-3xl font-extrabold tracking-tight text-white sm:text-[2.35rem]">
                 {mode === "login" ? "Bienvenido de nuevo" : "Crea tu cuenta"}
               </h2>
-              <p className="mt-3 text-center text-sm leading-6 text-blue-100/65">
+              <p className="mt-3 hidden text-center text-sm leading-6 text-blue-100/65">
                 {mode === "login"
-                  ? "Accede a tu espacio de trabajo y continúa con tu negocio."
-                  : "Crea tu espacio de trabajo y empieza a avanzar con MowBot."}
+                  ? ""
+                  : ""}
               </p>
             </div>
 
