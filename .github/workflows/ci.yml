@@ -21,6 +21,13 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Audit dependencies
         run: npm audit --audit-level=low
+      - name: Export generated dependency lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: mowbot-package-lock
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 1
       - name: Type check
         run: npm run typecheck
       - name: Build Cloudflare Worker
