@@ -2,7 +2,9 @@
 -- BYPASSRLS does not replace SQL table privileges, so grant only the
 -- operations used by app/api/webhooks/ycloud/route.ts.
 
-grant insert, update, delete
+-- The webhook filters by provider and provider_event_id when updating or
+-- deleting, so the service role also needs SELECT on this server-only table.
+grant select, insert, update, delete
 on table public.webhook_events
 to service_role;
 
