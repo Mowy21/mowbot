@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { updateBusinessProfile } from "./actions";
 
 type Profile = {
   business_name: string;
@@ -33,11 +33,9 @@ const timezones = [
 ];
 
 export default function BusinessProfileForm({
-  workspaceId,
   initialProfile,
   canEdit,
 }: {
-  workspaceId: string;
   initialProfile: Profile;
   canEdit: boolean;
 }) {
@@ -54,40 +52,19 @@ export default function BusinessProfileForm({
     event.preventDefault();
     if (!canEdit || busy) return;
 
-    const businessName = profile.business_name.trim();
-    if (!businessName) {
-      setFeedback({ type: "error", text: "El nombre comercial es obligatorio." });
-      return;
-    }
-
     setBusy(true);
     setFeedback(null);
 
     try {
-      const supabase = createClient();
-      const { data, error } = await supabase
-        .from("business_profiles")
-        .update({
-          business_name: businessName,
-          category: profile.category,
-          description: profile.description.trim(),
-          location: profile.location.trim(),
-          business_hours: profile.business_hours.trim(),
-          timezone: profile.timezone,
-        })
-        .eq("workspace_id", workspaceId)
-        .select("workspace_id")
-        .maybeSingle();
-
-      if (error) throw error;
-      if (!data) throw new Error("No se guardaron cambios. Verifica que tengas permisos de administrador o propietario.");
-      setProfile(current => ({ ...current, business_name: businessName }));
-      setFeedback({ type: "success", text: "Cambios guardados correctamente." });
-    } catch (error) {
-      setFeedback({
-        type: "error",
-        text: error instanceof Error ? error.message : "No se pudo guardar el perfil.",
-      });
+      const result = await updateBusinessProfile(profile);
+      if (!result.ok) {
+        setFeedback({ type: "error", text: result.message });
+        return;
+      }
+      setProfile(current => ({ ...current, business_name: current.business_name.trim() }));
+      setFeedback({ type: "success", text: result.message });
+    } catch {
+      setFeedback({ type: "error", text: "No se pudo guardar el perfil. Inténtalo nuevamente." });
     } finally {
       setBusy(false);
     }
