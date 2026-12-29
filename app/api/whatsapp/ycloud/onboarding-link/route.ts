@@ -5,14 +5,15 @@ export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
-  if (origin) {
-    try {
-      if (new URL(origin).origin !== new URL(request.url).origin) {
-        return NextResponse.json({ error: "Solicitud de origen no permitido." }, { status: 403 });
-      }
-    } catch {
-      return NextResponse.json({ error: "Origen no válido." }, { status: 403 });
+  if (!origin) {
+    return NextResponse.json({ error: "No se pudo verificar el origen de la solicitud." }, { status: 403 });
+  }
+  try {
+    if (new URL(origin).origin !== new URL(request.url).origin) {
+      return NextResponse.json({ error: "Solicitud de origen no permitido." }, { status: 403 });
     }
+  } catch {
+    return NextResponse.json({ error: "Origen no válido." }, { status: 403 });
   }
 
   const apiKey = process.env.YCLOUD_API_KEY;
