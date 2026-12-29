@@ -1,4 +1,25 @@
 -- Enforce the current product model: one owned workspace per account.
+-- Fail with a clear message instead of silently choosing a workspace if legacy
+-- data already contains duplicate owner memberships.
+do $$
+begin
+  if exists (
+    select 1
+    from public.workspace_members
+    where role = 'owner'
+    group by user_id
+    having count(*) > 1
+  ) then
+    raise exception 'Cannot enforce one owned workspace: duplicate owner memberships exist. Review workspace_members before retrying.';
+  end if;
+end;
+$$;
+
+-- Database-level guarantee, including writes that do not call create_workspace.
+create unique index if not exists workspace_members_one_owned_workspace_per_user_uidx
+  on public.workspace_members (user_id)
+  where role = 'owner';
+
 -- The transaction-scoped advisory lock closes the race where parallel requests
 -- could otherwise create multiple workspaces for the same user.
 create or replace function public.create_workspace(
