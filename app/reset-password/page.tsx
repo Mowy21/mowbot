@@ -7,13 +7,13 @@ export const dynamic = "force-dynamic";
 
 export default async function ResetPasswordPage() {
   const cookieStore = await cookies();
-  if (cookieStore.get("mowbot_password_recovery")?.value !== "1") {
-    redirect("/login?error=password_reset_expired");
-  }
+  const recoveryUserId = cookieStore.get("mowbot_password_recovery")?.value;
+  if (!recoveryUserId) redirect("/login?error=password_reset_expired");
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.getClaims();
-  if (error || !data?.claims?.sub) {
+  const userId = data?.claims?.sub;
+  if (error || !userId || recoveryUserId !== userId) {
     redirect("/login?error=password_reset_expired");
   }
 
