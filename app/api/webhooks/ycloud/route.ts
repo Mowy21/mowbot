@@ -108,7 +108,7 @@ export async function POST(request: Request) {
   }
 
   const contentType = request.headers.get("content-type") ?? "";
-  if (!contentType.toLowerCase().includes("application/json")) {
+  if (contentType.split(";")[0]?.trim().toLowerCase() !== "application/json") {
     return NextResponse.json({ error: "Se requiere un payload JSON." }, { status: 415 });
   }
 
