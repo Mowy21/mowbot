@@ -1,24 +1,23 @@
--- Enforce the current product model: one owned workspace per account.
--- Fail with a clear message instead of silently choosing a workspace if legacy
--- data already contains duplicate owner memberships.
+-- Enforce the product rule: each account belongs to exactly one workspace.
+-- Stop with a clear message if legacy data already links an account to multiple
+-- workspaces; do not silently detach users from an existing team.
 do $$
 begin
   if exists (
     select 1
     from public.workspace_members
-    where role = 'owner'
     group by user_id
-    having count(*) > 1
+    having count(distinct workspace_id) > 1
   ) then
-    raise exception 'Cannot enforce one owned workspace: duplicate owner memberships exist. Review workspace_members before retrying.';
+    raise exception 'Cannot enforce one workspace per account: some accounts belong to multiple workspaces. Review workspace_members before retrying.';
   end if;
 end;
 $$;
 
--- Database-level guarantee, including writes that do not call create_workspace.
-create unique index if not exists workspace_members_one_owned_workspace_per_user_uidx
-  on public.workspace_members (user_id)
-  where role = 'owner';
+-- Database-level guarantee for every membership write, not only workspace
+-- creation through the RPC. Each user can have one workspace membership.
+create unique index if not exists workspace_members_one_workspace_per_user_uidx
+  on public.workspace_members (user_id);
 
 -- The transaction-scoped advisory lock closes the race where parallel requests
 -- could otherwise create multiple workspaces for the same user.
@@ -46,9 +45,8 @@ begin
     select 1
     from public.workspace_members wm
     where wm.user_id = auth.uid()
-      and wm.role = 'owner'
   ) then
-    raise exception 'This account already owns a workspace';
+    raise exception 'This account already belongs to a workspace';
   end if;
 
   if char_length(clean_name) < 1 or char_length(clean_name) > 120 then
