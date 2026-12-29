@@ -34,7 +34,9 @@
     "wrangler": "latest"
   },
   "overrides": {
-    "postcss": "$postcss",
+    "next": {
+      "postcss": "^8.5.35"
+    },
     "terser": "^5.51.3"
   }
 }
