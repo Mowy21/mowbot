@@ -122,7 +122,7 @@ export default function LoginPage() {
     try {
       const supabase = createClient();
       const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: `${window.location.origin}/auth/callback?next=/login`,
+        redirectTo: `${window.location.origin}/auth/callback?next=/reset-password&flow=recovery`,
       });
       if (error) throw error;
       notify("Si existe una cuenta con ese correo, recibirás un enlace para restablecer tu contraseña.");
