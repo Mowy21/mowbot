@@ -13,11 +13,12 @@ export async function GET(request: NextRequest) {
 
   if (code) {
     const supabase = await createClient();
-    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
       const response = NextResponse.redirect(destination);
-      if (flow === "recovery" && destination.pathname === "/reset-password") {
-        response.cookies.set("mowbot_password_recovery", "1", {
+      const recoveryUserId = data.session?.user?.id;
+      if (flow === "recovery" && destination.pathname === "/reset-password" && recoveryUserId) {
+        response.cookies.set("mowbot_password_recovery", recoveryUserId, {
           httpOnly: true,
           secure: process.env.NODE_ENV === "production",
           sameSite: "lax",
