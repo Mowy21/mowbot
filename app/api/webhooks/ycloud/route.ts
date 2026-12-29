@@ -18,6 +18,46 @@ function isValidUuid(value: string) {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 }
 
+const MAX_WEBHOOK_BODY_BYTES = 256 * 1024;
+
+async function readBodyWithLimit(request: Request): Promise<string | null> {
+  const declaredLength = Number(request.headers.get("content-length") ?? 0);
+  if (declaredLength > MAX_WEBHOOK_BODY_BYTES) return null;
+  if (!request.body) return "";
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_WEBHOOK_BODY_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return "";
+  }
+}
+
 async function verifySignature(rawBody: string, header: string, secret: string) {
   const parts = Object.fromEntries(
     header.split(",").map((part) => {
@@ -59,7 +99,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Webhook no configurado." }, { status: 503 });
   }
 
-  const rawBody = await request.text();
+  const rawBody = await readBodyWithLimit(request);
+  if (rawBody === null) {
+    return NextResponse.json({ error: "El payload supera el tamaño permitido." }, { status: 413 });
+  }
+  if (!rawBody) {
+    return NextResponse.json({ error: "Payload vacío o codificación no válida." }, { status: 400 });
+  }
+
+  const contentType = request.headers.get("content-type") ?? "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    return NextResponse.json({ error: "Se requiere un payload JSON." }, { status: 415 });
+  }
+
   const signatureHeader = request.headers.get("YCloud-Signature") ?? "";
   if (!(await verifySignature(rawBody, signatureHeader, signingSecret))) {
     return NextResponse.json({ error: "Firma no válida." }, { status: 401 });
