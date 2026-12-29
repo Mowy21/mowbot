@@ -101,6 +101,7 @@ export async function POST(request: Request) {
         locale: "es_ES",
       }),
       cache: "no-store",
+      signal: AbortSignal.timeout(15_000),
     });
   } catch {
     return NextResponse.json({ error: "No pudimos comunicarnos con YCloud. Inténtalo nuevamente." }, { status: 502 });
@@ -127,8 +128,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "YCloud devolvió un dominio de conexión no reconocido." }, { status: 502 });
   }
 
-  return NextResponse.json({
-    onboardingUrl: onboardingUrl.toString(),
-    expiresAt: result.expiresAt ?? null,
-  });
+  return NextResponse.json(
+    {
+      onboardingUrl: onboardingUrl.toString(),
+      expiresAt: result.expiresAt ?? null,
+    },
+    { headers: { "Cache-Control": "no-store, max-age=0" } },
+  );
 }
