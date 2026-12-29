@@ -10,7 +10,8 @@ type ResetResult = {
 
 export async function completePasswordReset(input: unknown): Promise<ResetResult> {
   const cookieStore = await cookies();
-  if (cookieStore.get("mowbot_password_recovery")?.value !== "1") {
+  const recoveryUserId = cookieStore.get("mowbot_password_recovery")?.value;
+  if (!recoveryUserId) {
     return { ok: false, message: "El enlace de recuperación venció. Solicita uno nuevo desde el inicio de sesión." };
   }
 
@@ -20,7 +21,8 @@ export async function completePasswordReset(input: unknown): Promise<ResetResult
 
   const supabase = await createClient();
   const { data, error: authError } = await supabase.auth.getClaims();
-  if (authError || !data?.claims?.sub) {
+  const userId = data?.claims?.sub;
+  if (authError || !userId || recoveryUserId !== userId) {
     return { ok: false, message: "La sesión de recuperación no es válida. Solicita un enlace nuevo." };
   }
 
@@ -29,7 +31,13 @@ export async function completePasswordReset(input: unknown): Promise<ResetResult
     return { ok: false, message: "No se pudo actualizar la contraseña. Solicita un enlace nuevo e inténtalo otra vez." };
   }
 
-  cookieStore.delete("mowbot_password_recovery");
+  cookieStore.set("mowbot_password_recovery", "", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/reset-password",
+    maxAge: 0,
+  });
   await supabase.auth.signOut();
 
   return { ok: true, message: "Contraseña actualizada. Ya puedes iniciar sesión con tu nueva contraseña." };
