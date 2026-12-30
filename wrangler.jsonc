@@ -10,5 +10,13 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  "ratelimits": [
+    {
+      "name": "MOWBOT_API_LIMITER",
+      "namespace_id": "2026123001",
+      "simple": { "limit": 120, "period": 60 }
+    }
+  ],
+  "previews": {}
 }

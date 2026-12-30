@@ -2,13 +2,28 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 export async function middleware(request: NextRequest) {
-  let response = NextResponse.next({ request });
+  const pathname = request.nextUrl.pathname;
+  const isProtectedRoute =
+    pathname === "/app" || pathname.startsWith("/app/") ||
+    pathname === "/setup" || pathname.startsWith("/setup/");
+
+  if (!isProtectedRoute) return NextResponse.next({ request });
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return response;
 
+  // Fail closed for protected pages, while keeping public pages available.
+  if (!url || !key) {
+    return new NextResponse("La autenticación no está configurada.", { status: 503 });
+  }
+
+  let response = NextResponse.next({ request });
   const supabase = createServerClient(url, key, {
+    cookieOptions: {
+      path: "/",
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+    },
     cookies: {
       getAll() {
         return request.cookies.getAll();
@@ -22,12 +37,9 @@ export async function middleware(request: NextRequest) {
   });
 
   const { data, error } = await supabase.auth.getClaims();
-  const isProtectedRoute = request.nextUrl.pathname.startsWith("/app") ||
-    request.nextUrl.pathname.startsWith("/setup");
-
-  if (isProtectedRoute && (error || !data?.claims?.sub)) {
+  if (error || !data?.claims?.sub) {
     const loginUrl = new URL("/login", request.url);
-    loginUrl.searchParams.set("next", request.nextUrl.pathname);
+    loginUrl.searchParams.set("next", pathname);
     return NextResponse.redirect(loginUrl);
   }
 

@@ -15,11 +15,11 @@
   "dependencies": {
     "clsx": "^2.1.1",
     "lucide-react": "^0.468.0",
-    "next": "^15.1.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "next": "15.5.31",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tailwind-merge": "^2.6.0",
-    "@opennextjs/cloudflare": "latest",
+    "@opennextjs/cloudflare": "1.21.2",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.89.0"
   },
@@ -28,9 +28,15 @@
     "@types/react": "^19.0.6",
     "@types/react-dom": "^19.0.2",
     "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
+    "postcss": "^8.5.35",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.2",
-    "wrangler": "latest"
+    "wrangler": "4.177.0"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.35"
+    },
+    "terser": "^5.51.3"
   }
 }

@@ -10,10 +10,9 @@
 # production
 /build
 
-# local env files
-.env
-.env.local
-.env.*.local
+# local environment files: keep only the safe template tracked
+.env*
+!.env.example
 
 # deployment
 .vercel

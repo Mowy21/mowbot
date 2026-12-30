@@ -1,9 +1,22 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { checkWorkerRateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
-export async function POST() {
+export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+  if (!origin) {
+    return NextResponse.json({ error: "No se pudo verificar el origen de la solicitud." }, { status: 403 });
+  }
+  try {
+    if (new URL(origin).origin !== new URL(request.url).origin) {
+      return NextResponse.json({ error: "Solicitud de origen no permitido." }, { status: 403 });
+    }
+  } catch {
+    return NextResponse.json({ error: "Origen no válido." }, { status: 403 });
+  }
+
   const apiKey = process.env.YCLOUD_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
@@ -32,6 +45,13 @@ export async function POST() {
   }
   if (membership.role !== "owner" && membership.role !== "admin") {
     return NextResponse.json({ error: "Solo propietarios y administradores pueden conectar WhatsApp." }, { status: 403 });
+  }
+
+  if (!(await checkWorkerRateLimit(`onboarding:${userId}`, 24))) {
+    return NextResponse.json(
+      { error: "Has solicitado demasiados enlaces. Espera un minuto antes de intentarlo nuevamente." },
+      { status: 429, headers: { "Retry-After": "60" } },
+    );
   }
 
   const workspaceId = membership.workspace_id;
@@ -89,6 +109,7 @@ export async function POST() {
         locale: "es_ES",
       }),
       cache: "no-store",
+      signal: AbortSignal.timeout(15_000),
     });
   } catch {
     return NextResponse.json({ error: "No pudimos comunicarnos con YCloud. Inténtalo nuevamente." }, { status: 502 });
@@ -115,8 +136,11 @@ export async function POST() {
     return NextResponse.json({ error: "YCloud devolvió un dominio de conexión no reconocido." }, { status: 502 });
   }
 
-  return NextResponse.json({
-    onboardingUrl: onboardingUrl.toString(),
-    expiresAt: result.expiresAt ?? null,
-  });
+  return NextResponse.json(
+    {
+      onboardingUrl: onboardingUrl.toString(),
+      expiresAt: result.expiresAt ?? null,
+    },
+    { headers: { "Cache-Control": "no-store, max-age=0" } },
+  );
 }

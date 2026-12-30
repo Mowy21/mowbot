@@ -74,7 +74,6 @@ export default async function BusinessSettingsPage() {
             <span className="rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-zinc-400">{membership.role}</span>
           </div>
           <BusinessProfileForm
-            workspaceId={workspace.id}
             initialProfile={{
               business_name: profile.business_name,
               category: profile.category,
