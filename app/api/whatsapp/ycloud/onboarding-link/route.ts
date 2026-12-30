@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { checkWorkerRateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -44,6 +45,13 @@ export async function POST(request: Request) {
   }
   if (membership.role !== "owner" && membership.role !== "admin") {
     return NextResponse.json({ error: "Solo propietarios y administradores pueden conectar WhatsApp." }, { status: 403 });
+  }
+
+  if (!(await checkWorkerRateLimit(`onboarding:${userId}`, 24))) {
+    return NextResponse.json(
+      { error: "Has solicitado demasiados enlaces. Espera un minuto antes de intentarlo nuevamente." },
+      { status: 429, headers: { "Retry-After": "60" } },
+    );
   }
 
   const workspaceId = membership.workspace_id;
