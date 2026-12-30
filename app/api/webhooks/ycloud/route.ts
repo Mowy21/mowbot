@@ -100,13 +100,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Webhook no configurado." }, { status: 503 });
   }
 
-  if (!(await checkWorkerRateLimit("ycloud-webhook"))) {
-    return NextResponse.json(
-      { error: "Demasiadas solicitudes. Inténtalo nuevamente en un minuto." },
-      { status: 429, headers: { "Retry-After": "60" } },
-    );
-  }
-
   const rawBody = await readBodyWithLimit(request);
   if (rawBody === null) {
     return NextResponse.json({ error: "El payload supera el tamaño permitido." }, { status: 413 });
@@ -123,6 +116,13 @@ export async function POST(request: Request) {
   const signatureHeader = request.headers.get("YCloud-Signature") ?? "";
   if (!(await verifySignature(rawBody, signatureHeader, signingSecret))) {
     return NextResponse.json({ error: "Firma no válida." }, { status: 401 });
+  }
+
+  if (!(await checkWorkerRateLimit("ycloud-webhook"))) {
+    return NextResponse.json(
+      { error: "Demasiadas solicitudes. Inténtalo nuevamente en un minuto." },
+      { status: 429, headers: { "Retry-After": "60" } },
+    );
   }
 
   let event: YCloudEvent;
