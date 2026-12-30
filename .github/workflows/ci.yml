@@ -27,7 +27,7 @@ jobs:
           name: mowbot-package-lock
           path: package-lock.json
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 7
       - name: Type check
         run: npm run typecheck
       - name: Build Cloudflare Worker
