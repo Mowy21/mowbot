@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { checkWorkerRateLimit } from "@/lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -97,6 +98,13 @@ export async function POST(request: Request) {
   const signingSecret = process.env.YCLOUD_WEBHOOK_SIGNING_SECRET;
   if (!signingSecret || !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
     return NextResponse.json({ error: "Webhook no configurado." }, { status: 503 });
+  }
+
+  if (!(await checkWorkerRateLimit("ycloud-webhook"))) {
+    return NextResponse.json(
+      { error: "Demasiadas solicitudes. Inténtalo nuevamente en un minuto." },
+      { status: 429, headers: { "Retry-After": "60" } },
+    );
   }
 
   const rawBody = await readBodyWithLimit(request);
