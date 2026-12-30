@@ -69,7 +69,12 @@ async function verifySignature(rawBody: string, header: string, secret: string) 
   const timestamp = parts.t;
   const suppliedSignature = parts.s;
 
-  if (!timestamp || !suppliedSignature || !/^\d+$/.test(timestamp) || !/^[a-f0-9]+$/i.test(suppliedSignature)) {
+  if (
+    !timestamp ||
+    !suppliedSignature ||
+    !/^\d{1,12}$/.test(timestamp) ||
+    !/^[a-f0-9]{64}$/i.test(suppliedSignature)
+  ) {
     return false;
   }
 
@@ -134,7 +139,9 @@ export async function POST(request: Request) {
 
   if (
     event.type !== "whatsapp.business_account.updated" ||
-    !event.id ||
+    typeof event.id !== "string" ||
+    event.id.length < 6 ||
+    event.id.length > 128 ||
     !event.whatsappBusinessAccount
   ) {
     return NextResponse.json({ received: true });
@@ -145,10 +152,20 @@ export async function POST(request: Request) {
   const wabaId = account.id;
   const updateEvent = account.updateEvent;
 
-  if (!partnerCustomerId || !isValidUuid(partnerCustomerId) || !wabaId) {
+  if (
+    typeof partnerCustomerId !== "string" ||
+    !isValidUuid(partnerCustomerId) ||
+    typeof wabaId !== "string" ||
+    wabaId.length < 1 ||
+    wabaId.length > 128
+  ) {
     return NextResponse.json({ received: true });
   }
-  if (updateEvent !== "PARTNER_ADDED" && updateEvent !== "PARTNER_REMOVED") {
+  if (
+    updateEvent !== "PARTNER_ADDED" &&
+    updateEvent !== "PARTNER_REMOVED" &&
+    updateEvent !== "PARTNER_APP_UNINSTALLED"
+  ) {
     return NextResponse.json({ received: true });
   }
 
